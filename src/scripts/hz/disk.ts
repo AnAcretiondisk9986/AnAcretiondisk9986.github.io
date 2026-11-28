@@ -37,8 +37,9 @@ uniform float u_flare;
 uniform float u_hasTex;
 uniform float u_texFade;
 uniform sampler2D u_sky;
+uniform sampler2D u_noise;
 
-#define STEPS 184
+#define STEPS 104
 #define RS 1.0
 #define TAU 6.28318530718
 #define INV_TAU 0.15915494309
@@ -49,46 +50,33 @@ float hash21(vec2 p) {
   return fract((p3.x + p3.y) * p3.z);
 }
 
-float hash31(vec3 p) {
-  p = fract((p + vec3(13.7, 29.3, 7.1)) * vec3(0.1031, 0.1030, 0.0973));
-  p += dot(p, p.yxz + 33.33);
-  return fract((p.x + p.y) * p.z);
-}
-
 vec2 rot2(vec2 v, float a) {
   float c = cos(a);
   float s = sin(a);
   return vec2(v.x * c - v.y * s, v.x * s + v.y * c);
 }
 
-// 3D 值噪声：z 轴按 256 周期无缝包裹，配合旋转单位圆矢量实现 360° 零接缝螺旋演化
-float vnoise3(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
+// 单次硬件双线性纹理采样实现 3D 平滑值噪声（256 周期天然无缝，替代 8 次 hash31 ALU 计算）
+float vnoise3(vec3 x) {
+  vec3 p = floor(x);
+  vec3 f = fract(x);
   f = f * f * (3.0 - 2.0 * f);
-
-  float z0 = mod(i.z, 256.0);
-  float z1 = mod(i.z + 1.0, 256.0);
-
-  float n000 = hash31(vec3(i.x,       i.y,       z0));
-  float n100 = hash31(vec3(i.x + 1.0, i.y,       z0));
-  float n010 = hash31(vec3(i.x,       i.y + 1.0, z0));
-  float n110 = hash31(vec3(i.x + 1.0, i.y + 1.0, z0));
-
-  float n001 = hash31(vec3(i.x,       i.y,       z1));
-  float n101 = hash31(vec3(i.x + 1.0, i.y,       z1));
-  float n011 = hash31(vec3(i.x,       i.y + 1.0, z1));
-  float n111 = hash31(vec3(i.x + 1.0, i.y + 1.0, z1));
-
-  float nx00 = mix(n000, n100, f.x);
-  float nx10 = mix(n010, n110, f.x);
-  float nx01 = mix(n001, n101, f.x);
-  float nx11 = mix(n011, n111, f.x);
-
-  return mix(mix(nx00, nx10, f.y), mix(nx01, nx11, f.y), f.z);
+  vec2 uv = (p.xy + vec2(37.0, 17.0) * p.z) + f.xy;
+  vec2 rg = texture2D(u_noise, (uv + 0.5) * (1.0 / 256.0)).rg;
+  return mix(rg.x, rg.y, f.z);
 }
 
-// 3 阶世界空间连续分形噪声（用于三维翻涌云雾与深空星云）
+// 单次纹理采样同时返回两路完全独立的 3D 平滑值噪声（云雾 .x + 暗尘 .y 共享一次硬件查表）
+vec2 vnoise3Dual(vec3 x) {
+  vec3 p = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  vec2 uv = (p.xy + vec2(37.0, 17.0) * p.z) + f.xy;
+  vec4 t = texture2D(u_noise, (uv + 0.5) * (1.0 / 256.0));
+  return mix(t.rb, t.ga, f.z);
+}
+
+// 3 阶世界空间连续分形噪声（用于盘面暗尘与深空星云）
 float fbmWorld3(vec3 p) {
   float v = 0.0;
   float a = 0.54;
@@ -100,15 +88,6 @@ float fbmWorld3(vec3 p) {
     a *= 0.48;
   }
   return v;
-}
-
-// 三维黑洞周缘翻涌云雾采样（世界空间双速旋转干涉：有机蓬松云团，永不缠绕成硬条纹，360° 零接缝）
-float sampleBillow3D(vec3 pos, float invSqrtR, float twist, float freq, float yScale, float speed1, float speed2, float seed) {
-  vec2 p1 = rot2(pos.xz, twist * invSqrtR - u_time * speed1) * freq;
-  float n1 = vnoise3(vec3(p1 + vec2(seed * 7.1, -seed * 5.3), pos.y * yScale + seed * 13.0));
-  vec2 p2 = rot2(pos.xz, (twist * 1.32) * invSqrtR - u_time * speed2) * (freq * 2.18);
-  float n2 = vnoise3(vec3(p2 + vec2(19.4 + seed * 3.7, -11.8 - seed * 6.1), pos.y * (yScale * 1.92) + 37.0 + seed * 9.0));
-  return n1 * 0.60 + n2 * 0.40;
 }
 
 vec3 blackbody(float t) {
@@ -164,11 +143,15 @@ vec3 sampleSky(vec3 dir, float lensing) {
   float band = exp(-abs(nDir.y) * 1.95);
   float wideBand = exp(-abs(nDir.y) * 0.82);
 
-  // 域扭曲深空星云云雾 + 吸光暗分子尘埃裂谷（按 ACES 暗部曲线标定线性亮度，保证深邃而不死黑）
-  float nebWarp = fbmWorld3(nDir * 2.15 + vec3(3.4, 1.8, 7.6));
-  float nebCloud = fbmWorld3(nDir * 4.1 + vec3(nebWarp * 1.55, -nebWarp * 1.20, 11.4));
-  float nebFine = vnoise3(nDir * 9.5 + vec3(nebCloud * 1.4, 2.3, 19.0));
-  float dustRift = fbmWorld3(nDir * 3.4 + vec3(19.2, 5.7, 2.9));
+  // 双通道纹理噪声合并采样星云主形、细缕与暗分子尘埃裂谷（仅 4 次硬件查表替代原先 10 次）
+  vec2 skyA1 = vnoise3Dual(nDir * 2.25 + vec3(3.4, 1.8, 7.6));
+  vec2 skyA2 = vnoise3Dual(nDir * 4.65 + vec3(19.2, 5.7, 2.9));
+  float nebWarp = skyA1.x * 0.62 + skyA2.x * 0.38;
+  float dustRift = skyA1.y * 0.56 + skyA2.y * 0.44;
+  vec2 skyB1 = vnoise3Dual(nDir * 4.15 + vec3(nebWarp * 1.55, -nebWarp * 1.20, 11.4));
+  vec2 skyB2 = vnoise3Dual(nDir * 8.60 + vec3(skyB1.x * 1.35, 2.3, 19.0));
+  float nebCloud = skyB1.x * 0.64 + skyB2.x * 0.36;
+  float nebFine = skyB2.y;
   float darkLane = smoothstep(0.44, 0.76, dustRift) * (0.48 + 0.52 * band);
 
   // 幽深靛蓝/蓝灰冷星云 + 温暖琥珀红褐尘云，与黑洞炽橙吸积盘形成丰富冷暖纵深
@@ -237,30 +220,28 @@ float evalDustMotes(float ang01, float hr, float dr, float N, float spiralC, flo
   return speck * smoothstep(0.34, 0.98, p);
 }
 
-// 画面前景与周缘缓慢飘移的多景深宇宙尘埃浮粒（营造真实深空微尘氛围）
+// 画面前景与周缘缓慢飘移的双景深宇宙尘埃浮粒（营造真实深空微尘氛围）
 vec2 evalForegroundDust(vec2 p, float t) {
   float warmDust = 0.0;
   float crispDust = 0.0;
-  for (int layer = 0; layer < 3; layer++) {
+  for (int layer = 0; layer < 2; layer++) {
     float fl = float(layer);
-    float scale = mix(7.2, 21.0, fl * 0.5);
-    // 随黑洞重力势略微弧向缓飘 + 鼠标微视差
-    vec2 drift = vec2(t * (0.026 + 0.015 * fl), -t * (0.012 + 0.008 * fl));
-    vec2 par = u_mouse * (0.055 + 0.032 * fl);
-    vec2 q = rot2(p + par, 0.35 * fl + t * 0.010 * (1.2 - 0.35 * fl)) * scale + drift;
+    float scale = mix(8.2, 18.5, fl);
+    vec2 drift = vec2(t * (0.026 + 0.016 * fl), -t * (0.012 + 0.009 * fl));
+    vec2 par = u_mouse * (0.055 + 0.036 * fl);
+    vec2 q = rot2(p + par, 0.42 * fl + t * 0.010 * (1.2 - 0.4 * fl)) * scale + drift;
     vec2 id = floor(q);
     vec2 fv = fract(q) - 0.5;
     float h = hash21(id + vec2(fl * 73.1, fl * 19.7));
-    if (h > 0.64) {
+    if (h > 0.58) {
       vec2 off = (vec2(hash21(id + 11.3), hash21(id + 47.9)) - 0.5) * 0.64;
       float d = length(fv - off);
-      float sz = 0.65 + 0.75 * fract(h * 17.3);
-      float rad = mix(0.068, 0.036, fl * 0.5) * sz;
+      float sz = 0.62 + 0.78 * fract(h * 17.3);
+      float rad = mix(0.064, 0.038, fl) * sz;
       float twinkle = 0.68 + 0.32 * sin(t * (1.1 + fract(h * 9.1) * 1.9) + h * 42.0);
-      float strength = smoothstep(0.64, 0.99, h) * twinkle;
-      // 柔和散焦微尘晕 + 锐利星尘内核
-      warmDust += smoothstep(rad * 2.1, rad * 0.15, d) * strength * mix(0.55, 0.25, fl * 0.5);
-      crispDust += smoothstep(rad, rad * 0.10, d) * strength * mix(0.95, 0.62, fl * 0.5);
+      float strength = smoothstep(0.58, 0.99, h) * twinkle;
+      warmDust += smoothstep(rad * 2.1, rad * 0.15, d) * strength * mix(0.58, 0.28, fl);
+      crispDust += smoothstep(rad, rad * 0.10, d) * strength * mix(0.95, 0.68, fl);
     }
   }
   return vec2(crispDust, warmDust);
@@ -382,85 +363,98 @@ void main() {
   float diskOut = 9.40;
   float plasmaShift = mod(0.84 * u_time, 512.0);
   float mistAccum = 0.0;
+  // 预计算三维体积云二阶旋转矩阵，避免在光线步进循环内重复计算 sin/cos
+  float octAng = -u_time * 0.085;
+  float octC = cos(octAng);
+  float octS = sin(octAng);
+  mat2 rotOct2 = mat2(octC, -octS, octS, octC) * mat2(0.80, -0.60, 0.60, 0.80);
 
   for (int i = 0; i < STEPS; i++) {
     float r2 = dot(pos, pos);
-    float r = sqrt(r2);
-    if (r < RS) {
+    if (r2 < 1.0) {
       captured = true;
       break;
     }
-    if (r > 15.6 && dot(pos, vel) > 0.0) {
+    if (r2 > 240.0 && dot(pos, vel) > 0.0) {
       break;
     }
+    float invR = inversesqrt(r2);
+    float r = r2 * invR;
 
-    // 双层平滑自适应步长：赤道盘精步、外围体积云适中步长、远距大步快进，彻底杜绝任何步数耗尽截断弧
-    float dt = clamp(0.088 * (r - 0.84), 0.028, 0.92);
-    float nearHalo = (1.0 - smoothstep(0.75, 2.15, abs(pos.y))) * (1.0 - smoothstep(diskOut, diskOut + 1.8, r));
-    float nearCore = (1.0 - smoothstep(0.18, 0.82, abs(pos.y))) * (1.0 - smoothstep(diskOut - 0.4, diskOut + 1.0, r));
-    dt = mix(dt, min(dt, 0.255), nearHalo);
-    dt = mix(dt, min(dt, 0.145), nearCore);
+    // 双层平滑自适应步长：赤道盘精步、外围体积云高效步长、远距大步快进，兼顾 60fps 与零切片条纹
+    float dt = clamp(0.112 * (r - 0.84), 0.032, 1.05);
+    float absYPos = abs(pos.y);
+    if (absYPos < 2.20 && r < 11.2) {
+      float nearHalo = (1.0 - smoothstep(0.65, 2.05, absYPos)) * (1.0 - smoothstep(diskOut, diskOut + 1.6, r));
+      float nearCore = (1.0 - smoothstep(0.16, 0.72, absYPos)) * (1.0 - smoothstep(diskOut - 0.4, diskOut + 0.9, r));
+      dt = mix(dt, min(dt, 0.36), nearHalo);
+      dt = mix(dt, min(dt, 0.195), nearCore);
 
-    // 三维世界空间体积化翻涌云雾 + 吸光冷尘埃环（蓬松立体烟云、透光尘缘与真实前后遮挡）
-    if (abs(pos.y) < 2.25 && r > 1.24 && r < 11.2) {
-      float hrV = length(pos.xz);
-      // 翻涌发光云雾垂直包络（略高于主盘面并向外蓬松张开，柔化硬切边缘）
-      float hCloud = 0.26 + 0.092 * hrV + 0.30 * exp(-(hrV - 2.15) * (hrV - 2.15));
-      float cloudEnv = exp(-(pos.y * pos.y) / (hCloud * hCloud)) * smoothstep(1.26, 2.05, hrV) * smoothstep(10.8, 3.2, hrV);
-      // 外围冷暗尘埃云团垂直包络（在中外盘上下翻涌，遮蔽局部高亮流束形成深邃烟雾层次）
-      float hDust = 0.25 + 0.142 * max(hrV - 1.75, 0.0);
-      float dustEnv = exp(-(pos.y * pos.y) / (hDust * hDust)) * smoothstep(2.00, 3.45, hrV) * smoothstep(11.1, 6.2, hrV);
+      // 单通道双路硬件纹理采样三维翻涌云雾 + 吸光冷尘埃环（每步仅 2 次纹理查表 + 1 次旋转）
+      if (r2 > 1.54) {
+        float hrV2 = dot(pos.xz, pos.xz);
+        float invHrV = inversesqrt(max(hrV2, 1e-6));
+        float hrV = hrV2 * invHrV;
+        float hCloud = 0.26 + 0.092 * hrV + 0.30 * exp(-(hrV - 2.15) * (hrV - 2.15));
+        float cloudEnv = exp(-(pos.y * pos.y) / (hCloud * hCloud)) * smoothstep(1.26, 2.05, hrV) * smoothstep(10.8, 3.2, hrV);
+        float hDust = 0.25 + 0.142 * max(hrV - 1.75, 0.0);
+        float dustEnv = exp(-(pos.y * pos.y) / (hDust * hDust)) * smoothstep(2.00, 3.45, hrV) * smoothstep(11.1, 6.2, hrV);
 
-      if ((cloudEnv > 0.032 || dustEnv > 0.032) && hrV > 1.30) {
-        float invSqrtV = inversesqrt(max(hrV, 0.55));
-        vec3 tangV = normalize(vec3(-pos.z, 0.0, pos.x));
-        float vOrbV = clamp(0.66 * invSqrtV, 0.0, 0.70);
-        float dopV = pow(clamp(1.0 + vOrbV * dot(tangV, vel), 0.36, 2.10), 1.95);
+        if ((cloudEnv > 0.036 || dustEnv > 0.036) && hrV > 1.30) {
+          float invSqrtV = inversesqrt(max(hrV, 0.55));
+          vec3 tangV = vec3(-pos.z, 0.0, pos.x) * invHrV;
+          float vOrbV = clamp(0.66 * invSqrtV, 0.0, 0.70);
+          float dRaw = clamp(1.0 + vOrbV * dot(tangV, vel), 0.36, 2.10);
+          float dopV = dRaw * dRaw;
 
-        // 1) 三维蓬松翻涌等离子云雾（世界空间采样，呈真实的积云/烟霞形态而非光滑丝带）
-        float mistAlpha = 0.0;
-        vec3 vCol = vec3(0.0);
-        if (cloudEnv > 0.032) {
-          float cNoise = sampleBillow3D(pos, invSqrtV, 2.35, 0.58, 1.42, 0.16, 0.25, 1.0);
-          float cloudPuff = smoothstep(0.38, 0.85, cNoise);
-          float mistDens = cloudEnv * (0.06 + 0.94 * cloudPuff * cloudPuff);
-          float vTemp = clamp(pow(1.52 / hrV, 0.62) * 0.62 + cNoise * 0.24 + (dopV - 1.0) * 0.10, 0.0, 1.0);
-          // 内缘暖金薄雾 -> 外缘烟霞橘褐与极淡紫烟过渡
-          vec3 outerMistTint = mix(vec3(0.72, 0.26, 0.10), vec3(0.38, 0.18, 0.24), smoothstep(5.0, 9.6, hrV));
-          vCol = mix(blackbody(vTemp), outerMistTint, smoothstep(3.5, 8.6, hrV) * 0.60) * dopV * 1.16;
-          mistAlpha = clamp(mistDens * dt * 0.82, 0.0, 0.34);
+          vec2 pSwirl = rot2(pos.xz, 2.15 * invSqrtV - u_time * 0.14);
+          vec2 n1 = vnoise3Dual(vec3(pSwirl * 0.58, pos.y * 1.42));
+          vec2 n2 = vnoise3Dual(vec3((rotOct2 * pSwirl) * 1.32 + vec2(17.3, -11.4), pos.y * 2.68 + 31.0));
+          vec2 cdNoise = n1 * 0.60 + n2 * 0.40;
+          float cNoise = cdNoise.x;
+          float dNoise = cdNoise.y;
+
+          float mistAlpha = 0.0;
+          vec3 vCol = vec3(0.0);
+          if (cloudEnv > 0.036) {
+            float cloudPuff = smoothstep(0.38, 0.85, cNoise);
+            float mistDens = cloudEnv * (0.06 + 0.94 * cloudPuff * cloudPuff);
+            float vTemp = clamp(sqrt(1.52 * invHrV) * 0.64 + cNoise * 0.24 + (dopV - 1.0) * 0.09, 0.0, 1.0);
+            vec3 outerMistTint = mix(vec3(0.72, 0.26, 0.10), vec3(0.38, 0.18, 0.24), smoothstep(5.0, 9.6, hrV));
+            vCol = mix(blackbody(vTemp), outerMistTint, smoothstep(3.5, 8.6, hrV) * 0.60) * dopV * 1.16;
+            mistAlpha = clamp(mistDens * dt * 0.84, 0.0, 0.36);
+          }
+
+          float dustExt = 0.0;
+          vec3 dustGlow = vec3(0.0);
+          if (dustEnv > 0.036) {
+            float dustClump = smoothstep(0.43, 0.82, dNoise) * dustEnv;
+            float rimScatter = smoothstep(0.26, 0.56, dNoise) * (1.0 - 0.74 * smoothstep(0.54, 0.84, dNoise)) * dustEnv;
+            float coreLight = 1.0 / (0.28 + 0.11 * hrV2);
+            dustGlow = mix(vec3(0.52, 0.16, 0.05), vec3(1.00, 0.46, 0.12), clamp(coreLight * 1.35, 0.0, 1.0))
+                     * rimScatter * (0.50 + 0.50 * dopV) * coreLight * 1.92;
+            dustExt = clamp(dustClump * dt * 2.25, 0.0, 0.66);
+          }
+
+          col += trans * (vCol * mistAlpha + dustGlow * dt * 0.76);
+          mistAccum += trans * mistAlpha;
+          trans *= (1.0 - mistAlpha * 0.40) * (1.0 - dustExt);
+          if (trans < 0.015) break;
         }
-
-        // 2) 三维冷暗尘埃云团（真实吸光遮蔽后方高亮盘面 + 尘云薄缘炽橘丁达尔透光）
-        float dustExt = 0.0;
-        vec3 dustGlow = vec3(0.0);
-        if (dustEnv > 0.032) {
-          float dNoise = sampleBillow3D(pos, invSqrtV, 1.85, 0.78, 1.58, 0.09, 0.15, 2.7);
-          float dustClump = smoothstep(0.43, 0.82, dNoise) * dustEnv;
-          // 尘云边缘被黑洞内盘强光打亮，厚核保持深邃暗棕/炭烟剪影
-          float rimScatter = smoothstep(0.26, 0.56, dNoise) * (1.0 - 0.74 * smoothstep(0.54, 0.84, dNoise)) * dustEnv;
-          float coreLight = 1.0 / (0.28 + 0.11 * hrV * hrV);
-          dustGlow = mix(vec3(0.52, 0.16, 0.05), vec3(1.00, 0.46, 0.12), clamp(coreLight * 1.35, 0.0, 1.0))
-                   * rimScatter * (0.50 + 0.50 * dopV) * coreLight * 1.92;
-          dustExt = clamp(dustClump * dt * 2.25, 0.0, 0.64);
-        }
-
-        col += trans * (vCol * mistAlpha + dustGlow * dt * 0.74);
-        mistAccum += trans * mistAlpha;
-        trans *= (1.0 - mistAlpha * 0.40) * (1.0 - dustExt);
-        if (trans < 0.015) break;
       }
     }
 
     vec3 prevPos = pos;
     // RK2 中点法严格守恒角动量积分史瓦西零测地线
-    float invR5 = 1.0 / max(r2 * r2 * r, 0.025);
+    float invR2 = invR * invR;
+    float invR5 = min(invR2 * invR2 * invR, 40.0);
     vec3 acc1 = -1.5 * h2 * pos * invR5;
     vec3 midVel = normalize(vel + acc1 * (0.5 * dt));
     vec3 midPos = pos + midVel * (0.5 * dt);
     float mr2 = dot(midPos, midPos);
-    float mr = sqrt(mr2);
-    float minvR5 = 1.0 / max(mr2 * mr2 * mr, 0.025);
+    float minvR = inversesqrt(max(mr2, 0.01));
+    float minvR2 = minvR * minvR;
+    float minvR5 = min(minvR2 * minvR2 * minvR, 40.0);
     vec3 acc2 = -1.5 * h2 * midPos * minvR5;
     vel = normalize(vel + acc2 * dt);
     pos += midVel * dt;
@@ -493,50 +487,67 @@ void main() {
         vec2 pRot = rot2(dirXZ, spiralAngle);
         float rAdv = hr + plasmaShift;
 
-        // 4 层严格无缝旋转 3D 螺旋等离子体湍流（随透镜压缩自动平滑降频）
+        // 4 层严格无缝旋转 3D 螺旋等离子体湍流（低频保底，高频按 highMask 门控早退省算力）
         float warp = vnoise3(vec3(pRot * 2.4, rAdv * 0.5));
         vec2 pWarp1 = rot2(pRot, (warp - 0.5) * 1.25);
         float arms = mix(0.54, vnoise3(vec3(pWarp1 * 5.0, rAdv * 1.0)), 0.25 + 0.75 * midMask);
-        vec2 pWarp2 = rot2(pRot, (arms - 0.5) * 1.55 + (warp - 0.5) * 0.75);
-        float streams = mix(0.50, vnoise3(vec3(pWarp2 * 10.0, rAdv * 2.0)), highMask);
-        float fine = mix(0.50, vnoise3(vec3(rot2(pRot, (streams - 0.5) * 1.2) * 18.0, rAdv * 4.0)), highMask * highMask);
+        float streams = 0.50;
+        float fine = 0.50;
+        float dustGrit = 0.50;
+        float dustFine = 0.50;
+        if (highMask > 0.02) {
+          vec2 pWarp2 = rot2(pRot, (arms - 0.5) * 1.55 + (warp - 0.5) * 0.75);
+          streams = mix(0.50, vnoise3(vec3(pWarp2 * 10.0, rAdv * 2.0)), highMask);
+          fine = mix(0.50, vnoise3(vec3(rot2(pRot, (streams - 0.5) * 1.2) * 18.0, rAdv * 4.0)), highMask * highMask);
+          vec2 dg = vnoise3Dual(vec3(pWarp2 * 34.0, rAdv * 5.0));
+          dustGrit = mix(0.50, dg.x, highMask);
+          dustFine = mix(0.50, dg.y, highMask * highMask);
+        }
 
         // 深邃磁力剪切暗隙 + 脊状炽白等离子丝纹 + 盘内暗尘埃丝带（打破光滑丝带感）
         float ridge = 1.0 - abs(2.0 * streams - 1.0);
         float filaments = pow(clamp(ridge, 0.0, 1.0), 1.85);
         float lanes = 0.09 + 0.91 * pow(smoothstep(0.20, 0.90, arms * 0.54 + filaments * 0.46), 1.48);
-
-        // 细颗粒星尘质感（随高倍透镜压缩平滑退化，保证零噪点）
-        float dustGrit = mix(0.50, vnoise3(vec3(pWarp2 * 34.0, rAdv * 5.0)), highMask);
-        float dustFine = mix(0.50, vnoise3(vec3(pWarp1 * 56.0, rAdv * 7.0)), highMask * highMask);
         float gritTex = 0.68 + 0.62 * smoothstep(0.22, 0.86, dustGrit * 0.6 + dustFine * 0.4);
 
         // 嵌入盘面中外的暗尘埃遮光带（吞噬局部亮度、保留暖红余烬边界）
-        float darkBandN = fbmWorld3(vec3(pWarp1 * 3.8 + vec2(3.7, -2.1), rAdv * 0.68 + 13.0));
-        float darkDustLane = smoothstep(0.50, 0.80, darkBandN)
-                           * smoothstep(2.05, 3.65, hr)
-                           * (0.45 + 0.55 * midMask);
+        float darkDustLane = 0.0;
+        if (hr > 2.05) {
+          float darkBandN = fbmWorld3(vec3(pWarp1 * 3.8 + vec2(3.7, -2.1), rAdv * 0.68 + 13.0));
+          darkDustLane = smoothstep(0.50, 0.80, darkBandN)
+                       * smoothstep(2.05, 3.65, hr)
+                       * (0.45 + 0.55 * midMask);
+        }
 
         float radialFade = smoothstep(diskIn, diskIn + 0.28, hr) * smoothstep(diskOut, 2.35, hr);
         float gravRedshift = sqrt(clamp(1.0 - 0.96 / max(hr, 1.02), 0.12, 1.0));
 
         float plasmaDensity = radialFade * (0.14 + 0.86 * arms) * (0.42 + 0.78 * fine) * lanes * gritTex;
 
-        // 三层流畅、无锯齿、加速绕转的发光气云团块与彗星拖尾（叠加微絮状云气破碎感）
+        // 两层流畅、无锯齿、加速绕转的发光气云团块与彗星拖尾（合并内盘增亮并按掩码早退，省去第 3 轮 3x3 循环）
         float ang01 = atan(hit.z, hit.x) * INV_TAU + 0.5;
-        vec2 cMacro = evalClumpLayer(ang01, hr, 0.92, 10.0, 14.0, 0.68, 1.0, diskIn + 0.15, diskOut - 0.3, aaSoft) * clumpMacroMask;
-        vec2 cMid   = evalClumpLayer(ang01, hr, 0.54, 17.0, 17.5, 0.98, 2.0, diskIn + 0.05, diskOut - 1.1, aaSoft) * clumpDetailMask;
-        vec2 cInner = evalClumpLayer(ang01, hr, 0.36, 24.0, 21.5, 1.38, 3.0, diskIn,        4.6,           aaSoft) * clumpDetailMask;
+        vec2 cMacro = clumpMacroMask > 0.01
+          ? evalClumpLayer(ang01, hr, 0.92, 10.0, 14.0, 0.68, 1.0, diskIn + 0.15, diskOut - 0.3, aaSoft) * clumpMacroMask
+          : vec2(0.0);
+        vec2 cMid = clumpDetailMask > 0.01
+          ? evalClumpLayer(ang01, hr, 0.48, 19.0, 18.5, 1.08, 2.0, diskIn, diskOut - 1.1, aaSoft) * clumpDetailMask
+          : vec2(0.0);
+        float innerBoost = 1.0 + 0.65 * smoothstep(4.6, 1.6, hr);
 
         float wispBreakup = mix(1.0, 0.54 + 0.72 * smoothstep(0.24, 0.86, fine * 0.55 + dustGrit * 0.45), highMask);
-        float clumpLum = (cMacro.x * 0.88 + cMid.x * 1.24 + cInner.x * 1.66) * wispBreakup;
-        float clumpHeat = (cMacro.y * 0.88 + cMid.y * 1.24 + cInner.y * 1.66) / max(cMacro.x * 0.88 + cMid.x * 1.24 + cInner.x * 1.66, 1e-4);
+        float rawClump = cMacro.x * 0.92 + cMid.x * 1.52 * innerBoost;
+        float clumpLum = rawClump * wispBreakup;
+        float clumpHeat = (cMacro.y * 0.92 + cMid.y * 1.52 * innerBoost) / max(rawClump, 1e-4);
+        float cInnerBlue = cMid.x * smoothstep(4.6, 1.6, hr);
 
-        // 沿开普勒螺旋切变高速飘洒的细微发光星尘与外盘灼热碎屑微粒
-        float motes1 = evalDustMotes(ang01, hr, 0.28, 38.0, 17.5, 1.02, 4.0, aaSoft);
-        float motes2 = evalDustMotes(ang01, hr, 0.19, 60.0, 21.5, 1.42, 7.0, aaSoft);
-        float motesOuter = evalDustMotes(ang01, hr, 0.38, 28.0, 13.0, 0.62, 11.0, aaSoft) * smoothstep(2.6, 4.8, hr);
-        float dustMotes = (motes1 * 1.10 + motes2 * 0.88 + motesOuter * 1.25) * highMask * radialFade * (0.55 + 0.45 * lanes);
+        // 沿开普勒螺旋切变高速飘洒的细微发光星尘与外盘灼热碎屑微粒（仅在前景清晰区计算）
+        float dustMotes = 0.0;
+        if (highMask > 0.03) {
+          float motes1 = evalDustMotes(ang01, hr, 0.28, 38.0, 17.5, 1.02, 4.0, aaSoft);
+          float motes2 = evalDustMotes(ang01, hr, 0.19, 60.0, 21.5, 1.42, 7.0, aaSoft);
+          float motesOuter = hr > 2.6 ? evalDustMotes(ang01, hr, 0.38, 28.0, 13.0, 0.62, 11.0, aaSoft) * smoothstep(2.6, 4.8, hr) : 0.0;
+          dustMotes = (motes1 * 1.10 + motes2 * 0.88 + motesOuter * 1.25) * highMask * radialFade * (0.55 + 0.45 * lanes);
+        }
 
         // 强相对论多普勒聚束
         vec3 tang = normalize(vec3(-hit.z, 0.0, hit.x));
@@ -561,7 +572,7 @@ void main() {
         diskCol += moteCol * dustMotes * (0.45 + 0.75 * doppler) * 2.85;
 
         // 顺行极速内缘等离子蓝移电弧 + 逆行侧深红余烬
-        diskCol += vec3(0.28, 0.62, 1.00) * pow(max(0.0, doppler - 1.46), 1.35) * (0.20 + 0.44 * cInner.x);
+        diskCol += vec3(0.28, 0.62, 1.00) * pow(max(0.0, doppler - 1.46), 1.35) * (0.20 + 0.44 * cInnerBlue);
         diskCol += vec3(0.58, 0.04, 0.03) * max(0.0, 1.0 - doppler) * 0.46;
         diskCol *= gravRedshift;
 
@@ -661,17 +672,19 @@ void main() {
     col += skyCol;
   }
 
-  // 环绕黑洞与外盘的大气散射云雾（带柔和飘散卷云纹理，衬出星雾层次并守住纯粹黑核）
+  // 环绕黑洞与外盘的大气散射云雾（带柔和飘散卷云纹理，按包络门控省去暗角冗余采样）
   float pRad = length(p);
   float haloShell = smoothstep(0.36, 0.66, pRad) * exp(-max(0.0, pRad - 0.46) * 1.18);
-  vec2 pHaze = rot2(p, roll * 0.85) * vec2(1.15, 1.85);
-  float hazeBase = fbmWorld3(vec3(pHaze + vec2(u_time * 0.028, -u_time * 0.015), mod(u_time * 0.05, 256.0)));
-  float hazeBillow = fbmWorld3(vec3(pHaze * 1.85 + vec2(hazeBase * 0.95, -hazeBase * 0.72), mod(u_time * 0.08, 256.0) + 17.0));
-  float mistVeil = smoothstep(0.28, 0.84, hazeBase * 0.45 + hazeBillow * 0.55) * haloShell * (0.35 + 0.65 * smoothstep(1.38, 1.66, minR));
-  vec3 warmScat = mix(vec3(0.32, 0.12, 0.08), vec3(0.84, 0.40, 0.13), smoothstep(1.38, 0.46, pRad));
-  vec3 coolEdgeScat = vec3(0.14, 0.22, 0.38) * smoothstep(0.66, 1.48, pRad) * mistVeil * 0.56;
-  vec3 haloMist = warmScat * mistVeil * (0.48 + 0.20 * u_flare + 0.22 * clamp(mistAccum, 0.0, 1.0)) + coolEdgeScat;
-  col += haloMist;
+  vec3 coolEdgeScat = vec3(0.0);
+  if (haloShell > 0.005) {
+    vec2 pHaze = rot2(p, roll * 0.85) * vec2(1.15, 1.85);
+    float hazeBase = vnoise3(vec3(pHaze + vec2(u_time * 0.028, -u_time * 0.015), u_time * 0.05));
+    float hazeBillow = vnoise3(vec3(pHaze * 2.05 + vec2(hazeBase * 0.95, -hazeBase * 0.72), u_time * 0.08 + 17.0));
+    float mistVeil = smoothstep(0.28, 0.84, hazeBase * 0.48 + hazeBillow * 0.52) * haloShell * (0.35 + 0.65 * smoothstep(1.38, 1.66, minR));
+    vec3 warmScat = mix(vec3(0.32, 0.12, 0.08), vec3(0.84, 0.40, 0.13), smoothstep(1.38, 0.46, pRad));
+    coolEdgeScat = vec3(0.14, 0.22, 0.38) * smoothstep(0.66, 1.48, pRad) * mistVeil * 0.56;
+    col += warmScat * mistVeil * (0.48 + 0.20 * u_flare + 0.22 * clamp(mistAccum, 0.0, 1.0)) + coolEdgeScat;
+  }
 
   // 多景深前景漂浮宇宙微尘（暖金受光微尘 + 深空冷银星尘浮粒，带柔和光晕）
   vec2 fgDust = evalForegroundDust(p, u_time);
@@ -724,6 +737,42 @@ function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLSha
     return null;
   }
   return s;
+}
+
+// 预生成 256x256 无缝双通道 3D 硬件噪声纹理（R/G 构成通道 A 的 z/z+1，B/A 构成独立通道 B 的 z/z+1）
+function createNoiseTexture(gl: WebGLRenderingContext): WebGLTexture | null {
+  const tex = gl.createTexture();
+  if (!tex) return null;
+  const size = 256;
+  const base = new Uint8Array(size * size);
+  let state = 0x9e3779b9;
+  for (let i = 0; i < base.length; i += 1) {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    base[i] = state & 255;
+  }
+  const rgba = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y += 1) {
+    const row0 = y * size;
+    const row1 = ((y + 17) & 255) * size;
+    const row2 = ((y + 79) & 255) * size;
+    const row3 = ((y + 96) & 255) * size;
+    for (let x = 0; x < size; x += 1) {
+      const o = (row0 + x) * 4;
+      rgba[o] = base[row0 + x];
+      rgba[o + 1] = base[row1 + ((x + 37) & 255)];
+      rgba[o + 2] = base[row2 + ((x + 113) & 255)];
+      rgba[o + 3] = base[row3 + ((x + 150) & 255)];
+    }
+  }
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  return tex;
 }
 
 function loadSkyTexture(
@@ -825,6 +874,17 @@ export function initBlackHole() {
   const uHasTex = gl.getUniformLocation(prog, 'u_hasTex');
   const uTexFade = gl.getUniformLocation(prog, 'u_texFade');
   const uSky = gl.getUniformLocation(prog, 'u_sky');
+  const uNoise = gl.getUniformLocation(prog, 'u_noise');
+
+  const noiseTex = createNoiseTexture(gl);
+  if (!noiseTex) {
+    hero.dataset.diskMode = 'fallback';
+    return;
+  }
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+  gl.uniform1i(uNoise, 1);
+  gl.activeTexture(gl.TEXTURE0);
 
   let hasTex = 0;
   let texFade = 0;
@@ -841,7 +901,9 @@ export function initBlackHole() {
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFine = matchMedia('(pointer: fine)').matches;
-  let dprCap = Math.min(window.devicePixelRatio || 1, isFine ? 1.35 : 1.0);
+  // 限制高分屏内部像素预算（桌面上限 ~1.6M 像素），兼顾细腻画质与 2K/4K PC 满帧体验
+  const maxPixels = isFine ? 1_600_000 : 800_000;
+  let dprCap = Math.min(window.devicePixelRatio || 1, isFine ? 1.15 : 1.0);
   let width = 1;
   let height = 1;
   let heroHeight = Math.max(1, hero.offsetHeight);
@@ -849,8 +911,12 @@ export function initBlackHole() {
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     heroHeight = Math.max(1, rect.height || hero.offsetHeight);
-    width = Math.max(1, Math.round(rect.width * dprCap));
-    height = Math.max(1, Math.round(rect.height * dprCap));
+    const rawW = Math.max(1, rect.width * dprCap);
+    const rawH = Math.max(1, rect.height * dprCap);
+    const area = rawW * rawH;
+    const budgetScale = area > maxPixels ? Math.sqrt(maxPixels / area) : 1;
+    width = Math.max(1, Math.round(rawW * budgetScale));
+    height = Math.max(1, Math.round(rawH * budgetScale));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
@@ -916,9 +982,12 @@ export function initBlackHole() {
 
   let startTime = performance.now();
   let lastFrame = startTime;
+  let avgDt = 16.6;
+  let warmupFrames = 0;
   let slowFrames = 0;
   let visible = true;
   let raf = 0;
+  const minDpr = isFine ? 0.85 : 0.72;
 
   let firstFrame = false;
 
@@ -926,15 +995,24 @@ export function initBlackHole() {
     const dt = now - lastFrame;
     lastFrame = now;
 
-    if (!reduceMotion && dt > 36) {
-      slowFrames += 1;
-      if (slowFrames > 5 && dprCap > 0.75) {
-        dprCap = Math.max(0.75, +(dprCap * 0.8).toFixed(2));
-        slowFrames = 0;
-        resize();
+    // 跳过首屏字体/脚本水合期的前 30 帧，避免初始化抖动误降画质；且桌面最低保持 0.85x 防止斜线锯齿
+    if (!reduceMotion && dt > 0 && dt < 120) {
+      if (warmupFrames < 30) {
+        warmupFrames += 1;
+      } else {
+        avgDt += (dt - avgDt) * 0.12;
+        if (avgDt > 26) {
+          slowFrames += 1;
+          if (slowFrames > 18 && dprCap > minDpr) {
+            dprCap = Math.max(minDpr, +(dprCap * 0.88).toFixed(2));
+            slowFrames = 0;
+            avgDt = 16.6;
+            resize();
+          }
+        } else {
+          slowFrames = Math.max(0, slowFrames - 1);
+        }
       }
-    } else {
-      slowFrames = 0;
     }
 
     mx += (tmx - mx) * 0.06;
