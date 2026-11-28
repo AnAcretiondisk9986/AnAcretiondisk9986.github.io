@@ -38,7 +38,7 @@ uniform float u_hasTex;
 uniform float u_texFade;
 uniform sampler2D u_sky;
 
-#define STEPS 160
+#define STEPS 184
 #define RS 1.0
 #define TAU 6.28318530718
 #define INV_TAU 0.15915494309
@@ -88,6 +88,29 @@ float vnoise3(vec3 p) {
   return mix(mix(nx00, nx10, f.y), mix(nx01, nx11, f.y), f.z);
 }
 
+// 3 阶世界空间连续分形噪声（用于三维翻涌云雾与深空星云）
+float fbmWorld3(vec3 p) {
+  float v = 0.0;
+  float a = 0.54;
+  mat2 m = mat2(0.80, -0.60, 0.60, 0.80);
+  for (int i = 0; i < 3; i++) {
+    v += a * vnoise3(p);
+    p.xy = m * p.xy * 2.04 + vec2(17.3, -11.7);
+    p.z = p.z * 2.0 + 31.0;
+    a *= 0.48;
+  }
+  return v;
+}
+
+// 三维黑洞周缘翻涌云雾采样（世界空间双速旋转干涉：有机蓬松云团，永不缠绕成硬条纹，360° 零接缝）
+float sampleBillow3D(vec3 pos, float invSqrtR, float twist, float freq, float yScale, float speed1, float speed2, float seed) {
+  vec2 p1 = rot2(pos.xz, twist * invSqrtR - u_time * speed1) * freq;
+  float n1 = vnoise3(vec3(p1 + vec2(seed * 7.1, -seed * 5.3), pos.y * yScale + seed * 13.0));
+  vec2 p2 = rot2(pos.xz, (twist * 1.32) * invSqrtR - u_time * speed2) * (freq * 2.18);
+  float n2 = vnoise3(vec3(p2 + vec2(19.4 + seed * 3.7, -11.8 - seed * 6.1), pos.y * (yScale * 1.92) + 37.0 + seed * 9.0));
+  return n1 * 0.60 + n2 * 0.40;
+}
+
 vec3 blackbody(float t) {
   // 高对比度炽烈黑体等离光谱：暗黑余烬 -> 深炽红 -> 烈焰等离橙 -> 熔金 -> 白炽核
   t = clamp(t, 0.0, 1.0);
@@ -116,7 +139,7 @@ vec3 boostSaturation(vec3 col, float sat) {
   return max(vec3(0.0), mix(vec3(luma), col, sat));
 }
 
-// 无极区与接缝的立方体贴图程序星场（高密度针尖星点 + 引力透镜微弧）
+// 无极区与接缝的立方体贴图深空星云 + 暗尘埃分子云带 + 多阶星尘场
 vec3 sampleSky(vec3 dir, float lensing) {
   vec3 ad = abs(dir);
   vec2 suv;
@@ -132,27 +155,115 @@ vec3 sampleSky(vec3 dir, float lensing) {
     faceId = dir.z > 0.0 ? 4.0 : 5.0;
   }
 
-  float band = exp(-abs(dir.y) * 3.5);
-  float dust = vnoise3(dir * 2.8 + vec3(4.2, 1.7, 9.1));
-  vec3 cosmos = mix(vec3(0.005, 0.006, 0.012), vec3(0.024, 0.028, 0.062), band * (0.55 + 0.65 * dust));
-  cosmos += vec3(0.042, 0.014, 0.007) * band * smoothstep(0.48, 0.92, dust);
+  // 略微倾斜的深空星系盘面，使星云薄雾与暗尘埃带绕黑洞引力透镜自然铺展
+  vec3 nDir = normalize(vec3(
+    dir.x * 0.94 - dir.y * 0.34,
+    dir.y * 0.86 + dir.z * 0.38 + dir.x * 0.34,
+    dir.z * 0.92 - dir.y * 0.38
+  ));
+  float band = exp(-abs(nDir.y) * 1.95);
+  float wideBand = exp(-abs(nDir.y) * 0.82);
+
+  // 域扭曲深空星云云雾 + 吸光暗分子尘埃裂谷（按 ACES 暗部曲线标定线性亮度，保证深邃而不死黑）
+  float nebWarp = fbmWorld3(nDir * 2.15 + vec3(3.4, 1.8, 7.6));
+  float nebCloud = fbmWorld3(nDir * 4.1 + vec3(nebWarp * 1.55, -nebWarp * 1.20, 11.4));
+  float nebFine = vnoise3(nDir * 9.5 + vec3(nebCloud * 1.4, 2.3, 19.0));
+  float dustRift = fbmWorld3(nDir * 3.4 + vec3(19.2, 5.7, 2.9));
+  float darkLane = smoothstep(0.44, 0.76, dustRift) * (0.48 + 0.52 * band);
+
+  // 幽深靛蓝/蓝灰冷星云 + 温暖琥珀红褐尘云，与黑洞炽橙吸积盘形成丰富冷暖纵深
+  vec3 baseVoid = vec3(0.012, 0.014, 0.026);
+  float mistShape = smoothstep(0.24, 0.78, nebWarp * 0.56 + nebCloud * 0.44);
+  float plumeShape = smoothstep(0.38, 0.84, nebCloud * 0.68 + nebFine * 0.32);
+  vec3 coolMist = vec3(0.095, 0.145, 0.275) * wideBand * mistShape;
+  vec3 slateTeal = vec3(0.068, 0.155, 0.220) * band * plumeShape;
+  vec3 warmNeb = vec3(0.285, 0.110, 0.048) * band * smoothstep(0.34, 0.82, nebCloud * 0.68 + nebWarp * 0.32);
+  vec3 amberDust = vec3(0.380, 0.185, 0.075) * band * smoothstep(0.54, 0.88, nebCloud) * (1.0 - 0.45 * darkLane);
+
+  vec3 cosmos = baseVoid + (coolMist + slateTeal + warmNeb + amberDust) * (1.0 - 0.86 * darkLane);
+  // 透镜爱因斯坦环外缘星云柔和增亮，凸显背景星云被引力场拉弯的立体感
+  cosmos *= mix(1.0, 1.54, clamp((lensing - 1.0) * 0.48, 0.0, 1.0));
 
   vec2 uv01 = suv * 0.5 + 0.5;
+  float starOcc = 1.0 - 0.76 * darkLane;
 
+  // 主亮星层
   vec2 g1 = uv01 * 144.0;
   vec2 id1 = floor(g1);
   vec2 fv1 = fract(g1) - 0.5;
   float h1 = hash21(id1 + faceId * 131.0);
-  float s1 = smoothstep(0.986, 0.9994, h1) * smoothstep(0.22, 0.02, length(fv1));
-  vec3 stars = mix(vec3(1.0, 0.80, 0.52), vec3(0.45, 0.72, 1.0), hash21(id1 + faceId * 71.0 + 7.1)) * s1 * 2.1;
+  float s1 = smoothstep(0.984, 0.9994, h1) * smoothstep(0.24, 0.02, length(fv1));
+  vec3 stars = mix(vec3(1.0, 0.82, 0.54), vec3(0.54, 0.80, 1.0), hash21(id1 + faceId * 71.0 + 7.1)) * s1 * 2.35;
 
-  vec2 g2 = uv01 * 260.0;
+  // 中等星点层
+  vec2 g2 = uv01 * 268.0;
   vec2 id2 = floor(g2);
   vec2 fv2 = fract(g2) - 0.5;
-  float s2 = smoothstep(0.992, 0.9996, hash21(id2 + faceId * 197.0)) * smoothstep(0.18, 0.015, length(fv2));
-  stars += vec3(0.78, 0.86, 1.0) * s2 * 1.1;
+  float s2 = smoothstep(0.988, 0.9996, hash21(id2 + faceId * 197.0)) * smoothstep(0.19, 0.015, length(fv2));
+  stars += mix(vec3(0.84, 0.90, 1.0), vec3(1.0, 0.78, 0.56), hash21(id2 + faceId * 37.0)) * s2 * 1.32;
 
-  return cosmos + stars * lensing;
+  // 密集细碎星尘微粒层（沿星云亮带自然聚集）
+  vec2 g3 = uv01 * 420.0;
+  vec2 id3 = floor(g3);
+  vec2 fv3 = fract(g3) - 0.5;
+  float s3 = smoothstep(0.970, 0.9990, hash21(id3 + faceId * 251.0)) * smoothstep(0.24, 0.03, length(fv3));
+  stars += vec3(0.96, 0.86, 0.72) * s3 * (0.35 + 0.95 * band * nebCloud) * 0.92;
+
+  return cosmos + stars * starOcc * lensing;
+}
+
+// 吸积盘轨道细微尘埃微粒与灼热碎屑（受 lensAA 抗锯齿门控，零闪烁）
+float evalDustMotes(float ang01, float hr, float dr, float N, float spiralC, float infallV, float seedOff, float aaSoft) {
+  float invSqrtR = inversesqrt(max(hr, 0.55));
+  float angSpiral01 = fract(ang01 + (spiralC * INV_TAU) * invSqrtR);
+  float rAdv = hr + mod(infallV * u_time, 256.0 * dr);
+
+  float rCoord = rAdv / dr;
+  float aCoord = angSpiral01 * N;
+  float ir0 = mod(floor(rCoord) + 256.0, 256.0);
+  float fr = fract(rCoord);
+  float ia0 = mod(floor(aCoord) + N, N);
+  float fa = fract(aCoord);
+
+  vec2 seed = vec2(ir0 + seedOff * 29.1, ia0 + seedOff * 43.3);
+  float p = hash21(seed);
+  if (p < 0.34) return 0.0;
+
+  float offR = 0.20 + hash21(seed + vec2(7.3, 19.7)) * 0.60;
+  float offA = 0.20 + hash21(seed + vec2(31.1, 11.9)) * 0.60;
+  float dR = (fr - offR) / (0.19 * aaSoft);
+  float dA = (fa - offA) / (0.42 * aaSoft);
+  float speck = exp(-(dR * dR * 3.0 + dA * dA * 1.9));
+  return speck * smoothstep(0.34, 0.98, p);
+}
+
+// 画面前景与周缘缓慢飘移的多景深宇宙尘埃浮粒（营造真实深空微尘氛围）
+vec2 evalForegroundDust(vec2 p, float t) {
+  float warmDust = 0.0;
+  float crispDust = 0.0;
+  for (int layer = 0; layer < 3; layer++) {
+    float fl = float(layer);
+    float scale = mix(7.2, 21.0, fl * 0.5);
+    // 随黑洞重力势略微弧向缓飘 + 鼠标微视差
+    vec2 drift = vec2(t * (0.026 + 0.015 * fl), -t * (0.012 + 0.008 * fl));
+    vec2 par = u_mouse * (0.055 + 0.032 * fl);
+    vec2 q = rot2(p + par, 0.35 * fl + t * 0.010 * (1.2 - 0.35 * fl)) * scale + drift;
+    vec2 id = floor(q);
+    vec2 fv = fract(q) - 0.5;
+    float h = hash21(id + vec2(fl * 73.1, fl * 19.7));
+    if (h > 0.64) {
+      vec2 off = (vec2(hash21(id + 11.3), hash21(id + 47.9)) - 0.5) * 0.64;
+      float d = length(fv - off);
+      float sz = 0.65 + 0.75 * fract(h * 17.3);
+      float rad = mix(0.068, 0.036, fl * 0.5) * sz;
+      float twinkle = 0.68 + 0.32 * sin(t * (1.1 + fract(h * 9.1) * 1.9) + h * 42.0);
+      float strength = smoothstep(0.64, 0.99, h) * twinkle;
+      // 柔和散焦微尘晕 + 锐利星尘内核
+      warmDust += smoothstep(rad * 2.1, rad * 0.15, d) * strength * mix(0.55, 0.25, fl * 0.5);
+      crispDust += smoothstep(rad, rad * 0.10, d) * strength * mix(0.95, 0.62, fl * 0.5);
+    }
+  }
+  return vec2(crispDust, warmDust);
 }
 
 // 无缝极坐标加速发光物质团块/拖尾流束层（严格按整数 N 周向周期包裹，零接缝）
@@ -268,9 +379,9 @@ void main() {
   int crossings = 0;
 
   float diskIn = 1.40;
-  float diskOut = 8.50;
+  float diskOut = 9.40;
   float plasmaShift = mod(0.84 * u_time, 512.0);
-  float coronaShift = mod(1.05 * u_time, 256.0);
+  float mistAccum = 0.0;
 
   for (int i = 0; i < STEPS; i++) {
     float r2 = dot(pos, pos);
@@ -279,37 +390,64 @@ void main() {
       captured = true;
       break;
     }
-    if (r > 14.5 && dot(pos, vel) > 0.0) {
+    if (r > 15.6 && dot(pos, vel) > 0.0) {
       break;
     }
 
-    // 平滑自适应步长（远距大步快进、近视界精步积分，彻底杜绝步数耗尽截断边）
-    float dt = clamp(0.082 * (r - 0.86), 0.026, 0.85);
-    float nearDisk = (1.0 - smoothstep(0.18, 0.85, abs(pos.y))) * (1.0 - smoothstep(diskOut, diskOut + 1.4, r));
-    dt = mix(dt, min(dt, 0.135), nearDisk);
+    // 双层平滑自适应步长：赤道盘精步、外围体积云适中步长、远距大步快进，彻底杜绝任何步数耗尽截断弧
+    float dt = clamp(0.088 * (r - 0.84), 0.028, 0.92);
+    float nearHalo = (1.0 - smoothstep(0.75, 2.15, abs(pos.y))) * (1.0 - smoothstep(diskOut, diskOut + 1.8, r));
+    float nearCore = (1.0 - smoothstep(0.18, 0.82, abs(pos.y))) * (1.0 - smoothstep(diskOut - 0.4, diskOut + 1.0, r));
+    dt = mix(dt, min(dt, 0.255), nearHalo);
+    dt = mix(dt, min(dt, 0.145), nearCore);
 
-    // 体积化高温日冕与内盘三维热等离子晕
-    if (abs(pos.y) < 0.86 && r > 1.24 && r < 7.9) {
+    // 三维世界空间体积化翻涌云雾 + 吸光冷尘埃环（蓬松立体烟云、透光尘缘与真实前后遮挡）
+    if (abs(pos.y) < 2.25 && r > 1.24 && r < 11.2) {
       float hrV = length(pos.xz);
-      float H = 0.11 + 0.032 * hrV + 0.22 * exp(-(hrV - 1.85) * (hrV - 1.85));
-      float vEnv = exp(-(pos.y * pos.y) / (H * H));
-      if (vEnv > 0.04 && hrV > 1.30) {
-        vec2 dirV = pos.xz / max(hrV, 1e-4);
-        float spV = 14.5 * inversesqrt(max(hrV, 0.55));
-        float rAdvV = hrV + coronaShift;
-        float vn = vnoise3(vec3(rot2(dirV, spV) * 3.1, rAdvV * 0.75));
-        float vr = smoothstep(1.30, 1.96, hrV) * smoothstep(7.9, 2.1, hrV);
+      // 翻涌发光云雾垂直包络（略高于主盘面并向外蓬松张开，柔化硬切边缘）
+      float hCloud = 0.26 + 0.092 * hrV + 0.30 * exp(-(hrV - 2.15) * (hrV - 2.15));
+      float cloudEnv = exp(-(pos.y * pos.y) / (hCloud * hCloud)) * smoothstep(1.26, 2.05, hrV) * smoothstep(10.8, 3.2, hrV);
+      // 外围冷暗尘埃云团垂直包络（在中外盘上下翻涌，遮蔽局部高亮流束形成深邃烟雾层次）
+      float hDust = 0.25 + 0.142 * max(hrV - 1.75, 0.0);
+      float dustEnv = exp(-(pos.y * pos.y) / (hDust * hDust)) * smoothstep(2.00, 3.45, hrV) * smoothstep(11.1, 6.2, hrV);
 
+      if ((cloudEnv > 0.032 || dustEnv > 0.032) && hrV > 1.30) {
+        float invSqrtV = inversesqrt(max(hrV, 0.55));
         vec3 tangV = normalize(vec3(-pos.z, 0.0, pos.x));
-        float vOrbV = clamp(0.72 * inversesqrt(hrV), 0.0, 0.76);
-        float dopV = pow(clamp(1.0 + vOrbV * dot(tangV, vel), 0.28, 2.30), 2.4);
+        float vOrbV = clamp(0.66 * invSqrtV, 0.0, 0.70);
+        float dopV = pow(clamp(1.0 + vOrbV * dot(tangV, vel), 0.36, 2.10), 1.95);
 
-        float vDens = vEnv * vr * (0.18 + 0.82 * vn * vn);
-        float vTemp = clamp(pow(1.42 / hrV, 0.68) * 0.68 + vn * 0.24 + (dopV - 1.0) * 0.14, 0.0, 1.0);
-        vec3 vCol = blackbody(vTemp) * dopV * 1.05;
-        float vAlpha = clamp(vDens * dt * 0.76, 0.0, 0.34);
-        col += trans * vCol * vAlpha;
-        trans *= (1.0 - vAlpha * 0.50);
+        // 1) 三维蓬松翻涌等离子云雾（世界空间采样，呈真实的积云/烟霞形态而非光滑丝带）
+        float mistAlpha = 0.0;
+        vec3 vCol = vec3(0.0);
+        if (cloudEnv > 0.032) {
+          float cNoise = sampleBillow3D(pos, invSqrtV, 2.35, 0.58, 1.42, 0.16, 0.25, 1.0);
+          float cloudPuff = smoothstep(0.38, 0.85, cNoise);
+          float mistDens = cloudEnv * (0.06 + 0.94 * cloudPuff * cloudPuff);
+          float vTemp = clamp(pow(1.52 / hrV, 0.62) * 0.62 + cNoise * 0.24 + (dopV - 1.0) * 0.10, 0.0, 1.0);
+          // 内缘暖金薄雾 -> 外缘烟霞橘褐与极淡紫烟过渡
+          vec3 outerMistTint = mix(vec3(0.72, 0.26, 0.10), vec3(0.38, 0.18, 0.24), smoothstep(5.0, 9.6, hrV));
+          vCol = mix(blackbody(vTemp), outerMistTint, smoothstep(3.5, 8.6, hrV) * 0.60) * dopV * 1.16;
+          mistAlpha = clamp(mistDens * dt * 0.82, 0.0, 0.34);
+        }
+
+        // 2) 三维冷暗尘埃云团（真实吸光遮蔽后方高亮盘面 + 尘云薄缘炽橘丁达尔透光）
+        float dustExt = 0.0;
+        vec3 dustGlow = vec3(0.0);
+        if (dustEnv > 0.032) {
+          float dNoise = sampleBillow3D(pos, invSqrtV, 1.85, 0.78, 1.58, 0.09, 0.15, 2.7);
+          float dustClump = smoothstep(0.43, 0.82, dNoise) * dustEnv;
+          // 尘云边缘被黑洞内盘强光打亮，厚核保持深邃暗棕/炭烟剪影
+          float rimScatter = smoothstep(0.26, 0.56, dNoise) * (1.0 - 0.74 * smoothstep(0.54, 0.84, dNoise)) * dustEnv;
+          float coreLight = 1.0 / (0.28 + 0.11 * hrV * hrV);
+          dustGlow = mix(vec3(0.52, 0.16, 0.05), vec3(1.00, 0.46, 0.12), clamp(coreLight * 1.35, 0.0, 1.0))
+                   * rimScatter * (0.50 + 0.50 * dopV) * coreLight * 1.92;
+          dustExt = clamp(dustClump * dt * 2.25, 0.0, 0.64);
+        }
+
+        col += trans * (vCol * mistAlpha + dustGlow * dt * 0.74);
+        mistAccum += trans * mistAlpha;
+        trans *= (1.0 - mistAlpha * 0.40) * (1.0 - dustExt);
         if (trans < 0.015) break;
       }
     }
@@ -363,45 +501,72 @@ void main() {
         float streams = mix(0.50, vnoise3(vec3(pWarp2 * 10.0, rAdv * 2.0)), highMask);
         float fine = mix(0.50, vnoise3(vec3(rot2(pRot, (streams - 0.5) * 1.2) * 18.0, rAdv * 4.0)), highMask * highMask);
 
-        // 深邃磁力剪切暗隙 + 脊状炽白等离子丝纹（暗隙反衬出高速加速绕转的发光物质）
+        // 深邃磁力剪切暗隙 + 脊状炽白等离子丝纹 + 盘内暗尘埃丝带（打破光滑丝带感）
         float ridge = 1.0 - abs(2.0 * streams - 1.0);
         float filaments = pow(clamp(ridge, 0.0, 1.0), 1.85);
         float lanes = 0.09 + 0.91 * pow(smoothstep(0.20, 0.90, arms * 0.54 + filaments * 0.46), 1.48);
 
-        float radialFade = smoothstep(diskIn, diskIn + 0.26, hr) * smoothstep(diskOut, 2.30, hr);
+        // 细颗粒星尘质感（随高倍透镜压缩平滑退化，保证零噪点）
+        float dustGrit = mix(0.50, vnoise3(vec3(pWarp2 * 34.0, rAdv * 5.0)), highMask);
+        float dustFine = mix(0.50, vnoise3(vec3(pWarp1 * 56.0, rAdv * 7.0)), highMask * highMask);
+        float gritTex = 0.68 + 0.62 * smoothstep(0.22, 0.86, dustGrit * 0.6 + dustFine * 0.4);
+
+        // 嵌入盘面中外的暗尘埃遮光带（吞噬局部亮度、保留暖红余烬边界）
+        float darkBandN = fbmWorld3(vec3(pWarp1 * 3.8 + vec2(3.7, -2.1), rAdv * 0.68 + 13.0));
+        float darkDustLane = smoothstep(0.50, 0.80, darkBandN)
+                           * smoothstep(2.05, 3.65, hr)
+                           * (0.45 + 0.55 * midMask);
+
+        float radialFade = smoothstep(diskIn, diskIn + 0.28, hr) * smoothstep(diskOut, 2.35, hr);
         float gravRedshift = sqrt(clamp(1.0 - 0.96 / max(hr, 1.02), 0.12, 1.0));
 
-        float plasmaDensity = radialFade * (0.12 + 0.88 * arms) * (0.45 + 0.75 * fine) * lanes;
+        float plasmaDensity = radialFade * (0.14 + 0.86 * arms) * (0.42 + 0.78 * fine) * lanes * gritTex;
 
-        // 三层流畅、无锯齿、加速绕转的发光物质团块与炽热彗星拖尾
+        // 三层流畅、无锯齿、加速绕转的发光气云团块与彗星拖尾（叠加微絮状云气破碎感）
         float ang01 = atan(hit.z, hit.x) * INV_TAU + 0.5;
-        vec2 cMacro = evalClumpLayer(ang01, hr, 0.92, 10.0, 14.0, 0.68, 1.0, diskIn + 0.15, diskOut - 0.2, aaSoft) * clumpMacroMask;
-        vec2 cMid   = evalClumpLayer(ang01, hr, 0.54, 17.0, 17.5, 0.98, 2.0, diskIn + 0.05, diskOut - 0.9, aaSoft) * clumpDetailMask;
-        vec2 cInner = evalClumpLayer(ang01, hr, 0.36, 24.0, 21.5, 1.38, 3.0, diskIn,        4.5,           aaSoft) * clumpDetailMask;
+        vec2 cMacro = evalClumpLayer(ang01, hr, 0.92, 10.0, 14.0, 0.68, 1.0, diskIn + 0.15, diskOut - 0.3, aaSoft) * clumpMacroMask;
+        vec2 cMid   = evalClumpLayer(ang01, hr, 0.54, 17.0, 17.5, 0.98, 2.0, diskIn + 0.05, diskOut - 1.1, aaSoft) * clumpDetailMask;
+        vec2 cInner = evalClumpLayer(ang01, hr, 0.36, 24.0, 21.5, 1.38, 3.0, diskIn,        4.6,           aaSoft) * clumpDetailMask;
 
-        float clumpLum = cMacro.x * 1.15 + cMid.x * 1.65 + cInner.x * 2.15;
-        float clumpHeat = (cMacro.y * 1.15 + cMid.y * 1.65 + cInner.y * 2.15) / max(clumpLum, 1e-4);
+        float wispBreakup = mix(1.0, 0.54 + 0.72 * smoothstep(0.24, 0.86, fine * 0.55 + dustGrit * 0.45), highMask);
+        float clumpLum = (cMacro.x * 0.88 + cMid.x * 1.24 + cInner.x * 1.66) * wispBreakup;
+        float clumpHeat = (cMacro.y * 0.88 + cMid.y * 1.24 + cInner.y * 1.66) / max(cMacro.x * 0.88 + cMid.x * 1.24 + cInner.x * 1.66, 1e-4);
+
+        // 沿开普勒螺旋切变高速飘洒的细微发光星尘与外盘灼热碎屑微粒
+        float motes1 = evalDustMotes(ang01, hr, 0.28, 38.0, 17.5, 1.02, 4.0, aaSoft);
+        float motes2 = evalDustMotes(ang01, hr, 0.19, 60.0, 21.5, 1.42, 7.0, aaSoft);
+        float motesOuter = evalDustMotes(ang01, hr, 0.38, 28.0, 13.0, 0.62, 11.0, aaSoft) * smoothstep(2.6, 4.8, hr);
+        float dustMotes = (motes1 * 1.10 + motes2 * 0.88 + motesOuter * 1.25) * highMask * radialFade * (0.55 + 0.45 * lanes);
 
         // 强相对论多普勒聚束
         vec3 tang = normalize(vec3(-hit.z, 0.0, hit.x));
         float vOrb = clamp(0.75 * invSqrtR, 0.0, 0.78);
         float cosTheta = dot(tang, normalize(vel));
-        float doppler = pow(clamp(1.0 + vOrb * cosTheta, 0.26, 2.35), 2.95);
+        float doppler = pow(clamp(1.0 + vOrb * cosTheta, 0.26, 2.35), 2.82);
 
-        float baseTemp = pow(diskIn / hr, 0.68) * 0.70 + arms * 0.20 + filaments * 0.18 + (doppler - 1.0) * 0.16;
-        float totalTemp = clamp(baseTemp + clamp(clumpLum * 0.24, 0.0, 0.45), 0.0, 1.0);
+        float baseTemp = pow(diskIn / hr, 0.68) * 0.66 + arms * 0.18 + filaments * 0.16 + (doppler - 1.0) * 0.14 - darkDustLane * 0.42;
+        float totalTemp = clamp(baseTemp + clamp(clumpLum * 0.20, 0.0, 0.40), 0.0, 1.0);
 
-        // 适度压低连续背景底盘亮度，让高能发光团块与灼热丝纹在整张盘面鲜明跃出
-        vec3 diskCol = blackbody(totalTemp) * doppler * 1.22;
-        vec3 clumpCol = mix(vec3(1.00, 0.44, 0.04), vec3(1.00, 0.96, 0.76), clamp(clumpHeat, 0.0, 1.0));
-        diskCol += clumpCol * clumpLum * doppler * (1.75 + 0.85 * smoothstep(4.6, 1.5, hr));
+        // 适度压低连续底盘亮度，让高能气云团块、细碎发光微尘与暗尘遮光带形成丰富层次
+        vec3 diskCol = blackbody(totalTemp) * doppler * 1.10 * (1.0 - 0.78 * darkDustLane);
+        // 暗尘带被盘面强光透射出的暖铜红余烬边缘
+        float dustEdgeGlow = darkDustLane * (1.0 - darkDustLane) * 4.0 * radialFade;
+        diskCol += vec3(0.86, 0.24, 0.06) * dustEdgeGlow * doppler * 1.05;
+
+        vec3 clumpCol = mix(vec3(1.00, 0.46, 0.06), vec3(1.00, 0.95, 0.78), clamp(clumpHeat, 0.0, 1.0));
+        diskCol += clumpCol * clumpLum * doppler * (1.42 + 0.78 * smoothstep(4.6, 1.5, hr)) * (1.0 - 0.62 * darkDustLane);
+
+        // 灼热发光微尘粒（在气流与暗尘边沿闪烁星尘碎屑感）
+        vec3 moteCol = mix(vec3(1.00, 0.66, 0.28), vec3(1.00, 0.97, 0.84), smoothstep(6.2, 1.8, hr));
+        diskCol += moteCol * dustMotes * (0.45 + 0.75 * doppler) * 2.85;
 
         // 顺行极速内缘等离子蓝移电弧 + 逆行侧深红余烬
-        diskCol += vec3(0.28, 0.62, 1.00) * pow(max(0.0, doppler - 1.46), 1.35) * (0.22 + 0.48 * cInner.x);
-        diskCol += vec3(0.60, 0.03, 0.03) * max(0.0, 1.0 - doppler) * 0.44;
+        diskCol += vec3(0.28, 0.62, 1.00) * pow(max(0.0, doppler - 1.46), 1.35) * (0.20 + 0.44 * cInner.x);
+        diskCol += vec3(0.58, 0.04, 0.03) * max(0.0, 1.0 - doppler) * 0.46;
         diskCol *= gravRedshift;
 
-        float alpha = clamp((plasmaDensity * 0.82 + clumpLum * 0.72 * radialFade), 0.0, 0.985);
+        // 暗尘带同样贡献不透明度，使前方冷尘能真正遮挡背后的热盘与星空
+        float alpha = clamp((plasmaDensity * 0.78 + clumpLum * 0.66 * radialFade + darkDustLane * 0.58 * radialFade + dustMotes * 0.35), 0.0, 0.985);
         col += trans * diskCol * alpha;
         trans *= (1.0 - alpha);
         if (trans < 0.015) break;
@@ -427,25 +592,28 @@ void main() {
   float coronaGlow = exp(-abs(minR - 1.62) * 3.0) * mix(0.18, 0.82, escapeFade);
 
   float ringBoost = 1.0 + 0.42 * u_scroll + 0.36 * u_flare + 0.65 * u_pulse;
+  // 前景盘面与尘雾遮挡下方光子环时柔和衰减锐环，保持自然透视而不显生硬圆边
+  float ringVis = trans * mix(0.60, 1.0, trans);
 
-  col += trans * (
-    vec3(1.00, 0.92, 0.66) * sharpRing * 1.78 * ringArc +
-    vec3(1.00, 0.48, 0.08) * secondaryRing * 1.36 * (0.85 + 0.3 * ringPulse1) +
-    vec3(1.00, 0.24, 0.04) * coronaGlow * 1.22
+  col += ringVis * (
+    vec3(1.00, 0.92, 0.66) * sharpRing * 1.72 * ringArc +
+    vec3(1.00, 0.48, 0.08) * secondaryRing * 1.32 * (0.85 + 0.3 * ringPulse1) +
+    vec3(1.00, 0.24, 0.04) * coronaGlow * 1.18
   ) * ringDoppler * ringBoost;
 
-  // 极区同步辐射等离子日冕 + 点击触发的南北极相对论高能喷流射线（Blazar / Quasar Bipolar Jets）
+  // 极区同步辐射等离子日冕 + 点击触发的南北极相对论高能喷流射线（严格位于事件视界阴影之外，不污染纯粹黑核）
   vec2 pAxis = rot2(p, roll);
   float absY = abs(pAxis.y);
   float absX = abs(pAxis.x);
-  // 抛物线磁喷嘴准直包络：从南北极事件视界附近极窄束流向外柔和扩散
-  float nozzleW = 0.036 + 0.068 * pow(max(absY - 0.25, 0.0), 0.92);
-  float idleCore = exp(-pow(absX / (nozzleW * 1.35), 2.0)) * smoothstep(0.30, 0.72, absY) * smoothstep(1.95, 0.65, length(pAxis));
+  float poleOutside = captured ? 0.0 : smoothstep(1.48, 1.82, minR);
+  // 抛物线磁喷嘴准直包络：从南北极事件视界外缘极窄束流向外柔和扩散
+  float nozzleW = 0.036 + 0.068 * pow(max(absY - 0.36, 0.0), 0.92);
+  float idleCore = poleOutside * exp(-pow(absX / (nozzleW * 1.35), 2.0)) * smoothstep(0.46, 0.82, absY) * smoothstep(2.05, 0.72, length(pAxis));
   if (idleCore > 0.004) {
     float jetNoise = vnoise3(vec3(pAxis * vec2(10.0, 2.2), mod(u_time * 1.6, 256.0) - absY * 2.4));
     float jetStreak = pow(clamp(jetNoise, 0.0, 1.0), 2.0) * idleCore;
-    vec3 jetCol = mix(vec3(0.32, 0.66, 1.00), vec3(1.00, 0.68, 0.34), smoothstep(0.55, 1.35, absY));
-    col += trans * jetCol * jetStreak * (0.48 + 0.42 * u_flare);
+    vec3 jetCol = mix(vec3(0.32, 0.66, 1.00), vec3(1.00, 0.68, 0.34), smoothstep(0.62, 1.45, absY));
+    col += trans * jetCol * jetStreak * (0.42 + 0.42 * u_flare);
   }
 
   // 点击黑洞时从南北极沿磁轴猛烈喷射相对论高能射线束（无廉价同心圆波）
@@ -486,30 +654,58 @@ void main() {
   }
 
   float lensingBoost = 1.0 + 2.25 * exp(-abs(minR - 1.72) * 2.1);
-  if (!captured && trans > 0.01) {
-    col += trans * sampleSky(normalize(vel), lensingBoost);
+  float skyEscape = smoothstep(1.44, 1.58, minR);
+  vec3 skyCol = vec3(0.0);
+  if (!captured && trans > 0.01 && skyEscape > 0.001) {
+    skyCol = trans * skyEscape * sampleSky(normalize(vel), lensingBoost);
+    col += skyCol;
+  }
+
+  // 环绕黑洞与外盘的大气散射云雾（带柔和飘散卷云纹理，衬出星雾层次并守住纯粹黑核）
+  float pRad = length(p);
+  float haloShell = smoothstep(0.36, 0.66, pRad) * exp(-max(0.0, pRad - 0.46) * 1.18);
+  vec2 pHaze = rot2(p, roll * 0.85) * vec2(1.15, 1.85);
+  float hazeBase = fbmWorld3(vec3(pHaze + vec2(u_time * 0.028, -u_time * 0.015), mod(u_time * 0.05, 256.0)));
+  float hazeBillow = fbmWorld3(vec3(pHaze * 1.85 + vec2(hazeBase * 0.95, -hazeBase * 0.72), mod(u_time * 0.08, 256.0) + 17.0));
+  float mistVeil = smoothstep(0.28, 0.84, hazeBase * 0.45 + hazeBillow * 0.55) * haloShell * (0.35 + 0.65 * smoothstep(1.38, 1.66, minR));
+  vec3 warmScat = mix(vec3(0.32, 0.12, 0.08), vec3(0.84, 0.40, 0.13), smoothstep(1.38, 0.46, pRad));
+  vec3 coolEdgeScat = vec3(0.14, 0.22, 0.38) * smoothstep(0.66, 1.48, pRad) * mistVeil * 0.56;
+  vec3 haloMist = warmScat * mistVeil * (0.48 + 0.20 * u_flare + 0.22 * clamp(mistAccum, 0.0, 1.0)) + coolEdgeScat;
+  col += haloMist;
+
+  // 多景深前景漂浮宇宙微尘（暖金受光微尘 + 深空冷银星尘浮粒，带柔和光晕）
+  vec2 fgDust = evalForegroundDust(p, u_time);
+  if (fgDust.x + fgDust.y > 0.002) {
+    float textSide = smoothstep(-1.25, 0.05, p.x);
+    float nearDiskGlow = exp(-pRad * 0.92);
+    vec3 fgCoreCol = mix(vec3(0.76, 0.84, 1.00), vec3(1.00, 0.82, 0.56), clamp(nearDiskGlow * 1.45, 0.0, 1.0));
+    vec3 fgHaloCol = mix(vec3(0.45, 0.62, 0.92), vec3(1.00, 0.52, 0.18), clamp(nearDiskGlow * 1.65, 0.0, 1.0));
+    float shadowKeep = mix(0.20, 1.0, smoothstep(1.36, 1.58, minR));
+    float dustWeight = (0.48 + 0.52 * textSide) * shadowKeep;
+    col += (fgCoreCol * fgDust.x * 0.92 + fgHaloCol * fgDust.y * 0.46) * (0.42 + 0.68 * nearDiskGlow) * dustWeight;
   }
 
   // ACES 色调映射 + 高饱和保持
+  vec3 rawDiskCol = max(col - skyCol * 0.78 - coolEdgeScat * 0.85, vec3(0.0));
   col = acesTone(col * 1.04);
-  col = boostSaturation(col, 1.28);
+  col = boostSaturation(col, 1.24);
 
   vec3 darkBg = vec3(0.031, 0.031, 0.043);   // #08080b
   vec3 lightBg = vec3(0.918, 0.910, 0.886);  // #eae8e2
 
-  float vignette = smoothstep(1.42, 0.40, length((v_uv - 0.5) * vec2(1.26, 1.56)));
+  float vignette = smoothstep(1.52, 0.36, length((v_uv - 0.5) * vec2(1.20, 1.48)));
   vec3 voidCol = mix(darkBg, max(col, darkBg * 0.72), vignette);
 
-  // 白洞 / 照相底片（PLATE）模式：高饱和度冷蔚蓝 + 炽烈朱砂反相光谱，按透射率平滑保留纯白奇点核（杜绝前盘撕裂）
+  // 白洞 / 照相底片（PLATE）模式：高饱和度冷蔚蓝 + 炽烈朱砂反相光谱，抑制微弱深空底雾防止底片发灰，平滑保留纯白奇点核（杜绝布尔硬切边）
+  vec3 plateSrc = boostSaturation(acesTone(rawDiskCol * 1.04), 1.24);
   vec3 invTone = vec3(
-    pow(col.r, 0.88) * 0.25 + col.g * 0.65 + col.b * 0.75,
-    pow(col.g, 0.92) * 0.45 + col.r * 0.45,
-    col.r * 0.22 + col.g * 0.14
+    pow(plateSrc.r, 0.88) * 0.25 + plateSrc.g * 0.65 + plateSrc.b * 0.75,
+    pow(plateSrc.g, 0.92) * 0.45 + plateSrc.r * 0.45,
+    plateSrc.r * 0.22 + plateSrc.g * 0.14
   );
   vec3 plateCol = clamp(lightBg - invTone * 1.06, 0.0, 1.0);
-  if (captured) {
-    plateCol = mix(plateCol, vec3(0.972, 0.966, 0.946), 0.82 * trans);
-  }
+  float plateCoreMask = smoothstep(1.56, 1.32, minR) * pow(clamp(trans, 0.0, 1.0), 1.55);
+  plateCol = mix(plateCol, vec3(0.972, 0.966, 0.946), 0.84 * plateCoreMask);
   plateCol = boostSaturation(plateCol, 1.26);
   plateCol = mix(lightBg, plateCol, vignette);
 
