@@ -140,7 +140,7 @@ function initCosmosField() {
   let isLight = document.documentElement.dataset.theme === 'light';
 
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     w = Math.max(1, window.innerWidth);
     h = Math.max(1, window.innerHeight);
     if (hero) heroHeight = Math.max(1, hero.offsetHeight);
@@ -231,8 +231,8 @@ function initCosmosField() {
     return ratio;
   };
 
-  // 非首页背景星空以 ~30fps 运行，省电且视觉同样平滑；首页随滚动交互保持顺滑
-  const frameInterval = hero ? 16 : 32;
+  // 全站背景星空统一以 ~30fps 运行，避免在首页与 WebGL 首屏叠加双 60fps 合成开销
+  const frameInterval = 32;
   const DARK_TONES = ['#fff1d6', '#ff7638', '#8fb3ff'] as const;
   const LIGHT_TONES = ['#0d0d10', '#e4430a', '#2f5bd3'] as const;
 
