@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #1a1a2e; }
+      .subtitle { font-size: 12.5px; fill: #4a5568; }
+      .panel-title { font-size: 16.5px; font-weight: 700; fill: #ffffff; }
+      .sec-title { font-size: 13.5px; font-weight: 700; fill: #1a202c; }
+      .body { font-size: 11.5px; fill: #2d3748; }
+      .small { font-size: 10.6px; fill: #4a5568; }
+      .tag { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="880" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="600" y="34" text-anchor="middle" class="title">全面从严治党与党的自我革命结构图（第十七章）</text>
+  <text x="600" y="55" text-anchor="middle" class="subtitle">“两个答案” · 核心要义与“四个全”体系 · 党建总要求 · 党性党风党纪 · 一体推进“三不腐” · 大党独有难题 · “十三个坚持”</text>
+
+  <!-- ==================== ROW 1 LEFT: 两个答案与伟大革命辩证关系 ==================== -->
+  <rect x="24" y="72" width="564" height="202" rx="10" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="24" y="72" width="564" height="36" rx="10" fill="#991b1b"/>
+  <rect x="24" y="96" width="564" height="12" fill="#991b1b"/>
+  <text x="306" y="96" text-anchor="middle" class="panel-title">跳出历史周期率“两个答案”与伟大革命辩证统一</text>
+
+  <!-- Answer 1 & 2 boxes -->
+  <rect x="38" y="118" width="256" height="72" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="48" y="126" width="110" height="20" rx="4" fill="#1e40af"/>
+  <text x="103" y="140" text-anchor="middle" class="tag">第一个答案（外靠）</text>
+  <text x="164" y="141" class="sec-title" style="fill:#1e3a8a;">毛泽东 · 延安窑洞</text>
+  <text x="48" y="162" class="body" style="font-weight:700;">“让人民来监督政府”</text>
+  <text x="48" y="180" class="small">发展人民民主、接受人民监督</text>
+
+  <rect x="318" y="118" width="256" height="72" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="328" y="126" width="110" height="20" rx="4" fill="#b91c1c"/>
+  <text x="383" y="140" text-anchor="middle" class="tag">第二个答案（内靠）</text>
+  <text x="444" y="141" class="sec-title" style="fill:#991b1b;">习近平 · 新时代</text>
+  <text x="328" y="162" class="body" style="font-weight:700;">“自我革命”（显著标志/最大优势）</text>
+  <text x="328" y="180" class="small">全面从严治党是新时代自我革命伟大实践</text>
+
+  <text x="306" y="158" text-anchor="middle" class="sec-title" style="fill:#b91c1c; font-size:16px;">＋</text>
+
+  <!-- Bottom strip inside Row 1 Left -->
+  <rect x="38" y="198" width="536" height="66" rx="6" fill="#ffffff" stroke="#e5a0a0" stroke-width="1"/>
+  <text x="50" y="217" class="body" style="fill:#991b1b; font-weight:700;">• 双向辩证：以伟大自我革命引领伟大社会革命，以伟大社会革命促进伟大自我革命</text>
+  <text x="50" y="236" class="small">• 勇气底气：除了国家、民族、人民的利益，没有任何自己的特殊利益</text>
+  <text x="50" y="254" class="small">• “四个自我”途径：自我净化（清病毒）· 自我完善（补短板）· 自我革新（破弊端）· 自我提高（增本领）</text>
+
+  <!-- ==================== ROW 1 RIGHT: 核心要义与“四个全”体系 ==================== -->
+  <rect x="612" y="72" width="564" height="202" rx="10" fill="#f8faff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="612" y="72" width="564" height="36" rx="10" fill="#1e3a8a"/>
+  <rect x="612" y="96" width="564" height="12" fill="#1e3a8a"/>
+  <text x="894" y="96" text-anchor="middle" class="panel-title">全面从严治党核心要义与“四个全”制度体系</text>
+
+  <!-- 核心·基础·关键·要害 -->
+  <rect x="626" y="118" width="536" height="68" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="638" y="137" class="sec-title" style="fill:#1e3a8a;">核心要义十六字诀（“打铁必须自身硬” · 鲜明主题）：</text>
+  <text x="638" y="157" class="body"><tspan font-weight="700" fill="#b91c1c">核心</tspan>是加强党的领导　｜　<tspan font-weight="700" fill="#1d4ed8">基础</tspan>在全面（管全党治全党、各领域全落到）</text>
+  <text x="638" y="176" class="body"><tspan font-weight="700" fill="#b45309">关键</tspan>在严（真管真严、敢管敢严、长管长严）　｜　<tspan font-weight="700" fill="#15803d">要害</tspan>在治（党委主体责任＋纪委监督责任）</text>
+
+  <!-- 四个全体系 -->
+  <rect x="626" y="194" width="536" height="70" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
+  <text x="638" y="213" class="sec-title" style="fill:#1e3a8a;">健全全面从严治党体系“四个全”：</text>
+  <text x="638" y="233" class="body">① <tspan font-weight="700">内容上全涵盖</tspan>（党建推进到哪体系建到哪）　② <tspan font-weight="700">对象上全覆盖</tspan>（各级组织和全体党员无死角）</text>
+  <text x="638" y="253" class="body">③ <tspan font-weight="700">责任上全链条</tspan>（全党动手一起抓、咬住问责）④ <tspan font-weight="700">制度上全贯通</tspan>（制度治党、依规治党联动）</text>
+
+  <!-- ==================== ROW 2 LEFT: 新时代党的建设总要求与党性党风党纪 ==================== -->
+  <rect x="24" y="286" width="564" height="312" rx="10" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.5"/>
+  <rect x="24" y="286" width="564" height="36" rx="10" fill="#9a3412"/>
+  <rect x="24" y="310" width="564" height="12" fill="#9a3412"/>
+  <text x="306" y="310" text-anchor="middle" class="panel-title">新时代党的建设总要求（p.342）与党性·党风·党纪</text>
+
+  <!-- 总要求骨架 -->
+  <rect x="38" y="332" width="536" height="158" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="50" y="352" class="body">• <tspan font-weight="700" fill="#9a3412">主　线</tspan>：加强党的长期执政能力建设、先进性和纯洁性建设</text>
+  <text x="50" y="372" class="body">• <tspan font-weight="700" fill="#b91c1c">统　领</tspan>：<tspan font-weight="700">党的政治建设</tspan>（根本性建设；首要任务：保证全党服从中央，维护权威和集中统一领导）</text>
+  <text x="50" y="392" class="body">• <tspan font-weight="700" fill="#1d4ed8">根　基</tspan>：<tspan font-weight="700">坚定理想信念宗旨</tspan>（思想建设是基础性建设；解决世界观人生观价值观“总开关”）</text>
+  <text x="50" y="412" class="body">• <tspan font-weight="700" fill="#15803d">着力点</tspan>：调动全党积极性、主动性、创造性</text>
+  <text x="50" y="432" class="body">• <tspan font-weight="700" fill="#6d28d9">组　织</tspan>：新时代组织路线（重点：严密组织体系；关键：忠诚干净担当高素质专业化干部队伍）</text>
+  <text x="50" y="452" class="body">• <tspan font-weight="700" fill="#0f766e">贯　穿</tspan>：<tspan font-weight="700">制度建设</tspan>（长远之策、根本之策；党内法规以<tspan font-weight="700">党章</tspan>为根本、<tspan font-weight="700">民主集中制</tspan>为核心）</text>
+  <text x="50" y="474" class="small" style="fill:#9a3412; font-weight:700;">★ 政治三力：政治判断力、政治领悟力、政治执行力 ｜ 党内监督在各类监督中最根本、第一位</text>
+
+  <!-- 党性·党风·党纪 -->
+  <rect x="38" y="498" width="536" height="90" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="50" y="518" class="sec-title" style="fill:#92400e;">党性 · 党风 · 党纪有机整体（一起抓）</text>
+  <text x="50" y="538" class="body">• <tspan font-weight="700" fill="#991b1b">党性是根本</tspan>　·　<tspan font-weight="700" fill="#b45309">党风是表现</tspan>　·　<tspan font-weight="700" fill="#1e40af">党纪是保障</tspan></text>
+  <text x="50" y="557" class="small">• 作风建设：中央八项规定开局破题；<tspan font-weight="700">作风问题核心是党同人民群众的关系问题</tspan>（纠治“四风”）</text>
+  <text x="50" y="575" class="small">• 纪律建设：<tspan font-weight="700">全面从严治党的治本之策</tspan>；纪严于法、纪在法前；学党章作必修课，铁纪“长牙”发威</text>
+
+  <!-- ==================== ROW 2 RIGHT: 反腐败斗争与一体推进“三不腐” ==================== -->
+  <rect x="612" y="286" width="564" height="312" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+  <rect x="612" y="286" width="564" height="36" rx="10" fill="#831843"/>
+  <rect x="612" y="310" width="564" height="12" fill="#831843"/>
+  <text x="894" y="310" text-anchor="middle" class="panel-title">坚定不移推进反腐败斗争（最彻底的自我革命）</text>
+
+  <!-- 定位 -->
+  <rect x="626" y="332" width="536" height="50" rx="6" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+  <text x="638" y="352" class="body">• <tspan font-weight="700" fill="#9d174d">政治定位</tspan>：危害党生命力战斗力的<tspan font-weight="700">最大毒瘤</tspan>、党长期执政面临的<tspan font-weight="700">最大威胁</tspan>、治党“必答题”</text>
+  <text x="638" y="371" class="small">• 反腐败斗争取得<tspan font-weight="700">压倒性胜利并全面巩固</tspan>；坚持无禁区、全覆盖、零容忍，永远吹冲锋号</text>
+
+  <!-- 一体推进三不腐 -->
+  <rect x="626" y="390" width="536" height="114" rx="6" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+  <text x="894" y="410" text-anchor="middle" class="sec-title" style="fill:#831843;">一体推进“不敢腐、不能腐、不想腐”（同时发力 · 同向发力 · 综合发力）</text>
+
+  <rect x="638" y="420" width="164" height="72" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="720" y="440" text-anchor="middle" class="sec-title" style="fill:#b91c1c;">不敢腐（前提）</text>
+  <text x="720" y="459" text-anchor="middle" class="small">严格执纪执法·零容忍</text>
+  <text x="720" y="476" text-anchor="middle" class="small">高压震慑 · 敬畏党纪国法</text>
+
+  <rect x="812" y="420" width="164" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="894" y="440" text-anchor="middle" class="sec-title" style="fill:#1d4ed8;">不能腐（关键）</text>
+  <text x="894" y="459" text-anchor="middle" class="small">科学配置权力·扎紧笼子</text>
+  <text x="894" y="476" text-anchor="middle" class="small">前移关口 · 深化源头治理</text>
+
+  <rect x="986" y="420" width="164" height="72" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="1068" y="440" text-anchor="middle" class="sec-title" style="fill:#15803d;">不想腐（根本）</text>
+  <text x="1068" y="459" text-anchor="middle" class="small">理想信念教育·党性觉悟</text>
+  <text x="1068" y="476" text-anchor="middle" class="small">廉洁文化 · 正本清源固本</text>
+
+  <!-- 标本兼治举措 -->
+  <rect x="626" y="512" width="536" height="76" rx="6" fill="#fdf4ff" stroke="#c084fc" stroke-width="1"/>
+  <text x="638" y="532" class="body">• <tspan font-weight="700" fill="#831843">“打虎”“拍蝇”“猎狐”</tspan>多管齐下：受贿行贿一起查；整治群众身边微腐败；“天网行动”追逃追赃</text>
+  <text x="638" y="552" class="body">• <tspan font-weight="700" fill="#831843">制度反腐与监督体制</tspan>：深化国家监察体制改革（监委与纪委合署办公）；巡视利剑＋派驻监督</text>
+  <text x="638" y="572" class="small">• 把权力关进制度笼子（核心是制约和监督权力）；遏制增量、清除存量，实现干部清正、政府清廉、政治清明</text>
+
+  <!-- ==================== ROW 3 LEFT: 大党独有难题与“三个务必” ==================== -->
+  <rect x="24" y="610" width="564" height="252" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="24" y="610" width="564" height="36" rx="10" fill="#166534"/>
+  <rect x="24" y="634" width="564" height="12" fill="#166534"/>
+  <text x="306" y="634" text-anchor="middle" class="panel-title">大党独有难题（六个“如何始终”）与“三个务必”</text>
+
+  <rect x="38" y="656" width="536" height="132" rx="6" fill="#ffffff" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="50" y="676" class="sec-title" style="fill:#166534;">大党独有难题：六个“如何始终”（长期执政必答课题）</text>
+  <text x="50" y="698" class="body">1. 如何始终<tspan font-weight="700">不忘初心、牢记使命</tspan></text>
+  <text x="310" y="698" class="body">4. 如何始终<tspan font-weight="700">保持干事创业精神状态</tspan></text>
+  <text x="50" y="720" class="body">2. 如何始终<tspan font-weight="700">统一思想、统一意志、统一行动</tspan></text>
+  <text x="310" y="720" class="body">5. 如何始终<tspan font-weight="700">及时发现和解决自身问题</tspan></text>
+  <text x="50" y="742" class="body">3. 如何始终<tspan font-weight="700">具备强大执政能力和领导水平</tspan></text>
+  <text x="310" y="742" class="body">6. 如何始终<tspan font-weight="700">保持风清气正的政治生态</tspan></text>
+  <text x="50" y="766" class="small" style="fill:#15803d;">• 四大考验（执政/改革开放/市场经济/外部环境）与四种危险（精神懈怠/能力不足/脱离群众/消极腐败）</text>
+  <text x="58" y="781" class="small" style="fill:#15803d;">长期存在，管党治党任务比以往任何时候都更为繁重紧迫</text>
+
+  <rect x="38" y="796" width="536" height="54" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="50" y="816" class="sec-title" style="fill:#14532d;">走好新的赶考之路“三个务必”（党的二十大）：</text>
+  <text x="50" y="837" class="body" style="font-weight:700; fill:#14532d;">务必不忘初心、牢记使命 ｜ 务必谦虚谨慎、艰苦奋斗 ｜ 务必敢于斗争、善于斗争</text>
+
+  <!-- ==================== ROW 3 RIGHT: 党建重要思想“十三个坚持” ==================== -->
+  <rect x="612" y="610" width="564" height="252" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="612" y="610" width="564" height="36" rx="10" fill="#334155"/>
+  <rect x="612" y="634" width="564" height="12" fill="#334155"/>
+  <text x="894" y="634" text-anchor="middle" class="panel-title">习近平关于党的建设的重要思想“十三个坚持”（2023.6）</text>
+
+  <rect x="626" y="656" width="536" height="194" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="640" y="676" class="small"><tspan font-weight="700" fill="#991b1b">①</tspan> 坚持和加强党的全面领导</text>
+  <text x="640" y="698" class="small"><tspan font-weight="700" fill="#991b1b">②</tspan> 坚持以党的自我革命引领社会革命</text>
+  <text x="640" y="720" class="small"><tspan font-weight="700" fill="#991b1b">③</tspan> 坚持以党的政治建设统领党的建设各项工作</text>
+  <text x="640" y="742" class="small"><tspan font-weight="700" fill="#991b1b">④</tspan> 坚持江山就是人民、人民就是江山</text>
+  <text x="640" y="764" class="small"><tspan font-weight="700" fill="#991b1b">⑤</tspan> 坚持思想建党、理论强党</text>
+  <text x="640" y="786" class="small"><tspan font-weight="700" fill="#991b1b">⑥</tspan> 坚持严密党的组织体系</text>
+  <text x="640" y="808" class="small"><tspan font-weight="700" fill="#991b1b">⑦</tspan> 坚持造就忠诚干净担当的高素质干部队伍</text>
+
+  <line x1="894" y1="664" x2="894" y2="840" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <text x="908" y="676" class="small"><tspan font-weight="700" fill="#1e40af">⑧</tspan> 坚持聚天下英才而用之</text>
+  <text x="908" y="698" class="small"><tspan font-weight="700" fill="#1e40af">⑨</tspan> 坚持持之以恒正风肃纪</text>
+  <text x="908" y="720" class="small"><tspan font-weight="700" fill="#1e40af">⑩</tspan> 坚持一体推进不敢腐、不能腐、不想腐</text>
+  <text x="908" y="742" class="small"><tspan font-weight="700" fill="#1e40af">⑪</tspan> 坚持完善党和国家监督体系</text>
+  <text x="908" y="764" class="small"><tspan font-weight="700" fill="#1e40af">⑫</tspan> 坚持制度治党、依规治党</text>
+  <text x="908" y="786" class="small"><tspan font-weight="700" fill="#1e40af">⑬</tspan> 坚持落实全面从严治党政治责任</text>
+  <text x="908" y="818" class="small" style="fill:#475569; font-weight:700;">（2023年6月全国组织工作会议首次提出）</text>
+  <text x="640" y="834" class="small" style="fill:#991b1b; font-weight:700;">记法锚点：1领导2引领3统领 · 4人民5思想6组织7干部8人才 · 9正风10反腐11监督12制度13责任</text>
+</svg>

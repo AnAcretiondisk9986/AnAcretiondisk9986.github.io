@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上皮细胞极性特化结构：游离面、侧面四种连接与基底面</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第二章高频简答与选择题核心模式图</text>
+<rect x="18" y="62" width="360" height="360" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="18" y="62" width="360" height="32" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="198" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上皮细胞三面特化分布示意（由顶→底）</text>
+<rect x="48" y="148" width="140" height="198" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="208" y="148" width="140" height="198" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="62" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<rect x="80" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<rect x="98" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<rect x="116" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<rect x="134" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<rect x="152" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<rect x="170" y="128" width="7" height="20" rx="3" fill="#14B8A6" stroke="#0F766E" stroke-width="1"/>
+<text x="118" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">微绒毛（微丝｜吸收）</text>
+<rect x="222" y="114" width="6" height="34" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="244" y="114" width="6" height="34" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="266" y="114" width="6" height="34" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="288" y="114" width="6" height="34" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="310" y="114" width="6" height="34" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="332" y="114" width="6" height="34" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+<text x="278" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">纤毛（9+2微管｜摆动）</text>
+<ellipse cx="118" cy="272" rx="28" ry="20" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+<text x="118" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">细胞核</text>
+<ellipse cx="278" cy="272" rx="28" ry="20" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+<text x="278" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">细胞核</text>
+<rect x="184" y="164" width="28" height="14" rx="3" fill="#DC2626"/>
+<text x="198" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">①紧密</text>
+<rect x="184" y="198" width="28" height="14" rx="3" fill="#D97706"/>
+<text x="198" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D97706" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">②黏着</text>
+<rect x="184" y="234" width="28" height="14" rx="3" fill="#2563EB"/>
+<text x="198" y="230" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">③桥粒</text>
+<rect x="184" y="278" width="28" height="14" rx="3" fill="#16A34A"/>
+<text x="198" y="274" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">④缝隙</text>
+<rect x="38" y="354" width="320" height="16" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+<text x="198" y="366" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">基膜 = 基板（上皮分泌）+ 网板（成纤维细胞分泌）</text>
+<rect x="38" y="376" width="320" height="34" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+<text x="198" y="397" text-anchor="middle" font-size="9.6" font-weight="600" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">基底面特化：基膜 + 半桥粒（固着）+ 质膜内褶（扩大面积/水盐转运）</text>
+<rect x="392" y="62" width="550" height="360" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="392" y="62" width="550" height="32" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="667" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">侧面四种细胞连接要点精析（自上而下构成“连接复合体”）</text>
+<rect x="406" y="104" width="522" height="68" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="418" y="125" text-anchor="start" font-size="12" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 紧密连接（封闭连接）</text>
+<text x="418" y="145" text-anchor="start" font-size="10.6" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：相邻膜外层形成 2~4 个点状融合，间隙消失</text>
+<text x="418" y="162" text-anchor="start" font-size="10.6" font-weight="700" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">功能：屏障作用：阻挡大分子从细胞间隙穿过（参与血-脑、血-睾屏障）</text>
+<rect x="406" y="182" width="522" height="68" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<text x="418" y="203" text-anchor="start" font-size="12" font-weight="700" fill="#D97706" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 黏着小带（中间连接）</text>
+<text x="418" y="223" text-anchor="start" font-size="10.6" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：间隙 15~20 nm，跨膜蛋白=钙黏蛋白；胞质附微丝</text>
+<text x="418" y="240" text-anchor="start" font-size="10.6" font-weight="700" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">功能：微丝交织形成微绒毛基部的终末网；黏着、保持形态、传递收缩力</text>
+<rect x="406" y="260" width="522" height="68" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="418" y="281" text-anchor="start" font-size="12" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 桥粒（黏着斑）</text>
+<text x="418" y="301" text-anchor="start" font-size="10.6" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：间隙 20~30 nm，有致密中间线；胞质侧附 10nm 角蛋白丝</text>
+<text x="418" y="318" text-anchor="start" font-size="10.6" font-weight="700" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">功能：最牢固的斑状“铆钉”连接（心肌闰盘、表皮棘细胞最发达）</text>
+<rect x="406" y="338" width="522" height="68" rx="7" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.3"/>
+<text x="418" y="359" text-anchor="start" font-size="12" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">4. 缝隙连接（通信连接）</text>
+<text x="418" y="379" text-anchor="start" font-size="10.6" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：间隙仅 3 nm，6 个连接蛋白构成连接子小管</text>
+<text x="418" y="396" text-anchor="start" font-size="10.6" font-weight="700" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">功能：通过 &lt;1500 Da 小分子和离子，实现电冲动与代谢直接通信（心肌/平滑肌）</text>
+</svg>

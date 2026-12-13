@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 2-2  同方向同频率简谐振动的旋转矢量合成</text>
+  
+    <rect x="20" y="44" width="390" height="212" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 同方向同频率合成（平行四边形法则）</text>
+    <line x1="45" y1="206" x2="385" y2="206" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+    <text x="390" y="210" font-size="12" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan></text>
+
+    <!-- Staggered angle arcs -->
+    <path d="M 98 206 A 28 28 0 0 0 89.9 186.3" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <path d="M 120 206 A 50 50 0 0 0 113.7 181.7" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <path d="M 142 206 A 72 72 0 0 0 139.8 188.2" fill="none" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="2,2"/>
+
+    <!-- Parallelogram dashed sides -->
+    <line x1="185" y1="92" x2="350" y2="50" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <line x1="235" y1="164" x2="350" y2="50" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+    <!-- Vectors -->
+    <line x1="70" y1="206" x2="185" y2="92" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    <text x="107.19999999999999" y="136.72" font-size="13" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+
+    <line x1="70" y1="206" x2="235" y2="164" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+    <text x="182.2" y="167.44" font-size="13" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <line x1="70" y1="206" x2="350" y2="50" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-red)"/>
+    <text x="216.8" y="106.63999999999999" font-size="13.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> (合振幅)</text>
+
+    <!-- Angle labels cleanly spaced -->
+    <text x="99" y="185" font-size="11.5" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <text x="123" y="189" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan></text>
+    <text x="146" y="200" font-size="11.5" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+    <line x1="350" y1="50" x2="350" y2="206" stroke="#475569" stroke-dasharray="3,3"/>
+    <text x="195.0" y="224" font-size="12" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <!-- Right panel: special cases -->
+    <rect x="425" y="44" width="315" height="212" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="440" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 相位差 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δφ</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> 决定合振幅</text>
+
+    <text x="442" y="96" font-size="12" font-weight="700" fill="#2563eb">1) 同相：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δφ</tspan> = ±2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">kπ</tspan> ⇒ <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>（最大）</text>
+    <line x1="450" y1="114" x2="530" y2="114" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+    <line x1="534" y1="114" x2="594" y2="114" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+    <text x="610" y="118" font-size="12" font-weight="700" fill="#dc2626">加强</text>
+
+    <text x="442" y="150" font-size="12" font-weight="700" fill="#dc2626">2) 反相：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δφ</tspan> = ±(2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan>+1)<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">π</tspan> ⇒ <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> = |<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>|（最小）</text>
+    <line x1="450" y1="168" x2="545" y2="168" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+    <line x1="595" y1="168" x2="550" y2="168" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+    <text x="610" y="172" font-size="12" font-weight="700" fill="#dc2626">减弱</text>
+
+    <text x="442" y="204" font-size="12" font-weight="700" fill="#0f172a">3) 一般公式：</text>
+    <!-- Crisp SVG square root radical -->
+    <text x="442" y="233" font-size="12.5" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> =</text>
+    <path d="M 467 228 L 471 228 L 475 236 L 481 215 L 702 215" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>
+    <text x="484" y="233" font-size="12" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan><tspan baseline-shift="super" font-size="74%">2</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan><tspan baseline-shift="super" font-size="74%">2</tspan> + 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> cos(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>)</text>
+    
+</svg>

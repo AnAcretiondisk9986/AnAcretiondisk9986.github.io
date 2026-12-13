@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450">
+  <rect x="0" y="0" width="960" height="450" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三型毛细血管电镜结构 与 胸腺・淋巴结・脾免疫分区对照</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第9章 循环系统 + 第10章 免疫系统 必考对比</text>
+<rect x="18" y="62" width="296" height="118" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="18" y="62" width="296" height="30" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="166" y="82" text-anchor="middle" font-size="12.2" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">连续毛细血管</text>
+<text x="30" y="112" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：内皮连续、紧密连接；基膜完整；</text>
+<text x="30" y="129" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">胞质含大量吞饮小泡</text>
+<text x="30" y="155" text-anchor="start" font-size="9.8" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">分布：结缔组织/肌/肺/中枢(血-脑屏障)</text>
+<rect x="332" y="62" width="296" height="118" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="332" y="62" width="296" height="30" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/>
+<text x="480" y="82" text-anchor="middle" font-size="12.2" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">有孔毛细血管</text>
+<text x="344" y="112" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：内皮薄部有贯穿孔(有或无隔膜)；</text>
+<text x="344" y="129" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">基膜连续完整</text>
+<text x="344" y="155" text-anchor="start" font-size="9.8" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">分布：胃肠/内分泌腺/肾血管球(无隔膜)</text>
+<rect x="646" y="62" width="296" height="118" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.4"/>
+<rect x="646" y="62" width="296" height="30" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="794" y="82" text-anchor="middle" font-size="12.2" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">血窦（窦状毛细血管）</text>
+<text x="658" y="112" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结构：管腔大而不规则；内皮间隙宽；</text>
+<text x="658" y="129" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">基膜不连续或缺如（含巨噬细胞）</text>
+<text x="658" y="155" text-anchor="start" font-size="9.8" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">分布：肝/脾/骨髓/部分内分泌腺(大分子出入)</text>
+<rect x="18" y="194" width="296" height="238" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4"/>
+<rect x="18" y="194" width="296" height="32" rx="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+<text x="166" y="215" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">胸腺（中枢免疫器官：T 细胞分化成熟）</text>
+<text x="30" y="248" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 结构单位：胸腺小叶（分皮质与髓质）</text>
+<text x="30" y="282" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 胸腺上皮细胞分泌胸腺素、胸腺生成素</text>
+<text x="30" y="316" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 皮质有【血-胸腺屏障】（5层保护胸腺细胞）</text>
+<text x="30" y="350" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 髓质特征结构：【胸腺小体】（同心圆状上皮）</text>
+<text x="30" y="384" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 无淋巴小结、无淋巴窦</text>
+<rect x="332" y="194" width="296" height="238" rx="8" fill="#FFFFFF" stroke="#166534" stroke-width="1.4"/>
+<rect x="332" y="194" width="296" height="32" rx="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.4"/>
+<text x="480" y="215" text-anchor="middle" font-size="11.2" font-weight="700" fill="#166534" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">淋巴结（周围免疫器官：滤过淋巴）</text>
+<text x="344" y="248" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• B 细胞区：浅层皮质（淋巴小结）</text>
+<text x="344" y="282" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• T 细胞区：深层皮质（副皮质区）+ HEV</text>
+<text x="344" y="316" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 髓质：髓索（含浆细胞）+ 髓窦（巨噬多）</text>
+<text x="344" y="350" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 高内皮微静脉（HEV）：血液淋巴细胞入结通道</text>
+<text x="344" y="384" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 淋巴通路：输入管→被膜下窦→皮质窦→髓窦→输出</text>
+<rect x="646" y="194" width="296" height="238" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.4"/>
+<rect x="646" y="194" width="296" height="32" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.4"/>
+<text x="794" y="215" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">脾（最大周围免疫器官：滤过血液）</text>
+<text x="658" y="248" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 白髓 T 区：动脉周围淋巴鞘（PALS）</text>
+<text x="658" y="282" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 白髓 B 区：脾小结（生发中心）</text>
+<text x="658" y="316" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 边缘区：T/B 交界，识别血液抗原的第一站</text>
+<text x="658" y="350" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 红髓：脾索（含丰富浆细胞/血细胞）+ 脾血窦</text>
+<text x="658" y="384" text-anchor="start" font-size="10.2" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 脾血窦内皮呈长杆状，基膜不完整（利滤血）</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450">
+  <rect x="0" y="0" width="960" height="450" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">脑干脑神经核 6 个功能柱（内→外）与脑神经出脑部位</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">胚胎发育界沟将运动柱（内侧）与感觉柱（外侧）分隔</text>
+<rect x="18" y="64" width="148" height="286" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="18" y="64" width="148" height="54" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="92.0" y="83" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 躯体运动柱</text>
+<text x="92.0" y="100" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">最靠中线</text>
+<text x="92.0" y="113" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">(正中旁)</text>
+<text x="26" y="138" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 动眼神经核（中脑）</text>
+<text x="26" y="172" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 滑车神经核（中脑）</text>
+<text x="26" y="206" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 展神经核（脑桥）</text>
+<text x="26" y="240" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 舌下神经核（延髓）</text>
+<rect x="24" y="282" width="136" height="60" rx="5" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="92.0" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">支配：眼球外肌 + 舌肌</text>
+<text x="92.0" y="323" text-anchor="middle" font-size="9.3" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">口诀：动滑展舌</text>
+<rect x="173" y="64" width="148" height="286" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
+<rect x="173" y="64" width="148" height="54" rx="7" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+<text x="247.0" y="83" text-anchor="middle" font-size="11.2" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 特殊内脏运动柱</text>
+<text x="247.0" y="100" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">位于躯体运动</text>
+<text x="247.0" y="113" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹外侧</text>
+<text x="181" y="138" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 三叉神经运动核（咀嚼肌）</text>
+<text x="181" y="172" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 面神经核（表情肌）</text>
+<text x="181" y="206" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 疑核 (Ⅸ·Ⅹ·Ⅺ 咽喉肌)</text>
+<text x="181" y="240" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 副神经核（胸锁/斜方肌）</text>
+<rect x="179" y="282" width="136" height="60" rx="5" fill="#F0FDF4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="247.0" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">支配：鳃弓衍生的横纹肌</text>
+<text x="247.0" y="323" text-anchor="middle" font-size="9.3" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">口诀：三面疑副</text>
+<rect x="328" y="64" width="148" height="286" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<rect x="328" y="64" width="148" height="54" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+<text x="402.0" y="83" text-anchor="middle" font-size="11.2" font-weight="700" fill="#D97706" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 一般内脏运动柱</text>
+<text x="402.0" y="100" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">副交感节前</text>
+<text x="402.0" y="113" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">紧邻界沟内</text>
+<text x="336" y="138" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• E-W核（动眼副核→瞳孔）</text>
+<text x="336" y="172" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 上泌涎核（Ⅶ 泪腺/下颌下）</text>
+<text x="336" y="206" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 下泌涎核（Ⅸ 腮腺）</text>
+<text x="336" y="240" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 迷走神经背核（胸腹内脏）</text>
+<rect x="334" y="282" width="136" height="60" rx="5" fill="#FFFBEB" stroke="#E2E8F0" stroke-width="1"/>
+<text x="402.0" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D97706" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">支配：平滑肌/心肌/腺体</text>
+<text x="402.0" y="323" text-anchor="middle" font-size="9.3" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">口诀：动上下迷</text>
+<rect x="483" y="64" width="148" height="286" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.4"/>
+<rect x="483" y="64" width="148" height="54" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="557.0" y="83" text-anchor="middle" font-size="11.2" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">4. 一般/特殊内脏感觉</text>
+<text x="557.0" y="100" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">孤束核（一柱</text>
+<text x="557.0" y="113" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">合二为一）</text>
+<text x="491" y="138" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 孤束核上部 (Ⅶ·Ⅸ·Ⅹ 味觉)</text>
+<text x="491" y="172" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 孤束核下部 (Ⅸ·Ⅹ 内脏感)</text>
+<text x="491" y="240" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（界沟外侧首个感觉柱）</text>
+<rect x="489" y="282" width="136" height="60" rx="5" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="557.0" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">7类功能合并为6柱原因：</text>
+<text x="557.0" y="323" text-anchor="middle" font-size="9.3" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一般与特殊内脏感觉共用孤束核</text>
+<rect x="638" y="64" width="148" height="286" rx="7" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.4"/>
+<rect x="638" y="64" width="148" height="54" rx="7" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.4"/>
+<text x="712.0" y="83" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9333EA" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">5. 一般躯体感觉柱</text>
+<text x="712.0" y="100" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">纵贯脑干全长</text>
+<text x="712.0" y="113" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">→脊髓胶状质</text>
+<text x="646" y="138" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 三叉神经中脑核（本体觉）</text>
+<text x="646" y="172" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 三叉神经脑桥核（触压觉）</text>
+<text x="646" y="206" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 三叉神经脊束核（痛温觉）</text>
+<rect x="644" y="282" width="136" height="60" rx="5" fill="#F3E8FF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="712.0" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9333EA" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">头面痛温触觉第一中继</text>
+<text x="712.0" y="323" text-anchor="middle" font-size="9.3" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（伴少量Ⅸ/Ⅹ外耳感觉）</text>
+<rect x="793" y="64" width="148" height="286" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.4"/>
+<rect x="793" y="64" width="148" height="54" rx="7" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
+<text x="867.0" y="83" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0891B2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">6. 特殊躯体感觉柱</text>
+<text x="867.0" y="100" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">最外侧</text>
+<text x="867.0" y="113" text-anchor="middle" font-size="9.8" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">前庭区/听结节</text>
+<text x="801" y="138" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 前庭神经核（4核：平衡觉）</text>
+<text x="801" y="172" text-anchor="start" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 蜗神经核（腹/背核：听觉）</text>
+<rect x="799" y="282" width="136" height="60" rx="5" fill="#ECFEFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="867.0" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0891B2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">接受 Ⅷ 前庭蜗神经传入</text>
+<text x="867.0" y="323" text-anchor="middle" font-size="9.3" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">菱形窝外侧角前庭区深面</text>
+<rect x="18" y="362" width="924" height="74" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+<text x="32" y="383" text-anchor="start" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">脑神经出入脑干关键部位（单选必背）：</text>
+<text x="32" y="404" text-anchor="start" font-size="10.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 中脑：Ⅲ 动眼（脚间窝出）；Ⅳ 滑车（唯一自脑干背面下丘下方上髓帆出脑，且在脑内交叉）</text>
+<text x="32" y="424" text-anchor="start" font-size="10.5" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 脑桥：Ⅴ 三叉（脑桥基底部与小脑中脚交界）｜ 延髓脑桥沟（自内→外）：Ⅵ 展、Ⅶ 面、Ⅷ 前庭蜗 ｜ 延髓：Ⅸ/Ⅹ/Ⅺ（橄榄后沟）、Ⅻ 舌下（前外侧沟）</text>
+</svg>

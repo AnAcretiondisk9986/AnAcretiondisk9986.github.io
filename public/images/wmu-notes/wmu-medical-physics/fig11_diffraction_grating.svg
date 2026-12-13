@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="280" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 7-2  夫琅禾费单缝衍射与光栅衍射缺级调制图像</text>
+  
+    <!-- Left: Single slit diffraction -->
+    <rect x="20" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 夫琅禾费单缝衍射（半波带法）</text>
+    <line x1="85" y1="84" x2="85" y2="112" stroke="#0f172a" stroke-width="3.5"/>
+    <line x1="85" y1="182" x2="85" y2="212" stroke="#0f172a" stroke-width="3.5"/>
+    <text x="70" y="116" font-size="11.5" font-weight="700" fill="#0f172a">A</text>
+    <text x="70" y="185" font-size="11.5" font-weight="700" fill="#0f172a">B</text>
+    <line x1="55" y1="112" x2="55" y2="182" stroke="#d97706" stroke-width="1.4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+    <text x="42" y="152" font-size="12" font-weight="700" fill="#d97706"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">a</tspan></text>
+
+    <!-- Lens & Screen -->
+    <ellipse cx="195" cy="147" rx="8" ry="52" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <line x1="302" y1="84" x2="302" y2="212" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Rays -->
+    <line x1="85" y1="112" x2="195" y2="98" stroke="#0d9488" stroke-width="1.5"/>
+    <line x1="195" y1="98" x2="302" y2="115" stroke="#0d9488" stroke-width="1.5"/>
+    <line x1="85" y1="182" x2="195" y2="168" stroke="#0d9488" stroke-width="1.5"/>
+    <line x1="195" y1="168" x2="302" y2="115" stroke="#0d9488" stroke-width="1.5"/>
+    <!-- Path diff BC -->
+    <line x1="85" y1="112" x2="112" y2="178" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <text x="103" y="196" font-size="11" font-weight="700" fill="#dc2626">BC = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">a</tspan> sin<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan></text>
+    <circle cx="302" cy="115" r="3.5" fill="#dc2626"/>
+    <text x="309" y="119" font-size="11.5" font-weight="700" fill="#dc2626">P</text>
+    <!-- Central peak indicator cleanly to the right of screen -->
+    <circle cx="302" cy="147" r="2.5" fill="#2563eb"/>
+    <text x="309" y="151" font-size="10.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">P</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan>=0)</text>
+
+    <text x="35" y="236" font-size="11.5" font-weight="700" fill="#2563eb">暗纹：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">a</tspan> sin<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> = ±<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">kλ</tspan>；其余明纹：±(2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan>+1)<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>/2</text>
+    <text x="35" y="255" font-size="11.5" font-weight="700" fill="#dc2626">中央明纹宽度 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δx</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> = 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λf/a</tspan>（其它明纹的 2 倍）</text>
+
+    <!-- Right: Grating missing orders -->
+    <rect x="390" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="405" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 光栅缺级原理（如 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">d/a</tspan> = 3 时，±3 级消失）</text>
+    <line x1="410" y1="195" x2="720" y2="195" stroke="#0f172a" stroke-width="1.5"/>
+    <path d="M 410,195.0 L 413,194.9 L 416,194.7 L 419,194.5 L 422,194.2 L 425,193.8 L 428,193.4 L 431,193.0 L 434,192.5 L 437,192.0 L 440,191.6 L 443,191.2 L 446,190.9 L 449,190.7 L 452,190.7 L 455,190.7 L 458,190.9 L 461,191.1 L 464,191.6 L 467,192.0 L 470,192.6 L 473,193.2 L 476,193.8 L 479,194.3 L 482,194.7 L 485,195.0 L 488,195.0 L 491,194.7 L 494,194.0 L 497,192.9 L 500,191.4 L 503,189.4 L 506,186.8 L 509,183.7 L 512,180.1 L 515,176.0 L 518,171.4 L 521,166.4 L 524,161.0 L 527,155.3 L 530,149.4 L 533,143.5 L 536,137.5 L 539,131.7 L 542,126.2 L 545,121.0 L 548,116.3 L 551,112.2 L 554,108.8 L 557,106.1 L 560,104.2 L 563,103.2 L 566,103.0 L 569,103.8 L 572,105.4 L 575,107.8 L 578,111.0 L 581,114.9 L 584,119.4 L 587,124.4 L 590,129.9 L 593,135.6 L 596,141.5 L 599,147.4 L 602,153.3 L 605,159.1 L 608,164.6 L 611,169.7 L 614,174.5 L 617,178.8 L 620,182.6 L 623,185.8 L 626,188.6 L 629,190.8 L 632,192.5 L 635,193.7 L 638,194.5 L 641,194.9 L 644,195.0 L 647,194.8 L 650,194.5 L 653,194.0 L 656,193.4 L 659,192.8 L 662,192.2 L 665,191.7 L 668,191.3 L 671,190.9 L 674,190.7 L 677,190.7 L 680,190.7 L 683,190.9 L 686,191.1 L 689,191.5 L 692,191.9 L 695,192.3 L 698,192.8 L 701,193.3 L 704,193.7 L 707,194.1 L 710,194.4 L 713,194.7 L 716,194.9 L 719,195.0" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+    <circle cx="486.5" cy="195" r="4" fill="none" stroke="#dc2626" stroke-width="2"/><text x="486.5" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">缺 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan>=−3</text><line x1="512.6" y1="195" x2="512.6" y2="179.3" stroke="#2563eb" stroke-width="3.2"/><text x="512.6" y="209" text-anchor="middle" font-size="10.5" fill="#0f172a">−2</text><line x1="538.8" y1="195" x2="538.8" y2="132.1" stroke="#2563eb" stroke-width="3.2"/><text x="538.8" y="209" text-anchor="middle" font-size="10.5" fill="#0f172a">−1</text><line x1="565.0" y1="195" x2="565.0" y2="103.0" stroke="#2563eb" stroke-width="3.2"/><text x="565.0" y="209" text-anchor="middle" font-size="10.5" fill="#0f172a">0</text><line x1="591.2" y1="195" x2="591.2" y2="132.1" stroke="#2563eb" stroke-width="3.2"/><text x="591.2" y="209" text-anchor="middle" font-size="10.5" fill="#0f172a">1</text><line x1="617.4" y1="195" x2="617.4" y2="179.3" stroke="#2563eb" stroke-width="3.2"/><text x="617.4" y="209" text-anchor="middle" font-size="10.5" fill="#0f172a">2</text><circle cx="643.5" cy="195" r="4" fill="none" stroke="#dc2626" stroke-width="2"/><text x="643.5" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">缺 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan>=3</text>
+    <text x="580" y="98" font-size="11" font-weight="700" fill="#d97706">单缝衍射包络线</text>
+    <text x="405" y="236" font-size="11.5" font-weight="700" fill="#0f172a">缺级条件：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">d</tspan> sin<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> = ±<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">kλ</tspan> 与 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">a</tspan> sin<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> = ±<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k'λ</tspan> 重合</text>
+    <text x="405" y="255" font-size="11.5" font-weight="700" fill="#dc2626">即 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan> = (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">d/a</tspan>)<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k'</tspan>（干涉主极大落入单缝衍射暗纹处）</text>
+    
+</svg>

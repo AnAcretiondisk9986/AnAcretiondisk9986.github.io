@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12.5px; fill: #475569; }
+      .panel-title { font-size: 17px; font-weight: 700; fill: #ffffff; }
+      .sec-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 11.5px; fill: #1e293b; }
+      .small { font-size: 10.8px; fill: #475569; }
+      .tag { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="810" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="600" y="36" text-anchor="middle" class="title">总体国家安全观与强军目标战略时间轴（第十三、十四章）</text>
+  <text x="600" y="57" text-anchor="middle" class="subtitle">五大要素 · 五个统筹 · 统筹发展和安全 ｜ 党指挥枪根本原则 · 新“三步走”强军时间轴（2027—2035—本世纪中叶）</text>
+
+  <!-- ==================== TOP SECTION: 第十三章 总体国家安全观 ==================== -->
+  <rect x="24" y="72" width="1152" height="354" rx="12" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+  <rect x="24" y="72" width="1152" height="40" rx="12" fill="#0369a1"/>
+  <rect x="24" y="98" width="1152" height="14" fill="#0369a1"/>
+  <text x="600" y="98" text-anchor="middle" class="panel-title">第十三章：总体国家安全观（2014年4月15日首次提出 · 4月15日全民国家安全教育日 · 核心“十个坚持”）</text>
+
+  <!-- Left Subpanel: 五大要素 -->
+  <rect x="42" y="124" width="546" height="286" rx="8" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="315" y="146" text-anchor="middle" class="sec-title" style="fill:#0369a1;">五大核心要素（“一宗旨 · 一根本 · 一基础 · 四保障 · 一依托”）</text>
+
+  <rect x="56" y="160" width="252" height="62" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="68" y="182" class="sec-title" style="fill:#b91c1c;">1. 人民安全 —— 宗旨</text>
+  <text x="68" y="202" class="small">一切为了人民、一切依靠人民（中心地位）</text>
+
+  <rect x="320" y="160" width="254" height="62" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="332" y="182" class="sec-title" style="fill:#1d4ed8;">2. 政治安全 —— 根本（首要位置）</text>
+  <text x="332" y="202" class="small">心脏：政权安全、制度安全、意识形态安全</text>
+
+  <rect x="56" y="232" width="252" height="64" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="68" y="253" class="sec-title" style="fill:#15803d;">3. 经济安全 —— 基础</text>
+  <text x="68" y="271" class="small">产业链供应链韧性 · 18亿亩耕地红线</text>
+  <text x="68" y="287" class="small">守住不发生系统性风险底线</text>
+
+  <rect x="320" y="232" width="254" height="64" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="332" y="253" class="sec-title" style="fill:#b45309;">4. 军事·科技·文化·社会安全 —— 保障</text>
+  <text x="332" y="271" class="small">硬实力（军事、科技）＋</text>
+  <text x="332" y="287" class="small">软实力（文化、社会）综合保障</text>
+
+  <rect x="56" y="306" width="518" height="54" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="68" y="326" class="sec-title" style="fill:#6d28d9;">5. 促进国际安全 —— 依托</text>
+  <text x="68" y="346" class="small">推动树立共同、综合、合作、可持续的全球安全观，构建普遍安全的人类命运共同体</text>
+
+  <text x="315" y="388" text-anchor="middle" class="body" style="fill:#0369a1; font-weight:700;">有机统一：政治安全（根本保证）＋ 人民安全（中心地位）＋ 国家利益至上（要求原则）</text>
+
+  <!-- Right Subpanel: 五个统筹 + 统筹发展和安全 -->
+  <rect x="606" y="124" width="552" height="286" rx="8" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="882" y="146" text-anchor="middle" class="sec-title" style="fill:#0369a1;">关键在“总体”（系统思维 · 五个统筹 ＋ 一体两翼）</text>
+
+  <rect x="622" y="160" width="520" height="76" rx="6" fill="#0f766e"/>
+  <text x="882" y="182" text-anchor="middle" class="tag" style="font-size:14px;">重大原则：统筹发展和安全（一体之两翼 · 驱动之双轮）</text>
+  <text x="882" y="203" text-anchor="middle" class="small" style="fill:#ccfbf1;">• 发展：基础性、根本性，解决安全问题的总钥匙（发展就是最大的安全）</text>
+  <text x="882" y="221" text-anchor="middle" class="small" style="fill:#ccfbf1;">• 安全：发展的条件和保障；以新安全格局保障新发展格局（建立大安全大应急框架）</text>
+
+  <rect x="622" y="246" width="520" height="106" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="636" y="266" class="sec-title">“五个统筹”工作方法：</text>
+  <text x="636" y="286" class="body">① 统筹外部安全和内部安全　　② 统筹国土安全和国民安全　　③ 统筹传统安全和非传统安全</text>
+  <text x="636" y="305" class="body">④ 统筹自身安全和共同安全　　⑤ 统筹维护国家安全和塑造国家安全（塑造是更高层次维护）</text>
+  <text x="636" y="325" class="small" style="fill:#b91c1c; font-weight:700;">★ 风险防控：坚持底线思维和极限思维；既防“黑天鹅”（突发），又防“灰犀牛”（潜伏）</text>
+  <text x="636" y="342" class="small" style="fill:#b91c1c;">   由大向强、将强未强之际是高风险期；公共安全由事后处置向事前预防转型。</text>
+
+  <rect x="622" y="362" width="520" height="36" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="882" y="384" text-anchor="middle" class="small" style="fill:#1e3a8a; font-weight:700;">“大安全”涵盖20+领域：政治·军事·国土·经济·金融·文化·社会·科技·网络·粮食·生态·生物·AI·数据</text>
+
+  <!-- ==================== BOTTOM SECTION: 第十四章 强军目标与时间轴 ==================== -->
+  <rect x="24" y="440" width="1152" height="346" rx="12" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <rect x="24" y="440" width="1152" height="40" rx="12" fill="#9a3412"/>
+  <rect x="24" y="466" width="1152" height="14" fill="#9a3412"/>
+  <text x="600" y="466" text-anchor="middle" class="panel-title">第十四章：建设巩固国防和强大人民军队（习近平强军思想“十一个明确”）</text>
+
+  <!-- Left box: 党指挥枪 -->
+  <rect x="42" y="492" width="546" height="128" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <rect x="54" y="502" width="136" height="22" rx="4" fill="#b91c1c"/>
+  <text x="122" y="517" text-anchor="middle" class="tag">根本原则与制度</text>
+  <text x="202" y="518" class="sec-title">党对人民军队的绝对领导（建军之本 · 强军之魂）</text>
+  <text x="54" y="541" class="body">• 最高层次统领制度：<tspan font-weight="700" fill="#b91c1c">军委主席负责制</tspan>（根本制度和根本实现形式）</text>
+  <text x="54" y="560" class="small">• 制度体系：最高领导/指挥权属党中央、中央军委；党委制、政治委员制、政治机关制；</text>
+  <text x="54" y="577" class="small">  党委(支部)统一的集体领导下的首长分工负责制；<tspan font-weight="700">支部建在连上</tspan>（政治工作是生命线）</text>
+  <text x="54" y="596" class="small" style="fill:#9a3412;">• 五大战略布局：政治建军(立军之本) · 改革强军(关键一招) · 科技强军(核心战斗力) ·</text>
+  <text x="54" y="611" class="small" style="fill:#9a3412;">  人才强军(强军之道在得人) · 依法治军(基本方式)</text>
+
+  <!-- Right box: 强军目标 -->
+  <rect x="606" y="492" width="552" height="128" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <rect x="618" y="502" width="124" height="22" rx="4" fill="#1d4ed8"/>
+  <text x="680" y="517" text-anchor="middle" class="tag">新时代强军目标</text>
+  <text x="752" y="518" class="sec-title">建设听党指挥、能打胜仗、作风优良的人民军队</text>
+  <text x="618" y="541" class="body">• <tspan font-weight="700" fill="#b91c1c">听党指挥（灵魂）</tspan>：政治方向　• <tspan font-weight="700" fill="#1d4ed8">能打胜仗（核心）</tspan>：战斗力唯一根本标准</text>
+  <text x="618" y="560" class="body">• <tspan font-weight="700" fill="#15803d">作风优良（保证）</tspan>：性质宗旨本色　• <tspan font-weight="700">领导指挥新体制</tspan>：军委管总·战区主战·军种主建</text>
+  <text x="618" y="580" class="small">• 四个战略支撑：巩固领导和制度；捍卫主权统一领土完整；维护海外利益；促世界和平发展</text>
+  <text x="618" y="599" class="small">• 军事手段始终是保底手段；巩固提高一体化国家战略体系和能力（军政军民团结）</text>
+
+  <!-- Timeline Bar -->
+  <rect x="42" y="630" width="1116" height="142" rx="8" fill="#ffffff" stroke="#9a3412" stroke-width="1.5"/>
+  <text x="600" y="652" text-anchor="middle" class="sec-title" style="fill:#9a3412;">国防和军队现代化新“三步走”战略安排时间轴</text>
+
+  <line x1="120" y1="682" x2="1080" y2="682" stroke="#9a3412" stroke-width="4"/>
+
+  <circle cx="170" cy="682" r="10" fill="#64748b" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="64" y="700" width="212" height="60" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="170" y="719" text-anchor="middle" class="sec-title" style="fill:#334155;">2020年（已基本实现）</text>
+  <text x="170" y="737" text-anchor="middle" class="small">基本实现机械化</text>
+  <text x="170" y="752" text-anchor="middle" class="small">信息化建设取得重大进展</text>
+
+  <circle cx="445" cy="682" r="11" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="330" y="700" width="230" height="60" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="445" y="719" text-anchor="middle" class="sec-title" style="fill:#b91c1c;">2027年（十分紧要的一步）</text>
+  <text x="445" y="737" text-anchor="middle" class="small">实现建军一百年奋斗目标</text>
+  <text x="445" y="752" text-anchor="middle" class="small">加速战略能力生成·掌握战略主动</text>
+
+  <circle cx="745" cy="682" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="615" y="700" width="260" height="60" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="745" y="719" text-anchor="middle" class="sec-title" style="fill:#c2410c;">2035年（基本实现现代化）</text>
+  <text x="745" y="737" text-anchor="middle" class="small">军事理论 · 军队组织形态 ·</text>
+  <text x="745" y="752" text-anchor="middle" class="small">军事人员 · 武器装备“四个现代化”</text>
+
+  <circle cx="1025" cy="682" r="12" fill="#1e4682" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="910" y="700" width="230" height="60" rx="6" fill="#eff6ff" stroke="#1e4682" stroke-width="1.4"/>
+  <text x="1025" y="719" text-anchor="middle" class="sec-title" style="fill:#1e3a8a;">本世纪中叶（全面建成）</text>
+  <text x="1025" y="737" text-anchor="middle" class="small">把人民军队全面建成世界一流军队</text>
+  <text x="1025" y="752" text-anchor="middle" class="small">强国地位相称 · 全面有效 · 强大影响</text>
+</svg>

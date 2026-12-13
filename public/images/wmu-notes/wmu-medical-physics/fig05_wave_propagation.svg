@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 3-1  波面、波线与平面简谐波的传播延迟图像</text>
+  
+    <!-- Left: Wavefront, wavehead, ray -->
+    <rect x="20" y="44" width="320" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 波源、波面、波前与波线（垂直关系）</text>
+    <circle cx="68" cy="155" r="5" fill="#dc2626"/>
+    <text x="48" y="176" font-size="11.5" font-weight="700" fill="#dc2626">波源</text>
+    <path d="M 108 105 A 60 60 0 0 1 108 205" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+    <path d="M 152 88 A 105 105 0 0 1 152 222" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+    <path d="M 200 76 A 155 155 0 0 1 200 234" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+    <text x="88" y="249" font-size="11.5" fill="#2563eb">波面（同相位面）</text>
+    <text x="225" y="92" font-size="11.5" font-weight="700" fill="#dc2626">波前（最前波面）</text>
+
+    <!-- Rays -->
+    <line x1="68" y1="155" x2="275" y2="155" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <line x1="68" y1="155" x2="255" y2="105" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+    <line x1="68" y1="155" x2="255" y2="205" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+    <!-- Perpendicular marker at red wavefront -->
+    <polyline points="214,147 222,147 222,155" fill="none" stroke="#475569" stroke-width="1.2"/>
+    <text x="279" y="159" font-size="12" font-weight="700" fill="#0d9488">波线</text>
+    <text x="255" y="175" font-size="11" fill="#475569">⊥ 波面</text>
+
+    <!-- Right: Travelling wave lag -->
+    <rect x="355" y="44" width="385" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="370" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 波动方程的物理意义（P 点状态比 O 点滞后 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x/u</tspan>）</text>
+    <line x1="385" y1="145" x2="730" y2="145" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+    <line x1="385" y1="202" x2="385" y2="82" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+    <text x="722" y="162" font-size="12" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan></text>
+    <text x="370" y="90" font-size="12" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">y</tspan></text>
+    <text x="373" y="158" font-size="11.5" fill="#475569">O</text>
+
+    <path d="M 385.0,145.0 L 389.0,137.9 L 393.0,130.9 L 397.0,124.5 L 401.0,118.7 L 405.0,113.7 L 409.0,109.8 L 413.0,107.0 L 417.0,105.4 L 421.0,105.0 L 425.0,106.0 L 429.0,108.2 L 433.0,111.6 L 437.0,116.1 L 441.0,121.5 L 445.0,127.6 L 449.0,134.4 L 453.0,141.4 L 457.0,148.6 L 461.0,155.6 L 465.0,162.4 L 469.0,168.5 L 473.0,173.9 L 477.0,178.4 L 481.0,181.8 L 485.0,184.0 L 489.0,185.0 L 493.0,184.6 L 497.0,183.0 L 501.0,180.2 L 505.0,176.3 L 509.0,171.3 L 513.0,165.5 L 517.0,159.1 L 521.0,152.1 L 525.0,145.0 L 529.0,137.9 L 533.0,130.9 L 537.0,124.5 L 541.0,118.7 L 545.0,113.7 L 549.0,109.8 L 553.0,107.0 L 557.0,105.4 L 561.0,105.0 L 565.0,106.0 L 569.0,108.2 L 573.0,111.6 L 577.0,116.1 L 581.0,121.5 L 585.0,127.6 L 589.0,134.4 L 593.0,141.4 L 597.0,148.6 L 601.0,155.6 L 605.0,162.4 L 609.0,168.5 L 613.0,173.9 L 617.0,178.4 L 621.0,181.8 L 625.0,184.0 L 629.0,185.0 L 633.0,184.6 L 637.0,183.0 L 641.0,180.2 L 645.0,176.3 L 649.0,171.3 L 653.0,165.5 L 657.0,159.1 L 661.0,152.1 L 665.0,145.0 L 669.0,137.9 L 673.0,130.9 L 677.0,124.5 L 681.0,118.7 L 685.0,113.7 L 689.0,109.8 L 693.0,107.0 L 697.0,105.4 L 701.0,105.0 L 705.0,106.0 L 709.0,108.2 L 713.0,111.6 L 717.0,116.1 L 721.0,121.5 L 725.0,127.6" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <path d="M 385.0,169.2 L 389.0,163.1 L 393.0,156.5 L 397.0,149.4 L 401.0,142.3 L 405.0,135.2 L 409.0,128.4 L 413.0,122.2 L 417.0,116.7 L 421.0,112.1 L 425.0,108.6 L 429.0,106.2 L 433.0,105.1 L 437.0,105.3 L 441.0,106.7 L 445.0,109.4 L 449.0,113.2 L 453.0,118.0 L 457.0,123.7 L 461.0,130.1 L 465.0,137.0 L 469.0,144.1 L 473.0,151.3 L 477.0,158.2 L 481.0,164.8 L 485.0,170.7 L 489.0,175.7 L 493.0,179.8 L 497.0,182.8 L 501.0,184.5 L 505.0,185.0 L 509.0,184.2 L 513.0,182.1 L 517.0,178.9 L 521.0,174.5 L 525.0,169.2 L 529.0,163.1 L 533.0,156.5 L 537.0,149.4 L 541.0,142.3 L 545.0,135.2 L 549.0,128.4 L 553.0,122.2 L 557.0,116.7 L 561.0,112.1 L 565.0,108.6 L 569.0,106.2 L 573.0,105.1 L 577.0,105.3 L 581.0,106.7 L 585.0,109.4 L 589.0,113.2 L 593.0,118.0 L 597.0,123.7 L 601.0,130.1 L 605.0,137.0 L 609.0,144.1 L 613.0,151.3 L 617.0,158.2 L 621.0,164.8 L 625.0,170.7 L 629.0,175.7 L 633.0,179.8 L 637.0,182.8 L 641.0,184.5 L 645.0,185.0 L 649.0,184.2 L 653.0,182.1 L 657.0,178.9 L 661.0,174.5 L 665.0,169.2 L 669.0,163.1 L 673.0,156.5 L 677.0,149.4 L 681.0,142.3 L 685.0,135.2 L 689.0,128.4 L 693.0,122.2 L 697.0,116.7 L 701.0,112.1 L 705.0,108.6 L 709.0,106.2 L 713.0,105.1 L 717.0,105.3 L 721.0,106.7 L 725.0,109.4" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+
+    <!-- Wavelength lambda & velocity -->
+    <line x1="420" y1="95" x2="560" y2="95" stroke="#dc2626" stroke-width="1.5" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+    <text x="485" y="90" font-size="12.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan></text>
+    <line x1="600" y1="95" x2="668" y2="95" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="612" y="88" font-size="12" font-weight="700" fill="#0d9488">波速 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan></text>
+    <text x="680" y="86" font-size="10.5" font-weight="700" fill="#2563eb">— <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">t</tspan></text>
+    <text x="680" y="100" font-size="10.5" font-weight="700" fill="#d97706">-- <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">t+Δt</tspan></text>
+
+    <!-- Point P placed at x=560 where both waves are near upper crest, leaving axis label completely clear -->
+    <circle cx="560" cy="145" r="3.5" fill="#0f172a"/>
+    <text x="550" y="162" font-size="11.5" font-weight="700" fill="#0f172a">P(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan>)</text>
+    <text x="370" y="226" font-size="12" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">y</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> cos[ <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ω</tspan>(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">t</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x/u</tspan>) + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan> ] = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> cos(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ωt</tspan> − 2π<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x/λ</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan>)</text>
+    <text x="370" y="246" font-size="11.5" fill="#475569">“−”号沿 +<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan> 传播；“＋”号沿 −<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan> 传播；<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ/T</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λν</tspan></text>
+    
+</svg>

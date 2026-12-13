@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" style="max-width:860px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="418" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">过渡时期总路线（一化三改）与五种经济成分转变（第三章核心图解）</text>
+  <rect x="25" y="44" width="810" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="430" y="63" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="middle">过渡时期总路线（1953.6政治局首提 → 1953.12完整表述 → 1954.2七届四中全会批准）</text>
+<text x="430" y="81" font-size="10.2" font-weight="500" fill="#0f172a" text-anchor="middle">实质：社会主义建设与改造同时并举（“一体两翼”：一化为主体，三改为两翼） | 主要矛盾：土改后转为工人阶级与资产阶级矛盾</text>
+<text x="35" y="112" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">五种经济成分向社会主义公有制的转变（Book 67–68, 86–87）</text>
+<rect x="25" y="124" width="224" height="36" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="33" y="146" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">1. 社会主义国营经济（官僚资本没收）</text>
+<line x1="252" y1="142" x2="322" y2="142" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+<text x="287" y="136" font-size="8.6" font-weight="600" fill="#dc2626" text-anchor="middle">领导地位</text>
+<rect x="326" y="124" width="194" height="36" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="334" y="146" font-size="9.8" font-weight="600" fill="#dc2626" text-anchor="start">全民所有制（国营经济）</text>
+<rect x="25" y="168" width="224" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<text x="33" y="190" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">2. 半社会主义合作社经济</text>
+<line x1="252" y1="186" x2="322" y2="186" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+<text x="287" y="180" font-size="8.6" font-weight="600" fill="#0d9488" text-anchor="middle">过渡形式</text>
+<rect x="326" y="168" width="194" height="36" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+<text x="334" y="190" font-size="9.8" font-weight="600" fill="#0d9488" text-anchor="start">劳动群众集体所有制</text>
+<rect x="25" y="212" width="224" height="36" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="33" y="234" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">3. 农民和手工业者个体经济</text>
+<line x1="252" y1="230" x2="322" y2="230" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+<text x="287" y="224" font-size="8.6" font-weight="600" fill="#d97706" text-anchor="middle">农业/手工业改造</text>
+<rect x="326" y="212" width="194" height="36" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+<text x="334" y="234" font-size="9.8" font-weight="600" fill="#d97706" text-anchor="start">集体所有制（初级社→高级社）</text>
+<rect x="25" y="256" width="224" height="36" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="33" y="278" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">4. 私人资本主义经济</text>
+<line x1="252" y1="274" x2="322" y2="274" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+<text x="287" y="268" font-size="8.6" font-weight="600" fill="#7c3aed" text-anchor="middle">工商业改造</text>
+<rect x="326" y="256" width="194" height="36" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="334" y="278" font-size="9.8" font-weight="600" fill="#7c3aed" text-anchor="start">公私合营→全民所有制国营</text>
+<rect x="25" y="300" width="224" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="33" y="322" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">5. 国家资本主义经济</text>
+<line x1="252" y1="318" x2="322" y2="318" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+<text x="287" y="312" font-size="8.6" font-weight="600" fill="#2563eb" text-anchor="middle">过渡形式</text>
+<rect x="326" y="300" width="194" height="36" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="334" y="322" font-size="9.8" font-weight="600" fill="#2563eb" text-anchor="start">全行业公私合营→国营性质</text>
+<rect x="535" y="114" width="300" height="224" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+<text x="685" y="136" font-size="11.8" font-weight="700" fill="#0d9488" text-anchor="middle">“三改”步骤与性质速查（高频考题）</text>
+<rect x="548" y="146" width="274" height="56" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="556" y="163" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="start">农业改造（首先进行 · 自愿互利原则）</text>
+<text x="556" y="180" font-size="9.5" font-weight="500" fill="#0f172a" text-anchor="start">互助组(萌芽) → 初级社(半社/土地入股分红)</text>
+<text x="556" y="195" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start">→ 高级社(社会主义/取消土地报酬·按劳分配)</text>
+<rect x="548" y="210" width="274" height="50" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="556" y="227" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start">手工业改造（从供销入手到生产合作）</text>
+<text x="556" y="243" font-size="9.5" font-weight="500" fill="#0f172a" text-anchor="start">供销小组(萌芽) → 供销合作社(半社)</text>
+<text x="556" y="256" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start">→ 生产合作社(社会主义集体所有制)</text>
+<rect x="548" y="268" width="274" height="62" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="556" y="285" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="start">资本主义工商业改造（和平赎买）</text>
+<text x="556" y="301" font-size="9.2" font-weight="500" fill="#0f172a" text-anchor="start">初级国家资本(委托加工/统购包销 · 四马分肥1/4)</text>
+<text x="556" y="315" font-size="9.2" font-weight="500" fill="#0f172a" text-anchor="start">→ 个别公私合营(半社 · 四马分肥)</text>
+<text x="556" y="327" font-size="9.2" font-weight="600" fill="#dc2626" text-anchor="start">→ 全行业公私合营(1956 · 定股定息 · 具国营性质)</text>
+<rect x="25" y="354" width="810" height="50" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="430" y="375" font-size="11.2" font-weight="700" fill="#b91c1c" text-anchor="middle">1956年底三大改造基本完成 = 剥削制度结束 + 社会主义公有制成为经济基础 + 社会主义基本制度确立</text>
+<text x="430" y="394" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">政治制度已于1954年9月一届全国人大确立（人民民主专政国体 + 人大根本政治制度 + 政协/民族区域自治基本制度）</text>
+</svg>

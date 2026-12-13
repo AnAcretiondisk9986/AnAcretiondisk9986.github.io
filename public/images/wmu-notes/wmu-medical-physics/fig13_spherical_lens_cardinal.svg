@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="342" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 8-1  单球面折射符号法则与厚透镜三对基点作图法</text>
+  
+    <!-- Top: Single spherical refracting surface sign convention -->
+    <rect x="20" y="42" width="720" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="62" font-size="13" font-weight="700" fill="#0f172a">A. 单球面折射符号规则：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan> = (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>)/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">r</tspan>（近轴光线）</text>
+    <line x1="65" y1="114" x2="480" y2="114" stroke="#0f172a" stroke-width="1.5"/>
+    <path d="M 275 72 A 75 75 0 0 0 275 156" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="150" y="88" font-size="12" font-weight="700" fill="#475569">物空间 (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>)</text>
+    <text x="345" y="88" font-size="12" font-weight="700" fill="#2563eb">像空间 (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>)</text>
+    <circle cx="115" cy="114" r="3.5" fill="#0f172a"/>
+    <text x="108" y="131" font-size="11.5" font-weight="700" fill="#0f172a">物</text>
+    <polyline points="115,114 266,88 430,114" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+    <circle cx="430" cy="114" r="3.5" fill="#dc2626"/>
+    <text x="424" y="131" font-size="11.5" font-weight="700" fill="#dc2626">像</text>
+    <circle cx="332" cy="114" r="3.5" fill="#d97706"/>
+    <text x="328" y="131" font-size="11.5" font-weight="700" fill="#d97706">C</text>
+
+    <!-- Clean dimension arrows for u > 0 and v > 0 -->
+    <line x1="115" y1="150" x2="262" y2="150" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+    <rect x="148" y="140" width="82" height="18" rx="3" fill="#f8fafc"/>
+    <text x="189" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan> &gt; 0 (实物)</text>
+
+    <line x1="270" y1="150" x2="430" y2="150" stroke="#dc2626" stroke-width="1.3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+    <rect x="310" y="140" width="82" height="18" rx="3" fill="#f8fafc"/>
+    <text x="351" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan> &gt; 0 (实像)</text>
+
+    <!-- Rules summary box on right -->
+    <rect x="495" y="72" width="230" height="88" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="506" y="92" font-size="11.5" font-weight="700" fill="#2563eb">1. 实物/实像 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u,v</tspan> &gt; 0（在该待的地方）</text>
+    <text x="506" y="110" font-size="11.5" fill="#0f172a">   虚物/虚像 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u,v</tspan> &lt; 0</text>
+    <text x="506" y="130" font-size="11.5" font-weight="700" fill="#d97706">2. 球面迎着入射光(凸向来光) <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">r</tspan> &gt; 0</text>
+    <text x="506" y="148" font-size="11" fill="#475569">   共轴系统一定成立：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">d</tspan></text>
+
+    <!-- Bottom: Thick lens / cardinal points ray tracing -->
+    <rect x="20" y="186" width="720" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="207" font-size="13" font-weight="700" fill="#0f172a">B. 厚透镜及共轴系统的三对基点（焦点 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>,<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> · 主点 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>,<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> · 节点 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>,<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>）三选二作图</text>
+    <line x1="45" y1="280" x2="715" y2="280" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="245" y="222" width="160" height="92" fill="#dbeafe" fill-opacity="0.35" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+    <!-- Principal planes H1, H2 (labels placed cleanly outside dashed lines) -->
+    <line x1="280" y1="218" x2="280" y2="318" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="274" y="296" text-anchor="end" font-size="11" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <line x1="370" y1="218" x2="370" y2="318" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="374" y="296" font-size="11" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <!-- Nodes N1, N2 -->
+    <circle cx="305" cy="280" r="3" fill="#0d9488"/><text x="298" y="296" font-size="10.5" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <circle cx="395" cy="280" r="3" fill="#0d9488"/><text x="394" y="296" font-size="10.5" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <!-- Foci F1, F2 -->
+    <circle cx="195" cy="280" r="3.5" fill="#dc2626"/><text x="190" y="296" font-size="11" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <circle cx="465" cy="280" r="3.5" fill="#dc2626"/><text x="462" y="296" font-size="11" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <!-- Object & Image -->
+    <line x1="125" y1="280" x2="125" y2="242" stroke="#0f172a" stroke-width="2.6" marker-end="url(#arr-ink)"/>
+    <line x1="590" y1="280" x2="590" y2="310" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+
+    <!-- Rays -->
+    <polyline points="125,242 370,242 590,310" fill="none" stroke="#d97706" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+    <polyline points="125,242 280,310 590,310" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+    <line x1="125" y1="242" x2="305" y2="280" stroke="#0d9488" stroke-width="1.6"/>
+    <line x1="395" y1="280" x2="590" y2="310" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+    <text x="532" y="236" font-size="11" fill="#0f172a">两侧均为空气时：</text>
+    <text x="532" y="253" font-size="11" font-weight="700" fill="#2563eb">N 与 H 重合，仍适用</text>
+    <text x="532" y="270" font-size="11.5" font-weight="700" fill="#2563eb">1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan> + 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan> = 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">f</tspan></text>
+    
+</svg>

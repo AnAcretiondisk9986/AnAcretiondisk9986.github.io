@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">骨骼肌肌节（Sarcomere）超微结构与三联体 / 心肌二联体对照</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第6章 肌组织核心结构与收缩机制</text>
+<rect x="18" y="62" width="924" height="198" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="480" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一个肌节 = 两相邻 Z 线之间的一段肌原纤维（1/2 I 带 + A 带 + 1/2 I 带）</text>
+<line x1="120" y1="106" x2="120" y2="210" stroke="#0F172A" stroke-width="5"/>
+<line x1="840" y1="106" x2="840" y2="210" stroke="#0F172A" stroke-width="5"/>
+<text x="120" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Z 线</text>
+<text x="840" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Z 线</text>
+<line x1="480" y1="112" x2="480" y2="206" stroke="#DC2626" stroke-width="3" stroke-dasharray="4,3"/>
+<text x="480" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">M 线</text>
+<rect x="260" y="128" width="440" height="8" rx="3" fill="#DC2626"/>
+<rect x="260" y="154" width="440" height="8" rx="3" fill="#DC2626"/>
+<rect x="260" y="180" width="440" height="8" rx="3" fill="#DC2626"/>
+<rect x="122" y="117" width="290" height="4" fill="#2563EB"/>
+<rect x="548" y="117" width="290" height="4" fill="#2563EB"/>
+<rect x="122" y="143" width="290" height="4" fill="#2563EB"/>
+<rect x="548" y="143" width="290" height="4" fill="#2563EB"/>
+<rect x="122" y="169" width="290" height="4" fill="#2563EB"/>
+<rect x="548" y="169" width="290" height="4" fill="#2563EB"/>
+<rect x="122" y="195" width="290" height="4" fill="#2563EB"/>
+<rect x="548" y="195" width="290" height="4" fill="#2563EB"/>
+<rect x="122" y="218" width="136" height="30" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="190" y="237" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1/2 I 带（仅细肌丝）</text>
+<rect x="260" y="218" width="440" height="30" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1"/>
+<text x="480" y="237" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">A 带（暗带：全长恒定，含粗肌丝＋重叠细肌丝）｜ 中央 H 带（仅粗肌丝）</text>
+<rect x="702" y="218" width="136" height="30" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="770" y="237" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1/2 I 带（仅细肌丝）</text>
+<rect x="18" y="274" width="454" height="148" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<text x="32" y="298" text-anchor="start" font-size="12.5" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">肌丝滑动原理（收缩时哪些变、哪些不变？）</text>
+<text x="32" y="322" text-anchor="start" font-size="11" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 粗肌丝（肌球蛋白）与细肌丝（肌动/原肌球/肌钙蛋白）本身长度【不变】</text>
+<text x="32" y="344" text-anchor="start" font-size="11" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 暗带（A 带）长度【不变】</text>
+<text x="32" y="366" text-anchor="start" font-size="11" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 明带（I 带）和 H 带【变窄】（细肌丝向 M 线滑动，Z 线互相靠近）</text>
+<text x="32" y="388" text-anchor="start" font-size="10.5" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• Ca²⁺ 与肌钙蛋白结合 → 暴露肌动蛋白结合位点 → ATP 供能横桥摆动</text>
+<text x="32" y="408" text-anchor="start" font-size="10" font-weight="400" fill="#64748B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">平滑肌无肌节（含密体、密斑固定细肌丝，收缩缓慢而持久）</text>
+<rect x="488" y="274" width="454" height="148" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="502" y="298" text-anchor="start" font-size="12.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">骨骼肌三联体 vs 心肌二联体（名词解释高频）</text>
+<text x="502" y="324" text-anchor="start" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 骨骼肌【三联体】：1 条横小管（A-I交界处）+ 两侧 2 个肌浆网终池</text>
+<text x="512" y="343" text-anchor="start" font-size="10.3" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">功能：将肌膜兴奋迅速传至肌纤维内部，触发终池释放 Ca²⁺</text>
+<text x="502" y="368" text-anchor="start" font-size="10.8" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 心肌【二联体】：1 条横小管（Z 线水平）+ 1 个较小肌浆网终池</text>
+<text x="512" y="387" text-anchor="start" font-size="10.3" font-weight="600" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心肌另有【闰盘】（Z 线水平阶梯状连接：横向桥粒/黏着斑+纵向缝隙连接）</text>
+<text x="512" y="406" text-anchor="start" font-size="10" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">缝隙连接保证心肌细胞间兴奋同步传递（功能合胞体）</text>
+</svg>

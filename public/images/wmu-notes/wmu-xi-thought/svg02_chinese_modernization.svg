@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1168" height="788" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="1168" height="58" rx="14" fill="#1E3A8A"/>
+  <rect x="16" y="54" width="1168" height="20" fill="#1E3A8A"/>
+  <text x="600" y="53" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">中国式现代化战略总图：两步走时间轴 · 五个中国特色 · 本质要求与重大原则（第二章 p.38–53）</text>
+
+  <!-- Section 1: 两步走时间轴 -->
+  <rect x="38" y="88" width="1124" height="214" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="56" y="114" font-size="16" font-weight="bold" fill="#1E3A8A">一、全面建成社会主义现代化强国“两步走”战略安排（提前15年基本实现现代化）</text>
+
+  <!-- Timeline horizontal line -->
+  <line x1="160" y1="150" x2="1040" y2="150" stroke="#CBD5E1" stroke-width="5"/>
+  <line x1="160" y1="150" x2="585" y2="150" stroke="#DC2626" stroke-width="5" marker-end="url(#arr)"/>
+  <line x1="615" y1="150" x2="1025" y2="150" stroke="#DC2626" stroke-width="5" marker-end="url(#arr)"/>
+
+  <!-- Node 1: 2020 -->
+  <circle cx="160" cy="150" r="14" fill="#B91C1C" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="160" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#991B1B">2020 / 2021.7.1</text>
+  <rect x="54" y="172" width="275" height="118" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.4"/>
+  <text x="191" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#991B1B">全面建成小康社会（起点/里程碑）</text>
+  <text x="68" y="214" font-size="12.2" fill="#1E293B">• 实现第一个百年奋斗目标</text>
+  <text x="68" y="233" font-size="12.2" fill="#1E293B">• 9899万农村贫困人口全部脱贫</text>
+  <text x="68" y="252" font-size="12.2" fill="#1E293B">• 2020年GDP达101.6万亿元（超17%）</text>
+  <text x="68" y="271" font-size="12.2" fill="#1E293B">• 提前10年实现联合国减贫目标</text>
+
+  <!-- Node 2: 2035 -->
+  <circle cx="600" cy="150" r="14" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="600" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E40AF">2020 — 2035（第一步）</text>
+  <rect x="355" y="172" width="490" height="118" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="600" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E40AF">基本实现社会主义现代化（关键15年）</text>
+  <text x="369" y="214" font-size="12.2" fill="#1E293B">• 经济/科技/综合国力大幅跃升，人均GDP达到中等发达国家水平</text>
+  <text x="369" y="233" font-size="12.2" fill="#1E293B">• 高水平科技自立自强，进入创新型国家前列；基本实现“新四化”</text>
+  <text x="369" y="252" font-size="12.2" fill="#1E293B">• 建成教育/科技/人才/文化/体育强国、健康中国；基本建成法治国家</text>
+  <text x="369" y="271" font-size="12.2" fill="#1E293B">• 共同富裕实质性进展；碳排放达峰后稳中有降，美丽中国基本实现</text>
+
+  <!-- Node 3: 本世纪中叶 -->
+  <circle cx="1040" cy="150" r="14" fill="#D97706" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1040" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400E">2035 — 本世纪中叶（第二步）</text>
+  <rect x="868" y="172" width="278" height="118" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="1007" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400E">建成社会主义现代化强国</text>
+  <text x="882" y="214" font-size="12.2" fill="#1E293B">• 富强民主文明和谐美丽</text>
+  <text x="882" y="233" font-size="12.2" fill="#1E293B">• 五大文明全面提升</text>
+  <text x="882" y="252" font-size="12.2" fill="#1E293B">• 综合国力与国际影响力领先</text>
+  <text x="882" y="271" font-size="12.2" fill="#1E293B">• 全体人民共同富裕基本实现</text>
+
+  <!-- Section 2: 五个中国特色 -->
+  <rect x="38" y="316" width="1124" height="172" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="56" y="342" font-size="16" font-weight="bold" fill="#991B1B">二、中国式现代化的五个中国特色（理论概括 + 实践要求 · 打破“现代化=西方化”迷思）</text>
+
+  <g transform="translate(54, 356)">
+    <rect x="0" y="0" width="208" height="118" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+    <text x="104" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#991B1B">1. 人口规模巨大</text>
+    <text x="12" y="47" font-size="12" fill="#1E293B">• 14亿多人口整体迈进，</text>
+    <text x="20" y="64" font-size="12" fill="#1E293B">超过现有发达国家总和</text>
+    <text x="12" y="84" font-size="12" fill="#1E293B">• 艰巨性、复杂性前所未有</text>
+    <text x="12" y="103" font-size="12" font-weight="bold" fill="#7F1D1D">要求：稳中求进、循序渐进</text>
+  </g>
+  <g transform="translate(275, 356)">
+    <rect x="0" y="0" width="208" height="118" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+    <text x="104" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400E">2. 全体人民共同富裕</text>
+    <text x="12" y="47" font-size="12" fill="#1E293B">• 区别于西方以资本为中心</text>
+    <text x="20" y="64" font-size="12" fill="#1E293B">的显著标志</text>
+    <text x="12" y="84" font-size="12" fill="#1E293B">• 解决地区/城乡/收入差距</text>
+    <text x="12" y="103" font-size="12" font-weight="bold" fill="#78350F">底线：坚决防止两极分化</text>
+  </g>
+  <g transform="translate(496, 356)">
+    <rect x="0" y="0" width="208" height="118" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="104" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E40AF">3. 物质精神相协调</text>
+    <text x="12" y="47" font-size="12" fill="#1E293B">• 物质富足、精神富有</text>
+    <text x="12" y="66" font-size="12" fill="#1E293B">• 克服西方物质膨胀精神贫乏</text>
+    <text x="12" y="84" font-size="12" fill="#1E293B">• 促进物全面丰富与人全面发展</text>
+    <text x="12" y="103" font-size="12" font-weight="bold" fill="#1E3A8A">要求：两手抓、两手硬</text>
+  </g>
+  <g transform="translate(717, 356)">
+    <rect x="0" y="0" width="208" height="118" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+    <text x="104" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#065F46">4. 人与自然和谐共生</text>
+    <text x="12" y="47" font-size="12" fill="#1E293B">• 摒弃先污染后治理老路</text>
+    <text x="12" y="66" font-size="12" fill="#1E293B">• 绿水青山就是金山银山</text>
+    <text x="12" y="84" font-size="12" fill="#1E293B">• 节约/保护/自然恢复为主</text>
+    <text x="12" y="103" font-size="12" font-weight="bold" fill="#064E3B">目标：中华民族永续发展</text>
+  </g>
+  <g transform="translate(938, 356)">
+    <rect x="0" y="0" width="208" height="118" rx="8" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.4"/>
+    <text x="104" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#075985">5. 走和平发展道路</text>
+    <text x="12" y="47" font-size="12" fill="#1E293B">• 决不走战争/殖民/掠夺老路</text>
+    <text x="12" y="66" font-size="12" fill="#1E293B">• 独立自主、自力更生</text>
+    <text x="12" y="84" font-size="12" fill="#1E293B">• 奉行互利共赢开放战略</text>
+    <text x="12" y="103" font-size="12" font-weight="bold" fill="#0C4A6E">基因：“协和万邦”</text>
+  </g>
+
+  <!-- Section 3: 本质要求 & 重大原则 + 重大关系 -->
+  <!-- Left: 本质要求 -->
+  <rect x="38" y="502" width="548" height="286" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <rect x="38" y="502" width="548" height="36" rx="10" fill="#0F766E"/>
+  <rect x="38" y="524" width="548" height="14" fill="#0F766E"/>
+  <text x="312" y="526" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#FFFFFF">三、中国式现代化的本质要求（9条 · 管总管根本）</text>
+
+  <rect x="56" y="552" width="512" height="58" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="70" y="574" font-size="13.5" font-weight="bold" fill="#115E59">【领导与道路定性】</text>
+  <text x="70" y="596" font-size="13" fill="#1E293B">① 坚持中国共产党领导　　② 坚持中国特色社会主义</text>
+
+  <rect x="56" y="622" width="512" height="86" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="70" y="644" font-size="13.5" font-weight="bold" fill="#0F766E">【国内五维全面建设】</text>
+  <text x="70" y="667" font-size="13" fill="#1E293B">③ 实现高质量发展（经济）　　④ 发展全过程人民民主（政治）</text>
+  <text x="70" y="690" font-size="13" fill="#1E293B">⑤ 丰富人民精神世界（文化）　⑥ 实现全体人民共同富裕（社会）</text>
+  <text x="70" y="705" font-size="13" fill="#1E293B"></text>
+
+  <rect x="56" y="718" width="512" height="56" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="70" y="740" font-size="13.5" font-weight="bold" fill="#1E40AF">【生态与人类文明贡献】</text>
+  <text x="70" y="762" font-size="13" fill="#1E293B">⑦ 促进人与自然和谐共生　⑧ 推动构建人类命运共同体　⑨ 创造人类文明新形态</text>
+
+  <!-- Right: 重大原则 & 重大关系 -->
+  <rect x="604" y="502" width="558" height="286" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <rect x="604" y="502" width="558" height="36" rx="10" fill="#6D28D9"/>
+  <rect x="604" y="524" width="558" height="14" fill="#6D28D9"/>
+  <text x="883" y="526" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#FFFFFF">四、推进中国式现代化的五条重大原则 &amp; 六对重大关系</text>
+
+  <rect x="622" y="552" width="522" height="114" rx="6" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="636" y="573" font-size="13.5" font-weight="bold" fill="#5B21B6">【牢牢把握的五条重大原则】</text>
+  <text x="636" y="595" font-size="12.8" fill="#1E293B">1. 坚持和加强党的全面领导（主心骨、领航者）</text>
+  <text x="636" y="614" font-size="12.8" fill="#1E293B">2. 坚持中国特色社会主义道路（不走老路、不走邪路）</text>
+  <text x="636" y="633" font-size="12.8" fill="#1E293B">3. 坚持以人民为中心的发展思想（造福人民、成果共享）</text>
+  <text x="636" y="652" font-size="12.8" fill="#1E293B">4. 坚持深化改革开放（动力）　5. 坚持发扬斗争精神（志气骨气底气）</text>
+
+  <rect x="622" y="678" width="522" height="96" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="636" y="700" font-size="13.5" font-weight="bold" fill="#334155">【正确处理的六对重大关系】（系统谋划、整体推进）</text>
+  <text x="636" y="724" font-size="12.8" fill="#1E293B">① 顶层设计 ↔ 实践探索　② 战略 ↔ 策略　③ 守正 ↔ 创新</text>
+  <text x="636" y="747" font-size="12.8" fill="#1E293B">④ 效率 ↔ 公平　　　　　⑤ 活力 ↔ 秩序　⑥ 自立自强 ↔ 对外开放</text>
+  <text x="636" y="766" font-size="11.8" fill="#64748B">精神保障：必须坚持团结奋斗（靠团结奋斗创造历史、开辟未来）</text>
+</svg>

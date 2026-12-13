@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心传导系路径、冠状动脉血供分区与心包三窦</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心血管系统名词解释、简答与病例定位核心</text>
+<defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+<rect x="18" y="62" width="924" height="108" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="34" y="86" text-anchor="start" font-size="12.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一、心传导系统（特殊分化的心肌细胞组成，起搏与传导顺序）</text>
+<rect x="34" y="100" width="152" height="54" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="110.0" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">窦房结（正常起搏点）</text>
+<text x="110.0" y="141" text-anchor="middle" font-size="9.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上腔V与右心房交界界沟上端</text>
+<line x1="186" y1="127" x2="214" y2="127" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="214" y="100" width="110" height="54" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="269.0" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">结间束</text>
+<text x="269.0" y="141" text-anchor="middle" font-size="9.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">前/中/后 3 束</text>
+<line x1="324" y1="127" x2="352" y2="127" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="352" y="100" width="146" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+<text x="425.0" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">房室结（延搁 0.04s）</text>
+<text x="425.0" y="141" text-anchor="middle" font-size="9.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Koch 三角尖端心内膜下</text>
+<line x1="498" y1="127" x2="526" y2="127" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="526" y="100" width="140" height="54" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="596.0" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">房室束（His 束）</text>
+<text x="596.0" y="141" text-anchor="middle" font-size="9.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">房室间唯一传导通道</text>
+<line x1="666" y1="127" x2="694" y2="127" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="694" y="100" width="110" height="54" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="749.0" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左、右束支</text>
+<text x="749.0" y="141" text-anchor="middle" font-size="9.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">行于室间隔两侧</text>
+<line x1="804" y1="127" x2="832" y2="127" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="832" y="100" width="96" height="54" rx="6" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="880.0" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">浦肯野纤维</text>
+<text x="880.0" y="141" text-anchor="middle" font-size="9.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心内膜下交织</text>
+<rect x="18" y="184" width="520" height="240" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="18" y="184" width="520" height="32" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="278" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">二、左、右冠状动脉（起自升主动脉左/右主动脉窦）</text>
+<rect x="32" y="228" width="240" height="182" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+<text x="152" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左冠状动脉（分支与供血）</text>
+<text x="42" y="270" text-anchor="start" font-size="10.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 前室间支：左室前壁、右室前壁</text>
+<text x="52" y="287" text-anchor="start" font-size="10.8" font-weight="700" fill="#BE123C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">小部、室间隔前 2/3（前间壁）</text>
+<text x="42" y="311" text-anchor="start" font-size="10.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 旋支：左心房、左心室侧壁及后壁</text>
+<text x="42" y="336" text-anchor="start" font-size="10.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 临床：前室间支最易发生梗死</text>
+<text x="42" y="358" text-anchor="start" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 静脉回流：心大静脉→冠状窦→右房</text>
+<text x="42" y="380" text-anchor="start" font-size="10" font-weight="400" fill="#64748B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（心最小V可直接开口于心腔）</text>
+<rect x="284" y="228" width="240" height="182" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="404" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">右冠状动脉（右优势型 71.35%）</text>
+<text x="294" y="270" text-anchor="start" font-size="10.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 后室间支：后室间沟两侧心室壁、</text>
+<text x="304" y="287" text-anchor="start" font-size="10.8" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">室间隔后 1/3</text>
+<text x="294" y="311" text-anchor="start" font-size="10.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 左室后支：左室膈面大部分</text>
+<text x="294" y="336" text-anchor="start" font-size="10.8" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 窦房结支（约 60%）</text>
+<text x="294" y="358" text-anchor="start" font-size="10.8" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 房室结支（约 90%）</text>
+<text x="294" y="380" text-anchor="start" font-size="10.5" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 阻塞常伴窦房/房室传导阻滞</text>
+<rect x="552" y="184" width="390" height="240" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="552" y="184" width="390" height="32" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="747" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三、心包三窦（浆膜心包腔隐窝）</text>
+<rect x="564" y="228" width="366" height="54" rx="6" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="574" y="246" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心包横窦</text>
+<text x="574" y="262" text-anchor="start" font-size="9.8" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">升主动脉・肺动脉干后壁 与 上腔V・左心房前壁之间</text>
+<text x="574" y="276" text-anchor="start" font-size="10" font-weight="700" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">手术经此钳夹主动脉与肺动脉</text>
+<rect x="564" y="290" width="366" height="54" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="574" y="308" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心包斜窦</text>
+<text x="574" y="324" text-anchor="start" font-size="9.8" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左心房后壁、左右肺V、下腔V 与 心包后壁之间</text>
+<text x="574" y="338" text-anchor="start" font-size="10" font-weight="700" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">可经此阻断下腔静脉</text>
+<rect x="564" y="352" width="366" height="54" rx="6" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="574" y="370" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心包前下窦</text>
+<text x="574" y="386" text-anchor="start" font-size="9.8" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心包前壁与膈之间的转折间隙（最低位）</text>
+<text x="574" y="400" text-anchor="start" font-size="10" font-weight="700" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">心包积液最先积聚；左剑肋角穿刺安全区</text>
+</svg>

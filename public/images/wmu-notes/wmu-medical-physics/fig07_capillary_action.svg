@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="280" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 4-2  浸润与不浸润液体的毛细现象及 C 点压强平衡推导</text>
+  
+    <!-- Left: Wetting (concave, h > 0) -->
+    <rect x="20" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#2563eb">A. 浸润液体（<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> &lt; 90°，凹液面，<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">h</tspan> &gt; 0 上升）</text>
+    <!-- Dish -->
+    <rect x="46" y="185" width="200" height="55" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <!-- Wider capillary tube so B (p0) fits cleanly inside -->
+    <rect x="120" y="85" width="56" height="128" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+    <path d="M 120 110 Q 148 128 176 110 L 176 213 L 120 213 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="148" cy="126" r="3" fill="#dc2626"/>
+    <text x="155" y="131" font-size="11.5" font-weight="700" fill="#dc2626">C</text>
+    <circle cx="148" cy="185" r="3" fill="#0f172a"/>
+    <text x="148" y="201" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">B (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>)</text>
+    <!-- Height h -->
+    <line x1="192" y1="119" x2="192" y2="185" stroke="#dc2626" stroke-width="1.5" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+    <text x="198" y="156" font-size="12" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">h</tspan> &gt; 0</text>
+    <!-- Formula -->
+    <text x="236" y="110" font-size="11.5" fill="#0f172a">① <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">C</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> − 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">α</tspan>cos<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> / <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">r</tspan></text>
+    <text x="236" y="134" font-size="11.5" fill="#0f172a">② <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">C</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ρgh</tspan></text>
+    <text x="236" y="168" font-size="12" font-weight="700" fill="#2563eb">⇒ <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">h</tspan> =</text>
+    <text x="306" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">α</tspan> cos<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan></text><line x1="279.0" y1="164" x2="333.0" y2="164" stroke="#2563eb" stroke-width="1.25"/><text x="306" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ρgr</tspan></text>
+
+    <!-- Right: Non-wetting (convex, h < 0) -->
+    <rect x="390" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="405" y="66" font-size="13" font-weight="700" fill="#d97706">B. 不浸润液体（<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> &gt; 90°，凸液面，<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">h</tspan> &lt; 0 下降）</text>
+    <rect x="425" y="150" width="210" height="90" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="502" y="85" width="52" height="128" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+    <path d="M 502 196 Q 528 178 554 196 L 554 213 L 502 213 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <line x1="568" y1="150" x2="568" y2="187" stroke="#dc2626" stroke-width="1.5" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+    <text x="575" y="173" font-size="12" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">h</tspan> &lt; 0</text>
+    <text x="595" y="116" font-size="11.5" fill="#0f172a">例：水银在玻璃管中</text>
+    <text x="595" y="136" font-size="11.5" fill="#475569">cos<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> &lt; 0 ⇒ 液面下降</text>
+    
+</svg>

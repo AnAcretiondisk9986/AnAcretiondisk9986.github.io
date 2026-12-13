@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="294" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 8-2  近视/远视配镜光路与光学显微镜成像及分辨本领</text>
+  
+    <!-- Left: Myopia & Hyperopia correction -->
+    <rect x="20" y="44" width="340" height="238" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 眼的屈光不正矫正与配镜规则（<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan> 必为负）</text>
+
+    <text x="35" y="92" font-size="12" font-weight="700" fill="#2563eb">1) 近视眼（成像在视网膜前 → 凹透镜发散）</text>
+    <path d="M 105 104 L 119 104 Q 114 126 119 148 L 105 148 Q 110 126 105 104 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <ellipse cx="202" cy="126" rx="34" ry="25" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="40" y1="114" x2="112" y2="114" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="40" y1="138" x2="112" y2="138" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="172" y1="112" x2="215" y2="126" stroke="#dc2626" stroke-dasharray="3,2"/>
+    <line x1="172" y1="140" x2="215" y2="126" stroke="#dc2626" stroke-dasharray="3,2"/>
+    <polyline points="112,114 175,108 236,126" fill="none" stroke="#0d9488" stroke-width="1.7"/>
+    <polyline points="112,138 175,144 236,126" fill="none" stroke="#0d9488" stroke-width="1.7"/>
+    <text x="244" y="122" font-size="11" fill="#0f172a">远点有限</text>
+    <text x="244" y="138" font-size="10.5" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan> = ∞, <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan> = −远点</text>
+
+    <text x="35" y="174" font-size="12" font-weight="700" fill="#d97706">2) 远视眼（成像在视网膜后 → 凸透镜会聚）</text>
+    <path d="M 112 184 Q 122 206 112 228 Q 102 206 112 184 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <ellipse cx="202" cy="206" rx="34" ry="25" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+    <polyline points="55,206 112,190 175,192 236,206" fill="none" stroke="#0d9488" stroke-width="1.7"/>
+    <polyline points="55,206 112,222 175,220 236,206" fill="none" stroke="#0d9488" stroke-width="1.7"/>
+    <line x1="175" y1="192" x2="254" y2="206" stroke="#dc2626" stroke-dasharray="3,2"/>
+    <line x1="175" y1="220" x2="254" y2="206" stroke="#dc2626" stroke-dasharray="3,2"/>
+    <text x="244" y="198" font-size="11" fill="#0f172a">近点过远</text>
+    <text x="244" y="216" font-size="10.5" font-weight="700" fill="#d97706"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan>=0.25m, <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan>=−近点</text>
+    <text x="35" y="264" font-size="11.5" font-weight="700" fill="#dc2626">焦度 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Φ</tspan> = 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">f</tspan> = 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan> + 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan>；1 D = 1 m<tspan baseline-shift="super" font-size="74%">−1</tspan> = 100 度</text>
+
+    <!-- Right: Optical microscope -->
+    <rect x="375" y="44" width="365" height="238" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="390" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 光学显微镜两次成像与油浸物镜</text>
+    <line x1="390" y1="158" x2="725" y2="158" stroke="#0f172a" stroke-width="1.4"/>
+    <line x1="415" y1="158" x2="415" y2="142" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+    <text x="403" y="148" font-size="11" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">y</tspan></text>
+    <ellipse cx="468" cy="158" rx="6" ry="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="453" y="198" font-size="11" font-weight="700" fill="#2563eb">物镜 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <line x1="575" y1="158" x2="575" y2="188" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <text x="580" y="186" font-size="11" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">y'</tspan></text>
+    <ellipse cx="635" cy="158" rx="8" ry="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+    <text x="618" y="212" font-size="11" font-weight="700" fill="#0d9488">目镜 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+    <polyline points="415,142 468,142 575,188 635,200" fill="none" stroke="#d97706" stroke-width="1.5"/>
+    <polyline points="415,142 468,158 575,188 635,190" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <path d="M 685 150 Q 705 158 685 166" fill="none" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="692" cy="158" r="2.5" fill="#0f172a"/>
+    <text x="698" y="162" font-size="11" fill="#0f172a">眼</text>
+
+    <text x="390" y="232" font-size="11.5" font-weight="700" fill="#0f172a">总放大率：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">M</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">m·α</tspan> = (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>)·(25/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>) ≈ (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">s</tspan>·25)/(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>) [cm]</text>
+    <text x="390" y="251" font-size="11.5" font-weight="700" fill="#2563eb">分辨最小距离：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">z</tspan> = 0.61<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan> / (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan> sin <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">u</tspan>) = 0.61<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan> / N.A.</text>
+    <text x="390" y="269" font-size="11" fill="#475569">油浸物镜：增大 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan> ⇒ N.A.↑ ⇒ 分辨本领↑；防全反射，增亮度</text>
+    
+</svg>

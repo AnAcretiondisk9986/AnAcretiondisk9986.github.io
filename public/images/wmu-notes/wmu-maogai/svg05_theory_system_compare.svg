@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 448" width="100%" style="max-width:860px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="446" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">中国特色社会主义理论体系三大组成部分核心对比（第六～八章高频简答/单选）</text>
+  <rect x="25" y="44" width="115" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="82.5" y="67" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">比较维度</text>
+<rect x="145" y="44" width="225" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="257.5" y="67" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="middle">邓小平理论（第六章）</text>
+<rect x="375" y="44" width="225" height="36" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+<text x="487.5" y="67" font-size="11.8" font-weight="700" fill="#0d9488" text-anchor="middle">“三个代表”重要思想（第七章）</text>
+<rect x="605" y="44" width="230" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="720.0" y="67" font-size="11.8" font-weight="700" fill="#d97706" text-anchor="middle">科学发展观（第八章）</text>
+<rect x="25" y="88" width="115" height="46" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="114" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">理论定位</text>
+<rect x="145" y="88" width="225" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="155" y="108" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">理论体系的开篇之作</text>
+<text x="155" y="125" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">（十二大提出主题）</text>
+<rect x="375" y="88" width="225" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="385" y="108" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">跨世纪发展</text>
+<text x="385" y="125" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">（立党之本·执政之基·力量之源）</text>
+<rect x="605" y="88" width="230" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="615" y="108" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">新世纪新阶段新发展</text>
+<text x="615" y="125" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">（发展观的世界观方法论）</text>
+<rect x="25" y="142" width="115" height="48" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="162" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">核心回答</text>
+<text x="82" y="178" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">的时代课题</text>
+<rect x="145" y="142" width="225" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="155" y="162" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">什么是社会主义、</text>
+<text x="155" y="179" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">怎样建设社会主义</text>
+<rect x="375" y="142" width="225" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="385" y="162" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">进一步回答什么是/怎样建+</text>
+<text x="385" y="179" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">建设什么样的党、怎样建设党</text>
+<rect x="605" y="142" width="230" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="615" y="162" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">实现什么样的发展、</text>
+<text x="615" y="179" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">怎样发展</text>
+<rect x="25" y="198" width="115" height="46" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="218" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">精髓 / 关键</text>
+<text x="82" y="234" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">核心 / 本质</text>
+<rect x="145" y="198" width="225" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="155" y="225" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">精髓：解放思想、实事求是</text>
+<rect x="375" y="198" width="225" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="385" y="218" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">关键：与时俱进</text>
+<text x="385" y="235" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">核心：党的先进性 | 本质：执政为民</text>
+<rect x="605" y="198" width="230" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="615" y="218" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">精神实质：解放思想、实事求是、</text>
+<text x="615" y="235" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">与时俱进、求真务实</text>
+<rect x="25" y="252" width="115" height="74" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="272" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">核心内容</text>
+<text x="82" y="288" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">与关键词</text>
+<rect x="145" y="252" width="225" height="74" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="155" y="270" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 社会主义本质（共同富裕）</text>
+<text x="155" y="287" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 初级阶段 &amp; 基本路线</text>
+<text x="155" y="304" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 三步走 | 市场经济 | 一国两制</text>
+<rect x="375" y="252" width="225" height="74" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="385" y="270" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 发展是执政兴国第一要务</text>
+<text x="385" y="287" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 政治文明（三统一）| 市场框架</text>
+<text x="385" y="304" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 全面建设小康社会 | 引进+走出</text>
+<rect x="605" y="252" width="230" height="74" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="615" y="270" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 第一要义：发展 | 核心：以人为本</text>
+<text x="615" y="287" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 基本要求：全面协调可持续</text>
+<text x="615" y="304" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">• 根本方法：统筹兼顾（5+3）</text>
+<rect x="25" y="334" width="115" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="354" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">形成与确立</text>
+<text x="82" y="370" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">关键会议</text>
+<rect x="145" y="334" width="225" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="155" y="354" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">十三大（轮廓）→ 1992南方谈话</text>
+<text x="155" y="371" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">→ 十五大定名入党章 → 1999入宪</text>
+<rect x="375" y="334" width="225" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="385" y="354" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">2000广东首提 → 2001七一阐述</text>
+<text x="385" y="371" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">→ 2002.11 十六大入党章</text>
+<rect x="605" y="334" width="230" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="615" y="354" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">2003.10十六届三中首次提出</text>
+<text x="615" y="371" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">→ 十七大入党章 → 十八大定指导思想</text>
+<rect x="25" y="394" width="115" height="38" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="417" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">共通基础</text>
+<rect x="145" y="394" width="690" height="38" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="490" y="417" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">时代主题：和平与发展（一以贯之） | 主题：中国特色社会主义 | 根本立场：人民利益 | 最高最低纲领统一</text>
+</svg>

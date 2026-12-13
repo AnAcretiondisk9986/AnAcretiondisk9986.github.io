@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">泌尿与呼吸两大功能屏障对照：肾小球滤过膜 vs 肺气血屏障</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第16章 呼吸系统 + 第17章 泌尿系统 必考论述与名词解释</text>
+<rect x="18" y="62" width="454" height="360" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="18" y="62" width="454" height="32" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="245" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一、肾小球滤过屏障（3 层）与球旁复合体</text>
+<rect x="32" y="104" width="426" height="46" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="42" y="122" text-anchor="start" font-size="11.2" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 有孔内皮细胞</text>
+<text x="42" y="140" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">孔径 50~100 nm（多无隔膜）；细胞衣含唾液酸→【电荷屏障】</text>
+<rect x="32" y="158" width="426" height="46" rx="6" fill="#FEF3C7" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="42" y="176" text-anchor="start" font-size="11.2" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 血管球基膜（约 330 nm）</text>
+<text x="42" y="194" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">中层致密，Ⅳ型胶原形成 4~8 nm【分子筛】+ 硫酸肝素负电荷（关键层！）</text>
+<rect x="32" y="212" width="426" height="46" rx="6" fill="#ECFDF5" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="42" y="230" text-anchor="start" font-size="11.2" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 足细胞裂孔膜</text>
+<text x="42" y="248" text-anchor="start" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">次级突起（足突）间裂隙约 25 nm，覆一层 4~6 nm 厚裂孔膜</text>
+<rect x="32" y="272" width="426" height="138" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+<text x="42" y="293" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">球旁复合体（位于血管极，调控血压与水盐平衡，3 种成分）：</text>
+<text x="42" y="315" text-anchor="start" font-size="10.5" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">① 球旁细胞（入球微动脉中膜平滑肌上皮样化）→ 分泌【肾素】</text>
+<text x="42" y="336" text-anchor="start" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">② 致密斑（远端小管靠近血管极一侧高柱状上皮）→ 【Na⁺ 浓度感受器】</text>
+<text x="42" y="357" text-anchor="start" font-size="10.5" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">③ 球外系膜细胞（缝隙连接传递信息）</text>
+<text x="42" y="382" text-anchor="start" font-size="9.8" font-weight="600" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">★ 近曲小管 vs 远曲小管：近曲细胞大、边界不清、嗜酸、有刷状缘和发达质膜内褶</text>
+<text x="42" y="399" text-anchor="start" font-size="9.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（浅表肾单位 85% 尿形成；髓旁肾单位 15% 长髓袢浓缩尿液）</text>
+<rect x="488" y="62" width="454" height="360" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="488" y="62" width="454" height="32" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="715" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">二、肺气血屏障（6 层）与肺泡上皮细胞</text>
+<rect x="502" y="104" width="426" height="152" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+<text x="512" y="124" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">气血屏障（O₂ 与 CO₂ 交换穿透的 6 层结构，极薄 0.2~0.5 μm）：</text>
+<text x="522" y="146" text-anchor="start" font-size="10.5" font-weight="700" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 肺泡表面液体层（含肺表面活性物质）</text>
+<text x="522" y="169" text-anchor="start" font-size="10.5" font-weight="700" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. Ⅰ型肺泡细胞及基膜</text>
+<text x="522" y="192" text-anchor="start" font-size="10.5" font-weight="700" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 薄层结缔组织</text>
+<text x="522" y="215" text-anchor="start" font-size="10.5" font-weight="700" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">4. 毛细血管基膜及连续型内皮</text>
+<text x="522" y="238" text-anchor="start" font-size="10.5" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（提示：最薄处两基膜融合，合称 4 个核心层次或细分 6 层）</text>
+<rect x="502" y="272" width="426" height="138" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="512" y="293" text-anchor="start" font-size="11.2" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅰ型 vs Ⅱ型肺泡细胞 &amp; Clara 细胞（必背名词解释）：</text>
+<text x="512" y="315" text-anchor="start" font-size="10.3" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• Ⅰ型肺泡细胞：扁平菲薄（占面积 95%），参与构成气血屏障，无分裂能力</text>
+<text x="512" y="337" text-anchor="start" font-size="10.3" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• Ⅱ型肺泡细胞：立方形（数量多），含【嗜锇性板层小体】→ 分泌表面活性物质</text>
+<text x="522" y="356" text-anchor="start" font-size="10" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">  （降低肺泡表面张力、防萎陷；增殖分化补充Ⅰ型细胞）</text>
+<text x="512" y="378" text-anchor="start" font-size="10.1" font-weight="600" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 肺泡巨噬细胞：吞噬尘粒后称【尘细胞】｜心衰患者吞噬含铁血黄素→心衰细胞</text>
+<text x="512" y="399" text-anchor="start" font-size="9.8" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 导气部至呼吸部标志：出现肺泡；终末细支气管无杯状/腺/软骨，含 Clara 细胞</text>
+</svg>

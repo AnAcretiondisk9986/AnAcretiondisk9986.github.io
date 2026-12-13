@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #1a233a; }
+      .subtitle { font-size: 12.5px; fill: #5a657d; }
+      .panel-title { font-size: 17px; font-weight: 700; fill: #ffffff; }
+      .sec-title { font-size: 13.5px; font-weight: 700; fill: #1a233a; }
+      .body { font-size: 11.5px; fill: #2c3548; }
+      .small { font-size: 10.8px; fill: #4a5568; }
+      .tag { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b579a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b83227"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="600" y="36" text-anchor="middle" class="title">全面依法治国与社会主义文化强国核心机制图（第九、十章）</text>
+  <text x="600" y="57" text-anchor="middle" class="subtitle">依宪治国 · 法治体系总抓手 · 三位一体布局 ｜ 意识形态根本制度 · “两个结合” · 中华文明五特性</text>
+
+  <!-- ==================== LEFT PANEL: 第九章 全面依法治国 ==================== -->
+  <rect x="24" y="74" width="564" height="722" rx="12" fill="#f8faff" stroke="#c5d4ed" stroke-width="1.5"/>
+  <rect x="24" y="74" width="564" height="42" rx="12" fill="#1e4682"/>
+  <rect x="24" y="102" width="564" height="14" fill="#1e4682"/>
+  <text x="306" y="101" text-anchor="middle" class="panel-title">第九章：全面依法治国（习近平法治思想“十一个坚持”）</text>
+
+  <!-- Top Box: 总目标与核心要义 -->
+  <rect x="42" y="130" width="528" height="90" rx="8" fill="#ffffff" stroke="#2b579a" stroke-width="1.5"/>
+  <rect x="54" y="140" width="96" height="22" rx="4" fill="#b83227"/>
+  <text x="102" y="155" text-anchor="middle" class="tag">总目标/总抓手</text>
+  <text x="160" y="156" class="sec-title">建设中国特色社会主义法治体系、建设社会主义法治国家</text>
+  <text x="54" y="179" class="body">• 核心要义（道路三要素）：① 坚持党的领导（法治之魂） ② 特色制度 ③ 特色法治理论</text>
+  <text x="54" y="197" class="small">• 首要任务：依宪治国、依宪执政（本质区别于西方“宪政”）</text>
+  <text x="54" y="213" class="small">• 战略节点：2025年法治体系初步形成 → 2035年法治国家、法治政府、法治社会基本建成</text>
+
+  <line x1="306" y1="220" x2="306" y2="238" stroke="#2b579a" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Middle Box: 十一个坚持 4-Group Skeleton -->
+  <rect x="42" y="240" width="528" height="258" rx="8" fill="#ffffff" stroke="#8aa8d6" stroke-width="1.2"/>
+  <text x="306" y="261" text-anchor="middle" class="sec-title">“十一个坚持”核心骨架（4大维度串联）</text>
+
+  <rect x="56" y="274" width="244" height="98" rx="6" fill="#eef4fc" stroke="#5b84c4" stroke-width="1"/>
+  <text x="68" y="294" class="sec-title" style="fill:#1e4682;">① 方向与立场（1-4）</text>
+  <text x="68" y="313" class="small">1. 坚持党对全面依法治国的领导</text>
+  <text x="68" y="330" class="small">2. 坚持以人民为中心</text>
+  <text x="68" y="347" class="small">3. 坚持中国特色社会主义法治道路</text>
+  <text x="68" y="364" class="small">4. 坚持依宪治国、依宪执政</text>
+
+  <rect x="312" y="274" width="244" height="98" rx="6" fill="#eef4fc" stroke="#5b84c4" stroke-width="1"/>
+  <text x="324" y="294" class="sec-title" style="fill:#1e4682;">② 载体与总抓手（5-6）</text>
+  <text x="324" y="313" class="small">5. 在法治轨道上推进国家治理现代化</text>
+  <text x="324" y="330" class="small">6. 建设中国特色社会主义法治体系：</text>
+  <text x="334" y="347" class="small">法律规范 · 法治实施 · 法治监督 ·</text>
+  <text x="334" y="364" class="small">法治保障 · 党内法规（五大体系）</text>
+
+  <rect x="56" y="382" width="244" height="104" rx="6" fill="#eef4fc" stroke="#5b84c4" stroke-width="1"/>
+  <text x="68" y="402" class="sec-title" style="fill:#1e4682;">③ 布局与环节（7-9）</text>
+  <text x="68" y="421" class="small">7. 依法治国/执政/行政共同推进，</text>
+  <text x="80" y="438" class="small">法治国家/政府/社会一体建设</text>
+  <text x="68" y="455" class="small">8. 科学立法·严格执法·公正司法·全民守法</text>
+  <text x="68" y="472" class="small">9. 统筹推进国内法治和涉外法治</text>
+
+  <rect x="312" y="382" width="244" height="104" rx="6" fill="#eef4fc" stroke="#5b84c4" stroke-width="1"/>
+  <text x="324" y="402" class="sec-title" style="fill:#1e4682;">④ 队伍与抓手（10-11）</text>
+  <text x="324" y="421" class="small">10. 建设德才兼备的高素质法治工作队伍</text>
+  <text x="324" y="438" class="small">11. 抓住领导干部这个“关键少数”</text>
+  <text x="324" y="457" class="small" style="fill:#b83227; font-weight:700;">★ 四大关系：政治与法治（根本）、</text>
+  <text x="324" y="474" class="small" style="fill:#b83227;">改革与法治、依法与以德、依法与依规</text>
+
+  <line x1="306" y1="498" x2="306" y2="516" stroke="#2b579a" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Bottom Box: 三位一体 + 四大环节 -->
+  <rect x="42" y="518" width="528" height="262" rx="8" fill="#ffffff" stroke="#2b579a" stroke-width="1.5"/>
+  <text x="306" y="540" text-anchor="middle" class="sec-title">工作布局：共同推进 &amp; 一体建设（三大支柱 + 十六字方针）</text>
+
+  <rect x="58" y="554" width="156" height="96" rx="6" fill="#1e4682"/>
+  <text x="136" y="578" text-anchor="middle" class="tag" style="font-size:13.5px;">法治国家（目标）</text>
+  <text x="136" y="599" text-anchor="middle" class="small" style="fill:#dbeafe;">依法治国：党领导人民</text>
+  <text x="136" y="616" text-anchor="middle" class="small" style="fill:#dbeafe;">治理国家的基本方式</text>
+  <text x="136" y="635" text-anchor="middle" class="small" style="fill:#fde68a;">良法善治总格局</text>
+
+  <rect x="228" y="554" width="156" height="96" rx="6" fill="#2b579a"/>
+  <text x="306" y="578" text-anchor="middle" class="tag" style="font-size:13.5px;">法治政府（重点）</text>
+  <text x="306" y="599" text-anchor="middle" class="small" style="fill:#dbeafe;">重点任务和主体工程</text>
+  <text x="306" y="616" text-anchor="middle" class="small" style="fill:#dbeafe;">依法行政：法定职责必为</text>
+  <text x="306" y="635" text-anchor="middle" class="small" style="fill:#fde68a;">法无授权不可为</text>
+
+  <rect x="398" y="554" width="156" height="96" rx="6" fill="#3b6cb7"/>
+  <text x="476" y="578" text-anchor="middle" class="tag" style="font-size:13.5px;">法治社会（基础）</text>
+  <text x="476" y="599" text-anchor="middle" class="small" style="fill:#dbeafe;">构筑法治国家的基础</text>
+  <text x="476" y="616" text-anchor="middle" class="small" style="fill:#dbeafe;">全民守法：办事依法</text>
+  <text x="476" y="635" text-anchor="middle" class="small" style="fill:#fde68a;">遇事找法 · 化解靠法</text>
+
+  <line x1="214" y1="602" x2="228" y2="602" stroke="#b83227" stroke-width="2"/>
+  <line x1="384" y1="602" x2="398" y2="602" stroke="#b83227" stroke-width="2"/>
+
+  <rect x="58" y="664" width="496" height="102" rx="6" fill="#fff5f5" stroke="#e2a09a" stroke-width="1"/>
+  <text x="70" y="685" class="sec-title" style="fill:#b83227;">十六字方针（建设更高水平法治中国）：</text>
+  <text x="70" y="706" class="body">① 科学立法（关键：立法质量，统筹立改废释纂） → ② 严格执法（行政裁量基准）</text>
+  <text x="70" y="725" class="body">③ 公正司法（维护公平正义的最后一道防线） → ④ 全民守法（公共法律服务体系）</text>
+  <text x="70" y="744" class="small">• 依法执政是党执政的基本方式（党的主张经法定程序成为国家意志）；</text>
+  <text x="70" y="759" class="small">• 党内法规体系（我国法治鲜明特征）：以党章为根本、民主集中制为核心。</text>
+
+  <!-- ==================== RIGHT PANEL: 第十章 建设社会主义文化强国 ==================== -->
+  <rect x="612" y="74" width="564" height="722" rx="12" fill="#fffaf7" stroke="#ebc4b0" stroke-width="1.5"/>
+  <rect x="612" y="74" width="564" height="42" rx="12" fill="#9e2a2b"/>
+  <rect x="612" y="102" width="564" height="14" fill="#9e2a2b"/>
+  <text x="894" y="101" text-anchor="middle" class="panel-title">第十章：建设社会主义文化强国（意识形态与“两个结合”机制）</text>
+
+  <!-- Top Box: 文化自信与根本制度 -->
+  <rect x="630" y="130" width="528" height="102" rx="8" fill="#ffffff" stroke="#9e2a2b" stroke-width="1.5"/>
+  <rect x="642" y="140" width="108" height="22" rx="4" fill="#1e4682"/>
+  <text x="696" y="155" text-anchor="middle" class="tag">根本制度/灵魂</text>
+  <text x="760" y="156" class="sec-title">坚持马克思主义在意识形态领域指导地位的根本制度</text>
+  <text x="642" y="180" class="body">• 意识形态工作：为国家立心、为民族立魂；党管媒体、党性原则（与人民性统一）</text>
+  <text x="642" y="198" class="body">• 文化自信：更基础、更广泛、更深厚的自信（最基本、最深沉、最持久的力量）</text>
+  <text x="642" y="216" class="small">• 三大底气：优秀传统文化(深厚基础)＋革命/先进文化(坚强基石)＋伟大实践(现实基础)</text>
+
+  <line x1="894" y1="232" x2="894" y2="250" stroke="#b83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Middle Box: “两个结合”机制图 -->
+  <rect x="630" y="252" width="528" height="218" rx="8" fill="#ffffff" stroke="#d9826c" stroke-width="1.5"/>
+  <text x="894" y="274" text-anchor="middle" class="sec-title">“两个结合”与中华优秀传统文化“双创”转化机制</text>
+
+  <rect x="644" y="288" width="150" height="74" rx="6" fill="#fef2f2" stroke="#b83227" stroke-width="1.2"/>
+  <text x="719" y="311" text-anchor="middle" class="sec-title" style="fill:#9e2a2b;">马克思主义基本原理</text>
+  <text x="719" y="331" text-anchor="middle" class="small">立党立国根本指导思想</text>
+  <text x="719" y="348" text-anchor="middle" class="small">真理力量 · 思想武器</text>
+
+  <line x1="794" y1="325" x2="820" y2="325" stroke="#b83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <rect x="822" y="286" width="144" height="78" rx="8" fill="#b83227"/>
+  <text x="894" y="310" text-anchor="middle" class="tag" style="font-size:14.5px;">“两个结合”</text>
+  <text x="894" y="331" text-anchor="middle" class="small" style="fill:#fff5f5;">① 同中国具体实际结合</text>
+  <text x="894" y="349" text-anchor="middle" class="small" style="fill:#fff5f5;">② 同优秀传统文化结合</text>
+
+  <line x1="994" y1="325" x2="968" y2="325" stroke="#b83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <rect x="996" y="288" width="148" height="74" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="1070" y="310" text-anchor="middle" class="sec-title" style="fill:#92400e;">中华优秀传统文化</text>
+  <text x="1070" y="330" text-anchor="middle" class="small">创造性转化（改形式）</text>
+  <text x="1070" y="347" text-anchor="middle" class="small">创新性发展（拓内涵）</text>
+
+  <line x1="894" y1="364" x2="894" y2="384" stroke="#b83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- 中华文明五大突出特性 (2 lines cleanly fitted!) -->
+  <rect x="644" y="386" width="500" height="70" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="894" y="405" text-anchor="middle" class="sec-title" style="fill:#92400e;">中华文明五大突出特性（建设中华民族现代文明）</text>
+  <text x="894" y="426" text-anchor="middle" class="body" style="font-weight:700; fill:#78350f;">① 连续性（走自己路） · ② 创新性（守正不守旧） · ③ 统一性（国家统一核心利益）</text>
+  <text x="894" y="445" text-anchor="middle" class="body" style="font-weight:700; fill:#78350f;">④ 包容性（交往交流交融） · ⑤ 和平性（和而不同、不搞文化霸权）</text>
+
+  <line x1="894" y1="470" x2="894" y2="488" stroke="#b83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Bottom Box: 价值观 + 文化使命 + 软实力 -->
+  <rect x="630" y="490" width="528" height="290" rx="8" fill="#ffffff" stroke="#9e2a2b" stroke-width="1.5"/>
+  <text x="894" y="512" text-anchor="middle" class="sec-title">文化使命 · 核心价值观 · 精神谱系 · 国际传播</text>
+
+  <rect x="646" y="524" width="496" height="62" rx="6" fill="#fff5f5" stroke="#e2a09a" stroke-width="1"/>
+  <text x="658" y="544" class="sec-title" style="fill:#9e2a2b;">文化使命（15字）：举旗帜 · 聚民心 · 育新人 · 兴文化 · 展形象</text>
+  <text x="658" y="562" class="small">• 方向方针：“二为”方向（为人民、为社会主义）＋“双百”方针（百花齐放、百家争鸣）</text>
+  <text x="658" y="578" class="small">• 文化产业：坚持把社会效益放在首位、社会效益和经济效益相统一</text>
+
+  <rect x="646" y="596" width="242" height="96" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="767" y="616" text-anchor="middle" class="sec-title" style="fill:#166534;">社会主义核心价值观</text>
+  <text x="658" y="635" class="small">• 国家：富强、民主、文明、和谐</text>
+  <text x="658" y="652" class="small">• 社会：自由、平等、公正、法治</text>
+  <text x="658" y="669" class="small">• 公民：爱国、敬业、诚信、友善</text>
+  <text x="658" y="685" class="small" style="fill:#166534; font-weight:700;">青年：勤学、修德、明辨、笃实</text>
+
+  <rect x="900" y="596" width="242" height="96" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="1021" y="616" text-anchor="middle" class="sec-title" style="fill:#1e40af;">中国共产党人精神谱系</text>
+  <text x="912" y="635" class="small">源头：伟大建党精神（32字）</text>
+  <text x="912" y="652" class="small">• 坚持真理坚守理想 · 践行初心担当使命</text>
+  <text x="912" y="669" class="small">• 不怕牺牲英勇斗争 · 对党忠诚不负人民</text>
+  <text x="912" y="685" class="small" style="fill:#1e40af; font-weight:700;">公民道德：明大德、守公德、严私德</text>
+
+  <rect x="646" y="702" width="496" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="658" y="721" class="sec-title">提升国家文化软实力与网络治理：</text>
+  <text x="658" y="739" class="small">• 破解三大落差（信息流“逆差”、印象“反差”、软硬实力“落差”）→ 塑造可信可爱可敬形象</text>
+  <text x="658" y="756" class="small">• 推进全球化、区域化、分众化表达；2023年7月网信工作“十个坚持”（坚持党管互联网）</text>
+</svg>

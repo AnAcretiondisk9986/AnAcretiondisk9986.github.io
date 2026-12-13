@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="280" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 9-1  X 射线能谱产生机制与单色 X 射线半价层衰减规律</text>
+  
+    <!-- Left: X-ray spectrum -->
+    <rect x="20" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. X 射线谱：连续谱 (韧致辐射) + 标识谱 (跃迁)</text>
+    <line x1="55" y1="200" x2="345" y2="200" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+    <line x1="55" y1="200" x2="55" y2="82" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+    <text x="340" y="216" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan></text>
+    <text x="41" y="90" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan></text>
+    <path d="M 55,200.0 L 59,200.0 L 63,200.0 L 67,200.0 L 71,200.0 L 75,200.0 L 79,200.0 L 83,200.0 L 87,200.0 L 91,200.0 L 95,192.0 L 99,183.7 L 103,176.6 L 107,170.7 L 111,165.8 L 115,161.8 L 119,158.6 L 123,156.0 L 127,154.1 L 131,152.7 L 135,151.7 L 139,146.6 L 143,80.3 L 147,126.3 L 151,151.4 L 155,152.0 L 159,152.8 L 163,153.7 L 167,118.9 L 171,137.7 L 175,157.0 L 179,158.3 L 183,159.6 L 187,161.0 L 191,162.4 L 195,163.7 L 199,165.1 L 203,166.5 L 207,167.9 L 211,169.2 L 215,170.6 L 219,171.9 L 223,173.1 L 227,174.4 L 231,175.6 L 235,176.7 L 239,177.8 L 243,178.9 L 247,180.0 L 251,181.0 L 255,181.9 L 259,182.9 L 263,183.8 L 267,184.6 L 271,185.4 L 275,186.2 L 279,187.0 L 283,187.7 L 287,188.3 L 291,189.0 L 295,189.6 L 299,190.2 L 303,190.7 L 307,191.3 L 311,191.8 L 315,192.2 L 319,192.7 L 323,193.1 L 327,193.5" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <circle cx="92" cy="200" r="3.5" fill="#dc2626"/>
+    <text x="80" y="216" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan><tspan baseline-shift="sub" font-size="74%">min</tspan></text>
+    <text x="150" y="88" font-size="11" font-weight="700" fill="#dc2626">标识谱线 (取决于靶材)</text>
+    <text x="205" y="155" font-size="11" fill="#2563eb">连续谱 (取决于管电压 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">U</tspan>)</text>
+    <text x="35" y="237" font-size="11.5" font-weight="700" fill="#0f172a">½<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">mv</tspan><tspan baseline-shift="super" font-size="74%">2</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">eU</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">h</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ν</tspan><tspan baseline-shift="sub" font-size="74%">max</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">hc</tspan> / <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan><tspan baseline-shift="sub" font-size="74%">min</tspan></text>
+    <text x="35" y="256" font-size="11" fill="#475569">波长越短贯穿能力越强；<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>↑ ⇒ 吸收↑</text>
+
+    <!-- Right: Attenuation & HVL -->
+    <rect x="390" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="405" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 单色 X 射线指数衰减与半价层 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">1/2</tspan></text>
+    <line x1="425" y1="200" x2="718" y2="200" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+    <line x1="425" y1="200" x2="425" y2="78" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+    <text x="712" y="216" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan></text>
+    <text x="411" y="84" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan></text>
+    <path d="M 425,104.0 L 429,107.3 L 433,110.4 L 437,113.5 L 441,116.4 L 445,119.3 L 449,122.0 L 453,124.7 L 457,127.2 L 461,129.7 L 465,132.1 L 469,134.4 L 473,136.7 L 477,138.8 L 481,140.9 L 485,142.9 L 489,144.9 L 493,146.7 L 497,148.6 L 501,150.3 L 505,152.0 L 509,153.6 L 513,155.2 L 517,156.7 L 521,158.2 L 525,159.6 L 529,161.0 L 533,162.3 L 537,163.6 L 541,164.9 L 545,166.1 L 549,167.2 L 553,168.3 L 557,169.4 L 561,170.5 L 565,171.5 L 569,172.4 L 573,173.4 L 577,174.3 L 581,175.2 L 585,176.0 L 589,176.8 L 593,177.6 L 597,178.4 L 601,179.1 L 605,179.8 L 609,180.5 L 613,181.2 L 617,181.8 L 621,182.4 L 625,183.0 L 629,183.6 L 633,184.2 L 637,184.7 L 641,185.2 L 645,185.7 L 649,186.2 L 653,186.7 L 657,187.1 L 661,187.6 L 665,188.0 L 669,188.4 L 673,188.8 L 677,189.2 L 681,189.6 L 685,189.9 L 689,190.3 L 693,190.6 L 697,190.9 L 701,191.2" fill="none" stroke="#0d9488" stroke-width="2.4"/>
+
+    <!-- HVL markers: I0 cleanly separated below I -->
+    <circle cx="425" cy="104" r="3" fill="#0f172a"/>
+    <text x="404" y="108" font-size="11" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+
+    <line x1="425" y1="152" x2="505" y2="152" stroke="#d97706" stroke-dasharray="3,2"/>
+    <line x1="505" y1="152" x2="505" y2="200" stroke="#d97706" stroke-dasharray="3,2"/>
+    <circle cx="505" cy="152" r="3.5" fill="#d97706"/>
+    <text x="494" y="216" font-size="11" font-weight="700" fill="#d97706"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">1/2</tspan></text>
+    <text x="398" y="156" font-size="10.5" fill="#d97706">½<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+
+    <line x1="425" y1="176" x2="585" y2="176" stroke="#dc2626" stroke-dasharray="3,2"/>
+    <line x1="585" y1="176" x2="585" y2="200" stroke="#dc2626" stroke-dasharray="3,2"/>
+    <circle cx="585" cy="176" r="3.5" fill="#dc2626"/>
+    <text x="571" y="216" font-size="11" font-weight="700" fill="#dc2626">2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">1/2</tspan></text>
+    <text x="398" y="180" font-size="10.5" fill="#dc2626">¼<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+
+    <text x="405" y="237" font-size="11.5" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">e</tspan><tspan baseline-shift="super" font-size="74%" font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">−μx</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> (½)<tspan baseline-shift="super" font-size="74%" font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x / x₁/₂</tspan></text>
+    <text x="405" y="256" font-size="11" fill="#475569"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">1/2</tspan> = ln2 / <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">μ</tspan> = 0.693 / <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">μ</tspan>；<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">μ</tspan><tspan baseline-shift="sub" font-size="74%">m</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">μ/ρ</tspan>，<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="74%">m</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">xρ</tspan></text>
+    
+</svg>

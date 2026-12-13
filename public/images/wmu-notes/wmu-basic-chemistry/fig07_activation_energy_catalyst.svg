@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 325" width="100%" style="max-width:820px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="323" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 7　化学反应势能曲线、活化能与催化剂降垒机制</text>
+  
+    <rect x="20" y="42" width="490" height="265" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="34" y="64" font-size="12.5" font-weight="700" fill="#2563eb">A. 反应进程–势能图（无催化剂 vs 加催化剂）</text>
+
+    <!-- Axes -->
+    <line x1="62" y1="274" x2="452" y2="274" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+    <line x1="62" y1="274" x2="62" y2="82" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+    <text x="456" y="278" font-size="10.5" font-weight="700" fill="#0f172a">反应进程</text>
+    <text x="54" y="80" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">势能 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan></text>
+
+    <!-- Reactant and Product baselines -->
+    <line x1="74" y1="184" x2="178" y2="184" stroke="#0f172a" stroke-width="2.2"/>
+    <text x="122" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">反应物（平均能量）</text>
+    <line x1="178" y1="184" x2="388" y2="184" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+
+    <line x1="364" y1="240" x2="458" y2="240" stroke="#0f172a" stroke-width="2.2"/>
+    <text x="412" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">产物</text>
+
+    <!-- Uncatalyzed curve -->
+    <path d="M 122,184 C 195,184 218,98 265,98 C 312,98 338,240 398,240" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+    <circle cx="265" cy="98" r="4" fill="#dc2626"/>
+    <text x="265" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">活化络合物（过渡态 1）</text>
+
+    <!-- Catalyzed curve (two-step lower barrier) -->
+    <path d="M 122,184 C 185,184 198,144 232,144 C 254,144 260,162 276,162 C 292,162 300,147 322,147 C 350,147 368,240 398,240" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="348" y="135" text-anchor="start" font-size="10" font-weight="700" fill="#0d9488">催化新途径（低能垒）</text>
+
+    <!-- Ea1 arrow -->
+    <line x1="196" y1="184" x2="196" y2="100" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+    <line x1="192" y1="98" x2="265" y2="98" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="190" y="140" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a1</tspan></text>
+
+    <!-- Ea2 arrow -->
+    <line x1="232" y1="184" x2="232" y2="146" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)"/>
+    <text x="240" y="172" font-size="11" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a2</tspan></text>
+
+    <!-- Delta H arrow -->
+    <line x1="378" y1="184" x2="378" y2="238" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <text x="386" y="215" font-size="11" font-weight="700" fill="#2563eb">Δ<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">H</tspan> 不变</text>
+
+    <!-- Panel B: Kinetic essentials -->
+    <rect x="524" y="42" width="276" height="265" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="538" y="64" font-size="12.5" font-weight="700" fill="#0d9488">B. 有效碰撞与 Arrhenius 规律</text>
+
+    <rect x="538" y="78" width="248" height="70" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="548" y="96" font-size="10.8" font-weight="700" fill="#2563eb">有效碰撞两必要条件</text>
+    <text x="548" y="114" font-size="10" fill="#0f172a">1. 反应物分子能量达到活化能（活化分子）</text>
+    <text x="548" y="132" font-size="10" fill="#0f172a">2. 碰撞具有合适的空间取向（突破空间位阻）</text>
+
+    <rect x="538" y="156" width="248" height="72" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+    <text x="548" y="174" font-size="10.8" font-weight="700" fill="#d97706">Arrhenius 方程与敏感度</text>
+    <text x="548" y="193" font-size="10" fill="#0f172a">• ln(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>) = (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">R</tspan>)·(1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> − 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>)</text>
+    <text x="548" y="212" font-size="10" fill="#dc2626" font-weight="700">• 计算注意 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a</tspan> 必须由 kJ 换算为 J！</text>
+
+    <rect x="538" y="236" width="248" height="60" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <text x="548" y="254" font-size="10.8" font-weight="700" fill="#0d9488">催化剂核心特性</text>
+    <text x="548" y="272" font-size="10" fill="#0f172a">• 参与中间反应、改变途径、降低 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a</tspan> 与改变 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan></text>
+    <text x="548" y="288" font-size="10" fill="#0f172a">• ln(<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan>) = (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a1</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="74%">a2</tspan>) / <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">RT</tspan>（不改 Δ<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">H</tspan> 与 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">K</tspan>）</text>
+    
+</svg>

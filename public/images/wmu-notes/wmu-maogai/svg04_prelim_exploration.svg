@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" style="max-width:860px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="418" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">社会主义建设道路初步探索：十大关系、两类矛盾与工业化（第四章核心图解）</text>
+  <rect x="25" y="44" width="810" height="92" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="65" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">一、1956年4月《论十大关系》（以苏为鉴 · 探索中国社会主义建设道路的良好开端）</text>
+<text x="40" y="84" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="start">基本方针：把党内党外、国内国外的一切积极因素（直接的、间接的）全部调动起来，为社会主义建设服务。</text>
+<rect x="40" y="93" width="380" height="34" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<text x="48" y="114" font-size="9.3" font-weight="500" fill="#0f172a" text-anchor="start">前5条（经济领域）：①重轻农 ②沿海内地 ③经济国防 ④国家/单位/个人 ⑤中央地方</text>
+<rect x="435" y="93" width="385" height="34" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+<text x="443" y="114" font-size="9.3" font-weight="500" fill="#0f172a" text-anchor="start">后5条（政治思想文化）：⑥汉族少民 ⑦党与非党 ⑧革命反革命 ⑨是非 ⑩中外关系</text>
+<rect x="25" y="148" width="435" height="192" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="40" y="170" font-size="11.8" font-weight="700" fill="#b91c1c" text-anchor="start">二、1957.2《关于正确处理人民内部矛盾的问题》</text>
+<text x="40" y="189" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">基本矛盾：生产关系与生产力、上层建筑与经济基础（非对抗 · 又相适应又相矛盾）</text>
+<rect x="38" y="200" width="155" height="62" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="115" y="218" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">敌我矛盾</text>
+<text x="115" y="236" font-size="9.8" font-weight="500" fill="#0f172a" text-anchor="middle">对抗性 · 分清敌我</text>
+<text x="115" y="252" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">方法：专政</text>
+<rect x="205" y="200" width="242" height="62" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+<text x="326" y="218" font-size="10.8" font-weight="700" fill="#0d9488" text-anchor="middle">人民内部矛盾（政治生活主题）</text>
+<text x="326" y="236" font-size="9.4" font-weight="500" fill="#0f172a" text-anchor="middle">非对抗性 · 分清是非（含民族资产阶级）</text>
+<text x="326" y="252" font-size="9.8" font-weight="700" fill="#0d9488" text-anchor="middle">总方针：民主方法（讨论/批评/说服）</text>
+<text x="40" y="281" font-size="10" font-weight="700" fill="#0f172a" text-anchor="start">人民内部矛盾6项具体方针（多选必背）：</text>
+<text x="40" y="298" font-size="9.4" font-weight="400" fill="#0f172a" text-anchor="start">• 政治思想：“团结—批评—团结”   • 物质分配：统筹兼顾、适当安排</text>
+<text x="40" y="314" font-size="9.4" font-weight="400" fill="#0f172a" text-anchor="start">• 党与民主党派：“长期共存、互相监督” • 科学文化：“百花齐放、百家争鸣”</text>
+<text x="40" y="330" font-size="9.4" font-weight="400" fill="#0f172a" text-anchor="start">• 干群政府：民主集中制               • 民族之间：民族平等、团结互助</text>
+<rect x="475" y="148" width="360" height="192" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+<text x="490" y="170" font-size="11.8" font-weight="700" fill="#d97706" text-anchor="start">三、中国工业化道路与体制探索</text>
+<rect x="488" y="182" width="334" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="498" y="200" font-size="10.2" font-weight="700" fill="#d97706" text-anchor="start">国民经济总方针（农轻重排序）：</text>
+<text x="498" y="218" font-size="10.2" font-weight="700" fill="#0f172a" text-anchor="start">以农业为基础，以工业为主导，以农轻重为序</text>
+<text x="498" y="234" font-size="9.5" font-weight="500" fill="#475569" text-anchor="start">两条腿走路：重轻/央地/沿海内地/大中小并举</text>
+<rect x="488" y="254" width="334" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="498" y="272" font-size="10.2" font-weight="700" fill="#2563eb" text-anchor="start">陈云“三个主体，三个补充”（高频单选）：</text>
+<text x="498" y="290" font-size="9.5" font-weight="400" fill="#0f172a" text-anchor="start">1. 经营：国家与集体为主体，个体经营为补充</text>
+<text x="498" y="306" font-size="9.5" font-weight="400" fill="#0f172a" text-anchor="start">2. 计划：计划生产为主体，许可内自由生产为补充</text>
+<text x="498" y="322" font-size="9.5" font-weight="400" fill="#0f172a" text-anchor="start">3. 市场：国家市场为主体，领导的自由市场为补充</text>
+<rect x="25" y="352" width="810" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="430" y="372" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">易错对比：1956八大正确判断（人民需要同落后生产矛盾）→ 八大二次会议误改（仍称阶级斗争为主矛盾，酿成严重曲折）</text>
+<text x="430" y="392" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="middle">1964三届全国人大一次会议（周恩来）：正式宣布“四个现代化”（现代农业、工业、国防、科技）+“两步走”战略</text>
+</svg>

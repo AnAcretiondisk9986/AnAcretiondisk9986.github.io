@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="278" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 7-1  杨氏双缝干涉与薄膜干涉半波损失示意图</text>
+  
+    <!-- Left: Young's double slit -->
+    <rect x="20" y="44" width="350" height="222" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 杨氏双缝干涉（等间距明暗条纹）</text>
+    <line x1="95" y1="85" x2="95" y2="122" stroke="#0f172a" stroke-width="3.5"/>
+    <line x1="95" y1="132" x2="95" y2="178" stroke="#0f172a" stroke-width="3.5"/>
+    <line x1="95" y1="188" x2="95" y2="225" stroke="#0f172a" stroke-width="3.5"/>
+    <text x="72" y="131" font-size="11.5" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <text x="72" y="187" font-size="11.5" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+    <line x1="55" y1="127" x2="55" y2="183" stroke="#d97706" stroke-width="1.4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+    <text x="40" y="159" font-size="12" font-weight="700" fill="#d97706"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">d</tspan></text>
+
+    <line x1="305" y1="82" x2="305" y2="228" stroke="#0f172a" stroke-width="3"/>
+    <line x1="95" y1="127" x2="305" y2="108" stroke="#2563eb" stroke-width="1.6"/>
+    <line x1="95" y1="183" x2="305" y2="108" stroke="#0d9488" stroke-width="1.6"/>
+    <line x1="95" y1="155" x2="305" y2="155" stroke="#475569" stroke-dasharray="4,3"/>
+    <circle cx="305" cy="108" r="3.5" fill="#dc2626"/>
+    <text x="311" y="112" font-size="12" font-weight="700" fill="#dc2626">P</text>
+    <rect x="326" y="96" width="12" height="12" fill="#d97706"/>
+    <rect x="326" y="122" width="12" height="12" fill="#d97706"/>
+    <rect x="326" y="149" width="12" height="12" fill="#d97706"/>
+    <rect x="326" y="176" width="12" height="12" fill="#d97706"/>
+    <line x1="100" y1="215" x2="300" y2="215" stroke="#475569" stroke-width="1.3" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+    <text x="198" y="210" font-size="12" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">L</tspan></text>
+    <text x="35" y="248" font-size="11.5" font-weight="700" fill="#2563eb">条纹间距 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δx</tspan> = (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">L/d</tspan>)<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>；明 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">δ</tspan>=<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">kλ</tspan>，暗 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">δ</tspan>=(2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">k</tspan>−1)<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>/2</text>
+
+    <!-- Right: Thin film interference (wide horizontal separation -> zero label overlap) -->
+    <rect x="390" y="44" width="350" height="222" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="405" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 薄膜干涉与半波损失（空气中薄膜 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan> &gt; 1）</text>
+    <text x="404" y="109" font-size="10.5" fill="#475569">空气 (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>=1, 光疏)</text>
+
+    <!-- Film -->
+    <rect x="408" y="120" width="314" height="56" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="646" y="152" font-size="11.5" font-weight="700" fill="#2563eb">薄膜 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan>, 厚度 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">e</tspan></text>
+    <text x="408" y="193" font-size="11" fill="#475569">空气 (<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> = 1，光疏)</text>
+
+    <!-- Incident ray -->
+    <line x1="478" y1="80" x2="502" y2="120" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-ink)"/>
+    <!-- Ray 1 reflected (half-wave loss) -->
+    <line x1="502" y1="120" x2="526" y2="80" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <text x="530" y="91" font-size="11" font-weight="700" fill="#dc2626">光线 1</text>
+    <text x="530" y="106" font-size="10.5" font-weight="700" fill="#dc2626">(+<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>/2 半波损失)</text>
+
+    <!-- Ray 2 refracted -> reflected -> out (far right, completely separated) -->
+    <polyline points="502,120 562,176 622,120 646,80" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="651" y="96" font-size="11" font-weight="700" fill="#0d9488">光线 2 (无)</text>
+
+    <!-- Thickness e -->
+    <line x1="428" y1="120" x2="428" y2="176" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+    <text x="415" y="152" font-size="12" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">e</tspan></text>
+
+    <text x="405" y="220" font-size="12" font-weight="700" fill="#0f172a">垂直入射光程差：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">δ</tspan> = 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ne</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>/2（务必乘 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan>！）</text>
+    <text x="405" y="242" font-size="11" fill="#475569">仅光疏 → 光密反射有 +<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λ</tspan>/2；两侧均有或均无则 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">δ</tspan> = 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ne</tspan></text>
+    
+</svg>

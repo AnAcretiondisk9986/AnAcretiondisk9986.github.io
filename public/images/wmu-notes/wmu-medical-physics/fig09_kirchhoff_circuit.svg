@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="278" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 6-1  基尔霍夫定律标准三支路双节点电路与符号规定</text>
+  
+    <!-- Left: 3-branch 2-node standard circuit -->
+    <rect x="20" y="44" width="380" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 标准三支路双节点电路（3 未知电流 → 3 方程）</text>
+
+    <line x1="75" y1="100" x2="345" y2="100" stroke="#0f172a" stroke-width="2"/>
+    <line x1="75" y1="160" x2="345" y2="160" stroke="#0f172a" stroke-width="2"/>
+    <line x1="75" y1="220" x2="345" y2="220" stroke="#0f172a" stroke-width="2"/>
+    <line x1="75" y1="100" x2="75" y2="220" stroke="#0f172a" stroke-width="2"/>
+    <line x1="345" y1="100" x2="345" y2="220" stroke="#0f172a" stroke-width="2"/>
+
+    <!-- Nodes A and B -->
+    <circle cx="75" cy="160" r="4.5" fill="#dc2626"/>
+    <text x="54" y="164" font-size="13" font-weight="700" fill="#dc2626">A</text>
+    <circle cx="345" cy="160" r="4.5" fill="#dc2626"/>
+    <text x="354" y="164" font-size="13" font-weight="700" fill="#dc2626">B</text>
+
+    <!-- Branch 1 -->
+    <rect x="135" y="92" width="14" height="16" fill="#f8fafc"/>
+    <line x1="138" y1="86" x2="138" y2="114" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="146" y1="93" x2="146" y2="107" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="134" y="83" font-size="11.5" font-weight="700" fill="#2563eb">ℰ<tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <rect x="225" y="92" width="44" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="247" y="104" text-anchor="middle" font-size="11" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <line x1="175" y1="100" x2="210" y2="100" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <text x="188" y="92" font-size="12" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+
+    <!-- Branch 2 -->
+    <rect x="135" y="152" width="14" height="16" fill="#f8fafc"/>
+    <line x1="138" y1="146" x2="138" y2="174" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="146" y1="153" x2="146" y2="167" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="134" y="143" font-size="11.5" font-weight="700" fill="#2563eb">ℰ<tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+    <rect x="225" y="152" width="44" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="247" y="164" text-anchor="middle" font-size="11" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+    <line x1="210" y1="160" x2="175" y2="160" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <text x="188" y="152" font-size="12" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <!-- Branch 3 -->
+    <rect x="225" y="212" width="44" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="247" y="224" text-anchor="middle" font-size="11" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="74%">3</tspan></text>
+    <line x1="145" y1="220" x2="185" y2="220" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <text x="158" y="212" font-size="12" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">3</tspan></text>
+
+    <!-- Loop arrows -->
+    <path d="M 96 118 A 14 14 0 1 1 92 140" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+    <text x="118" y="133" font-size="11" font-weight="700" fill="#d97706">回路Ⅰ</text>
+    <path d="M 96 178 A 14 14 0 1 1 92 200" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+    <text x="118" y="193" font-size="11" font-weight="700" fill="#7c3aed">回路Ⅱ</text>
+    <text x="35" y="252" font-size="11.5" fill="#475569">独立方程数：节点 (2−1)=1 条 KCL + 回路 3−(2−1)=2 条 KVL</text>
+
+    <!-- Right: Rules & Sign Convention -->
+    <rect x="415" y="44" width="325" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="430" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 绕行符号规定与两点电势差捷径</text>
+    <text x="430" y="94" font-size="12" font-weight="700" fill="#2563eb">1. 节点 A (KCL)：流入 = 流出（Σ<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan> = 0）</text>
+    <text x="442" y="114" font-size="12" fill="#0f172a">如节点 A：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">3</tspan>（解得负值说明实际反向）</text>
+
+    <text x="430" y="142" font-size="12" font-weight="700" fill="#2563eb">2. 回路绕行 (KVL)：Σ<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">ΔU</tspan> = 0（升取正、降取负）</text>
+    <text x="442" y="162" font-size="11.5" fill="#0f172a">• 过电源：负→正升 (+ℰ)；正→负降 (−ℰ)</text>
+    <text x="442" y="180" font-size="11.5" fill="#0f172a">• 过电阻：顺电流降 (−<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">IR</tspan>)；逆电流升 (+<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">IR</tspan>)</text>
+
+    <rect x="430" y="196" width="295" height="54" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="442" y="217" font-size="12" font-weight="700" fill="#166534">求任意两点电势差 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="74%">AB</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">A</tspan> − <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">B</tspan>：</text>
+    <text x="442" y="237" font-size="11.5" fill="#15803d">设 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="74%">B</tspan> = 0，从 B 沿任一路径走到 A 累加电位升降！</text>
+    
+</svg>

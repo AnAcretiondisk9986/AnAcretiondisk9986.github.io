@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+  <rect x="0" y="0" width="960" height="470" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颅底内面三窝台阶孔裂及穿行结构速查</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">由前向后呈阶梯状降低：颅前窝（最高）→ 颅中窝 → 颅后窝（最深）</text>
+<rect x="18" y="62" width="240" height="340" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="18" y="62" width="240" height="46" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="138.0" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颅前窝（最高）</text>
+<text x="138.0" y="100" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">额骨眶部 + 筛板 + 蝶骨小翼</text>
+<rect x="28" y="118" width="220" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="132" text-anchor="start" font-size="11.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">筛孔</text>
+<text x="36" y="146" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅰ 嗅神经（嗅丝）</text>
+<rect x="28" y="157" width="220" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="171" text-anchor="start" font-size="11.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">盲孔 / 鸡冠</text>
+<text x="36" y="185" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">导静脉 / 大脑镰附着</text>
+<rect x="272" y="62" width="360" height="340" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="272" y="62" width="360" height="46" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="452.0" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颅中窝（中央蝶鞍 + 两侧大翼）</text>
+<text x="452.0" y="100" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">蝶骨 + 颞骨岩部 + 顶骨</text>
+<rect x="282" y="118" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="132" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">视神经管</text>
+<text x="290" y="146" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅱ 视神经 + 眼动脉</text>
+<rect x="282" y="157" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="171" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">眶上裂</text>
+<text x="290" y="185" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅲ 动眼、Ⅳ 滑车、Ⅴ1 眼、Ⅵ 展、眼上静脉</text>
+<rect x="282" y="196" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="210" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">圆孔</text>
+<text x="290" y="224" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅴ2 上颌神经（通翼腭窝）</text>
+<rect x="282" y="235" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="249" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">卵圆孔</text>
+<text x="290" y="263" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅴ3 下颌神经</text>
+<rect x="282" y="274" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="288" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">棘孔</text>
+<text x="290" y="302" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">脑膜中动脉（经过翼点内面）</text>
+<rect x="282" y="313" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="327" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颈动脉管内口</text>
+<text x="290" y="341" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颈内动脉（经破裂孔上方入海绵窦）</text>
+<rect x="282" y="352" width="340" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="290" y="366" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">鼓室盖</text>
+<text x="290" y="380" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">中耳鼓室顶（中耳炎可向颅内蔓延）</text>
+<rect x="646" y="62" width="296" height="340" rx="8" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5"/>
+<rect x="646" y="62" width="296" height="46" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+<text x="794.0" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颅后窝（最深）</text>
+<text x="794.0" y="100" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">枕骨 + 颞骨岩部后面</text>
+<rect x="656" y="118" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="664" y="132" text-anchor="start" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">枕骨大孔</text>
+<text x="664" y="146" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">延髓/脊髓交界 + 副神经脊髓根 + 椎动脉</text>
+<rect x="656" y="157" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="664" y="171" text-anchor="start" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">内耳门</text>
+<text x="664" y="185" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅶ 面神经 + Ⅷ 前庭蜗神经 + 迷路动脉</text>
+<rect x="656" y="196" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="664" y="210" text-anchor="start" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颈静脉孔</text>
+<text x="664" y="224" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅸ 舌咽、Ⅹ 迷走、Ⅺ 副神经 + 颈内静脉</text>
+<rect x="656" y="235" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="664" y="249" text-anchor="start" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">舌下神经管内口</text>
+<text x="664" y="263" text-anchor="start" font-size="10.5" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">Ⅻ 舌下神经</text>
+<rect x="18" y="412" width="924" height="44" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+<text x="480" y="431" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">颅外临床高频考点：翼点（颞窝前下部“额顶颞蝶”H形缝，内面紧贴脑膜中动脉前支）｜ 新生儿前囟（额顶矢状/冠状缝交界，1~2岁闭合）</text>
+<text x="480" y="448" text-anchor="middle" font-size="11" font-weight="500" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三叉神经出颅口诀：眼上圆上卵下（V1眶上裂、V2圆孔、V3卵圆孔）｜ 颈静脉孔出“九十十一 + 颈内静脉”</text>
+</svg>

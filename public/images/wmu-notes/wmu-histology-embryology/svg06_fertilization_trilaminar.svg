@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <rect x="0" y="0" width="960" height="460" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第1–3周早期胚胎发生：受精、植入与三胚层分化衍生物总图</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第21章 胚胎发生总论（全书胚胎学核心）</text>
+<rect x="18" y="62" width="174" height="108" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="105" y="82" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">受精（第1天）</text>
+<text x="105" y="104" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">输卵管壶腹部</text>
+<text x="105" y="122" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">顶体反应 + 透明带反应</text>
+<text x="105" y="140" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">(ZP3防多精)</text>
+<rect x="206" y="62" width="174" height="108" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/>
+<text x="293" y="82" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">卵裂→桑椹→胚泡</text>
+<text x="293" y="104" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第3天桑椹胚</text>
+<text x="293" y="122" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第4~5天胚泡：</text>
+<text x="293" y="140" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">内细胞群+滋养层</text>
+<rect x="394" y="62" width="174" height="108" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+<text x="481" y="82" text-anchor="middle" font-size="11.2" font-weight="700" fill="#D97706" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">植入（第6~12天）</text>
+<text x="481" y="104" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">子宫体/底后壁</text>
+<text x="481" y="122" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">两层滋养层 + 蜕膜反应</text>
+<text x="481" y="140" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">(基/包/壁蜕膜)</text>
+<rect x="582" y="62" width="174" height="108" rx="7" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.4"/>
+<text x="669" y="82" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9333EA" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第2周二胚层胚盘</text>
+<text x="669" y="104" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上胚层→羊膜腔</text>
+<text x="669" y="122" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">下胚层→卵黄囊</text>
+<text x="669" y="140" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（二胚层胚盘）</text>
+<rect x="770" y="62" width="174" height="108" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="857" y="82" text-anchor="middle" font-size="11.2" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第3周三胚层形成</text>
+<text x="857" y="104" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">原条出现→上胚层内卷</text>
+<text x="857" y="122" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">形成内胚层与胚内中胚层</text>
+<text x="857" y="140" text-anchor="middle" font-size="10" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">原结→脊索（诱导神经板）</text>
+<rect x="18" y="184" width="296" height="260" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="18" y="184" width="296" height="32" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="166" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">外胚层（Ectoderm）衍生物</text>
+<text x="28" y="236" text-anchor="start" font-size="9.8" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 表面外胚层：</text>
+<text x="28" y="259" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   表皮及毛/甲/汗腺/皮脂腺/乳腺、</text>
+<text x="28" y="282" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   牙釉质、晶状体、角膜上皮、内耳膜迷路、</text>
+<text x="28" y="305" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   垂体前叶（Rathke囊）、口腔鼻肛门上皮</text>
+<text x="28" y="328" text-anchor="start" font-size="9.8" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 神经外胚层：</text>
+<text x="28" y="351" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   • 神经管→脑、脊髓、视网膜、松果体、垂体后叶</text>
+<text x="28" y="374" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   • 神经嵴→脑脊神经节、自主神经节、施万细胞、</text>
+<text x="28" y="397" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">     肾上腺髓质、黑素细胞、颜面软骨牙本质</text>
+<rect x="332" y="184" width="296" height="260" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+<rect x="332" y="184" width="296" height="32" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<text x="480" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">中胚层（Mesoderm）衍生物</text>
+<text x="342" y="236" text-anchor="start" font-size="9.8" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 轴旁中胚层（体节：42~44对）：</text>
+<text x="342" y="259" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   生骨节→中轴骨；生肌节→骨骼肌；生皮节→真皮</text>
+<text x="342" y="282" text-anchor="start" font-size="9.8" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 间介中胚层（生肾索/尿生殖嵴）：</text>
+<text x="342" y="305" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   泌尿系统（肾、输尿管）、生殖腺及大部分生殖管道</text>
+<text x="342" y="328" text-anchor="start" font-size="9.8" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 侧板中胚层（体壁层+脏壁层）：</text>
+<text x="342" y="351" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   体腔膜（胸腹心包膜）、体壁肌肉骨骼、消化呼吸平滑肌</text>
+<text x="342" y="374" text-anchor="start" font-size="9.8" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">4. 间充质（全中胚层疏松细胞）：</text>
+<text x="342" y="397" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   心血管系统（心、血管、血细胞）、淋巴、结缔组织、</text>
+<text x="342" y="420" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">   肾上腺皮质、脾</text>
+<rect x="646" y="184" width="296" height="260" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="646" y="184" width="296" height="32" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="794" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">内胚层（Endoderm）衍生物</text>
+<text x="656" y="236" text-anchor="start" font-size="9.8" font-weight="700" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">原始消化管上皮及其衍生腺体上皮：</text>
+<text x="656" y="259" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 咽至直肠上段消化管上皮</text>
+<text x="656" y="282" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 肝细胞、肝内/外胆道、胰腺（腺泡+胰岛）</text>
+<text x="656" y="305" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 喉、气管、支气管至肺泡上皮</text>
+<text x="656" y="328" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 甲状腺、甲状旁腺（咽囊）、胸腺上皮网状细胞</text>
+<text x="656" y="351" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 中耳鼓室与咽鼓管上皮（第1咽囊）</text>
+<text x="656" y="374" text-anchor="start" font-size="9.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 膀胱大部分与尿道上皮</text>
+<text x="656" y="397" text-anchor="start" font-size="9.8" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（注：肝/肺的血管和结缔组织仍属中胚层！）</text>
+</svg>

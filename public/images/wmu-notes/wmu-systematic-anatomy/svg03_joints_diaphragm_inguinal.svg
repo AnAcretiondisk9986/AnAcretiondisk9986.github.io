@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450">
+  <rect x="0" y="0" width="960" height="450" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">运动系统三大高频解剖单元：脊柱韧带 · 膈三裂孔 · 腹股沟管</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">必背位置关系、穿行结构及临床鉴别要点</text>
+<rect x="18" y="62" width="300" height="370" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="18" y="62" width="300" height="34" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="168" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一、脊柱五韧带（前→后排布）</text>
+<rect x="30" y="108" width="276" height="38" rx="6" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="124" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 前纵韧带</text>
+<text x="40" y="139" text-anchor="start" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">椎体前面｜最宽韧带，防过度后伸</text>
+<rect x="30" y="152" width="276" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="168" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 后纵韧带</text>
+<text x="40" y="183" text-anchor="start" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">椎体后面（椎管前壁）｜防过度前屈</text>
+<rect x="30" y="196" width="276" height="38" rx="6" fill="#FEF9C3" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="212" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 黄韧带</text>
+<text x="40" y="227" text-anchor="start" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">连相邻椎弓板｜富含弹性纤维，防过屈</text>
+<rect x="30" y="240" width="276" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="256" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">4. 棘间韧带</text>
+<text x="40" y="271" text-anchor="start" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">连相邻棘突之间</text>
+<rect x="30" y="284" width="276" height="38" rx="6" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="300" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">5. 棘上韧带 / 项韧带</text>
+<text x="40" y="315" text-anchor="start" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">棘突尖端｜C7以上增宽为项韧带</text>
+<rect x="30" y="334" width="276" height="86" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+<text x="40" y="353" text-anchor="start" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腰椎穿刺进针由浅入深穿过：</text>
+<text x="40" y="372" text-anchor="start" font-size="10.8" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">皮肤→浅深筋膜→棘上韧带→棘间韧带→</text>
+<text x="40" y="390" text-anchor="start" font-size="10.8" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">黄韧带（落空感）→硬脊膜→蛛网膜</text>
+<text x="40" y="408" text-anchor="start" font-size="10.5" font-weight="600" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">部位：成人 L3~L4 或 L4~L5 棘突间隙</text>
+<rect x="330" y="62" width="300" height="370" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="330" y="62" width="300" height="34" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="480" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">二、膈的三裂孔（T8 → T10 → T12）</text>
+<rect x="342" y="110" width="276" height="66" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="354" y="131" text-anchor="start" font-size="12" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腔静脉孔（平第 8 胸椎 T8）</text>
+<text x="354" y="150" text-anchor="start" font-size="11" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">位置：中心腱偏右侧</text>
+<text x="354" y="166" text-anchor="start" font-size="11" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">通过：下腔静脉</text>
+<rect x="342" y="188" width="276" height="66" rx="7" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.3"/>
+<text x="354" y="209" text-anchor="start" font-size="12" font-weight="700" fill="#16A34A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">食管裂孔（平第 10 胸椎 T10）</text>
+<text x="354" y="228" text-anchor="start" font-size="11" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">位置：主动脉裂孔前上方</text>
+<text x="354" y="244" text-anchor="start" font-size="11" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">通过：食管 + 迷走神经前/后干</text>
+<rect x="342" y="266" width="276" height="66" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="354" y="287" text-anchor="start" font-size="12" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">主动脉裂孔（平第 12 胸椎 T12）</text>
+<text x="354" y="306" text-anchor="start" font-size="11" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">位置：左右膈脚与脊柱之间</text>
+<text x="354" y="322" text-anchor="start" font-size="11" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">通过：降主动脉 + 胸导管</text>
+<rect x="342" y="350" width="276" height="70" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="480" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">记忆口诀：“8 腔 10 食 12 主动脉”</text>
+<text x="480" y="392" text-anchor="middle" font-size="10.5" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">膈收缩下降→胸腔扩大助吸气（膈神经 C3-C5 支配）</text>
+<text x="480" y="410" text-anchor="middle" font-size="10.5" font-weight="500" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三大薄弱区：胸肋三角、腰肋三角、食管裂孔</text>
+<rect x="642" y="62" width="300" height="370" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+<rect x="642" y="62" width="300" height="34" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<text x="792" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三、腹股沟管（四壁两口）与斜/直疝</text>
+<rect x="654" y="108" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="662" y="129" text-anchor="start" font-size="11" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">前壁</text>
+<text x="744" y="129" text-anchor="start" font-size="10.2" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹外斜肌腱膜 + 腹内斜肌（外侧1/3）</text>
+<rect x="654" y="146" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="662" y="167" text-anchor="start" font-size="11" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">后壁</text>
+<text x="744" y="167" text-anchor="start" font-size="10.2" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹横筋膜 + 腹股沟镰/联合腱（内侧）</text>
+<rect x="654" y="184" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="662" y="205" text-anchor="start" font-size="11" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上壁</text>
+<text x="744" y="205" text-anchor="start" font-size="10.2" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹内斜肌与腹横肌弓状下缘</text>
+<rect x="654" y="222" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="662" y="243" text-anchor="start" font-size="11" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">下壁</text>
+<text x="744" y="243" text-anchor="start" font-size="10.2" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹股沟韧带（腹外斜肌腱膜下缘）</text>
+<rect x="654" y="260" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="662" y="281" text-anchor="start" font-size="11" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">内口（深环）</text>
+<text x="744" y="281" text-anchor="start" font-size="10.2" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹股沟韧带中点上方1.5cm，腹横筋膜</text>
+<rect x="654" y="298" width="276" height="33" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="662" y="319" text-anchor="start" font-size="11" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">外口（浅环）</text>
+<text x="744" y="319" text-anchor="start" font-size="10.2" font-weight="400" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">耻骨结节外上方，腹外斜肌腱膜裂孔</text>
+<rect x="654" y="340" width="276" height="80" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+<text x="664" y="359" text-anchor="start" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">海氏三角（腹股沟三角）：</text>
+<text x="664" y="376" text-anchor="start" font-size="9.8" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">外侧界：腹壁下动脉｜内侧：腹直肌外侧缘｜下：腹股沟韧带</text>
+<text x="664" y="395" text-anchor="start" font-size="10.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 斜疝：腹壁下动脉外侧，经深环入阴囊</text>
+<text x="664" y="412" text-anchor="start" font-size="10.5" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 直疝：腹壁下动脉内侧，经海氏三角直出</text>
+</svg>

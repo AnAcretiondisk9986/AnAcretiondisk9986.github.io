@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">解剖学三轴三面、胸部9线与腹部九分法定位</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">标准解剖学姿势：身体直立、两眼平视、足并拢、脚尖向前、上肢下垂、掌心向前</text>
+<rect x="18" y="62" width="290" height="360" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="18" y="62" width="290" height="32" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<text x="163" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一、三轴与三面（互相垂直）</text>
+<rect x="32" y="100" width="262" height="40" rx="6" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.2"/>
+<text x="44" y="117" text-anchor="start" font-size="12" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">垂直轴（上下）</text>
+<text x="44" y="134" text-anchor="start" font-size="11" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">垂直于水平面，贯通头尾</text>
+<rect x="32" y="150" width="262" height="40" rx="6" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.2"/>
+<text x="44" y="167" text-anchor="start" font-size="12" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">矢状轴（前后）</text>
+<text x="44" y="184" text-anchor="start" font-size="11" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">前后方向垂直穿过身体</text>
+<rect x="32" y="200" width="262" height="40" rx="6" fill="#F8FAFC" stroke="#D97706" stroke-width="1.2"/>
+<text x="44" y="217" text-anchor="start" font-size="12" font-weight="700" fill="#D97706" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">冠状轴（左右）</text>
+<text x="44" y="234" text-anchor="start" font-size="11" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">又称额状轴，左右方向穿过</text>
+<rect x="32" y="258" width="262" height="150" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+<text x="163" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三大基本切面（切分规则）</text>
+<text x="42" y="300" text-anchor="start" font-size="11.5" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 矢状面：沿矢状轴，分左、右两部</text>
+<text x="52" y="318" text-anchor="start" font-size="10.5" font-weight="400" fill="#64748B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">（正中矢状面分左右对称两半）</text>
+<text x="42" y="342" text-anchor="start" font-size="11.5" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 冠状面：沿冠状轴，分前、后两部</text>
+<text x="42" y="366" text-anchor="start" font-size="11.5" font-weight="500" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">• 水平面：又称横切面，分上、下两部</text>
+<text x="42" y="392" text-anchor="start" font-size="10.5" font-weight="700" fill="#B45309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">记忆：三面按“切开后得到哪两半”命名</text>
+<rect x="324" y="62" width="300" height="360" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="324" y="62" width="300" height="32" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<text x="474" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">二、胸部标志线（共 9 条）</text>
+<rect x="336" y="104" width="276" height="29" rx="5" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="123" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">1. 前正中线</text>
+<text x="425" y="123" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">胸骨正中垂直向下</text>
+<rect x="336" y="138" width="276" height="29" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="157" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2. 胸骨线</text>
+<text x="425" y="157" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">沿胸骨外侧缘垂直向下</text>
+<rect x="336" y="172" width="276" height="29" rx="5" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="191" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">3. 锁骨中线</text>
+<text x="425" y="191" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">经锁骨中点垂直向下（高频）</text>
+<rect x="336" y="206" width="276" height="29" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">4. 胸骨旁线</text>
+<text x="425" y="225" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">胸骨线与锁骨中线之间中点</text>
+<rect x="336" y="240" width="276" height="29" rx="5" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="259" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">5. 腋前线</text>
+<text x="425" y="259" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">经腋前襞垂直向下</text>
+<rect x="336" y="274" width="276" height="29" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="293" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">6. 腋中线</text>
+<text x="425" y="293" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">经腋窝顶点垂直向下</text>
+<rect x="336" y="308" width="276" height="29" rx="5" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="327" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">7. 腋后线</text>
+<text x="425" y="327" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">经腋后襞垂直向下</text>
+<rect x="336" y="342" width="276" height="29" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="361" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">8. 肩胛线</text>
+<text x="425" y="361" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上肢下垂时经肩胛下角垂直向下</text>
+<rect x="336" y="376" width="276" height="29" rx="5" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="344" y="395" text-anchor="start" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">9. 后正中线</text>
+<text x="425" y="395" text-anchor="start" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">沿各椎骨棘突连线垂直向下</text>
+<rect x="640" y="62" width="302" height="360" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="640" y="62" width="302" height="32" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+<text x="791" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三、腹部分区（九分法）</text>
+<text x="791" y="112" text-anchor="middle" font-size="10.8" font-weight="600" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">上横线：两肋弓最低点连线（L3）</text>
+<text x="791" y="129" text-anchor="middle" font-size="10.8" font-weight="600" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">下横线：两髂结节连线（L5）</text>
+<text x="791" y="146" text-anchor="middle" font-size="10.8" font-weight="400" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">两纵线：左/右腹股沟中点向上垂直线</text>
+<rect x="658" y="162" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="700.0" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">右季肋区</text>
+<rect x="746" y="162" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="788.0" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹上区</text>
+<rect x="834" y="162" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="876.0" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左季肋区</text>
+<rect x="658" y="224" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="700.0" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">右外侧区</text>
+<rect x="746" y="224" width="84" height="58" rx="5" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="788.0" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">脐区</text>
+<rect x="834" y="224" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="876.0" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左外侧区</text>
+<rect x="658" y="286" width="84" height="58" rx="5" fill="#FEF2F2" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="700.0" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">右髂区</text>
+<rect x="746" y="286" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="788.0" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">腹下区</text>
+<rect x="834" y="286" width="84" height="58" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="876.0" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左髂区</text>
+<rect x="656" y="356" width="270" height="52" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+<text x="791" y="376" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">四分法（临床最常用）：经脐水平线 + 垂直线</text>
+<text x="791" y="396" text-anchor="middle" font-size="10.5" font-weight="400" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">分左/右上腹、左/右下腹（阑尾麦氏点在右下腹）</text>
+</svg>

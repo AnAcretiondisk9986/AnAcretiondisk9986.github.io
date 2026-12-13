@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">脑底动脉环（Willis 环）、脑脊液循环与眼房水循环</text>
+  <text x="480.0" y="46" text-anchor="middle" font-size="12" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三大必考体液 / 血管环路速记</text>
+<defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+<rect x="18" y="62" width="296" height="360" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="18" y="62" width="296" height="32" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="166" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">一、大脑动脉环（Willis 环）</text>
+<text x="166" y="110" text-anchor="middle" font-size="10.5" font-weight="500" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">位于脑底面、绕视交叉、灰结节及乳头体</text>
+<polygon points="166,144 222,172 222,256 192,296 140,296 110,256 110,172" fill="#FFF1F2" stroke="#DC2626" stroke-width="2.5"/>
+<text x="166" y="134" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">① 前交通动脉（1条）</text>
+<text x="166" y="184" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">② 左/右大脑前动脉</text>
+<text x="166" y="214" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">调节两侧颈内</text>
+<text x="166" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">与椎-基底动脉</text>
+<text x="166" y="246" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">血供平衡</text>
+<text x="64" y="218" text-anchor="middle" font-size="9.6" font-weight="700" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">③ 左颈内动脉</text>
+<text x="268" y="218" text-anchor="middle" font-size="9.6" font-weight="700" fill="#B91C1C" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">③ 右颈内动脉</text>
+<text x="72" y="282" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">④ 左后交通A</text>
+<text x="260" y="282" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">④ 右后交通A</text>
+<text x="166" y="320" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">⑤ 左、右大脑后动脉（起自基底动脉）</text>
+<rect x="30" y="342" width="272" height="68" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="166" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">5 类动脉吻合而成：</text>
+<text x="166" y="381" text-anchor="middle" font-size="9.8" font-weight="500" fill="#334155" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">前交通(1) + 大脑前(2) + 颈内末端(2)</text>
+<text x="166" y="399" text-anchor="middle" font-size="9.8" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">+ 后交通(2) + 大脑后(2) [无大脑中动脉!]</text>
+<rect x="328" y="62" width="312" height="360" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="328" y="62" width="312" height="32" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="484" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">二、脑脊液（CSF）产生与循环回流</text>
+<rect x="344" y="104" width="280" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="484" y="121" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">左右侧脑室脉络丛（主要产生）</text>
+<text x="484" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 经 室间孔（Monro 孔）</text>
+<rect x="344" y="154" width="280" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="484" y="171" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第三脑室（脉络丛补充产生）</text>
+<text x="484" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 经 中脑水管</text>
+<rect x="344" y="204" width="280" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="484" y="221" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">第四脑室（脉络丛补充产生）</text>
+<text x="484" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 经 正中孔(1) + 外侧孔(2)</text>
+<rect x="344" y="254" width="280" height="26" rx="5" fill="#ECFDF5" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="484" y="271" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">蛛网膜下隙（脑和脊髓表面）</text>
+<text x="484" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563EB" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 经 蛛网膜粒 渗入</text>
+<rect x="344" y="304" width="280" height="26" rx="5" fill="#FEF3C7" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="484" y="321" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">硬脑膜窦（主入上矢状窦）→ 颈内静脉</text>
+<text x="484" y="412" text-anchor="middle" font-size="10.2" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">阻塞任一孔道（如中脑水管）→ 阻塞性脑积水</text>
+<rect x="654" y="62" width="288" height="360" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="654" y="62" width="288" height="32" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="798" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">三、房水生成与循环（青光眼考题）</text>
+<rect x="670" y="104" width="256" height="26" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
+<text x="798" y="121" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">睫状体（睫状突上皮产生）</text>
+<text x="798" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 释放入</text>
+<rect x="670" y="154" width="256" height="26" rx="5" fill="#EFF6FF" stroke="#5EEAD4" stroke-width="1.1"/>
+<text x="798" y="171" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">眼后房</text>
+<text x="798" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 经 瞳孔 向前</text>
+<rect x="670" y="204" width="256" height="26" rx="5" fill="#EFF6FF" stroke="#5EEAD4" stroke-width="1.1"/>
+<text x="798" y="221" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">眼前房</text>
+<text x="798" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 经 虹膜角膜角（前房角隙）</text>
+<rect x="670" y="254" width="256" height="26" rx="5" fill="#FEF3C7" stroke="#5EEAD4" stroke-width="1.1"/>
+<text x="798" y="271" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">巩膜静脉窦（Schlemm 管）</text>
+<text x="798" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D9488" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">↓ 汇入</text>
+<rect x="670" y="304" width="256" height="26" rx="5" fill="#ECFDF5" stroke="#5EEAD4" stroke-width="1.1"/>
+<text x="798" y="321" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">睫前静脉 → 眼静脉</text>
+<text x="798" y="412" text-anchor="middle" font-size="10.2" font-weight="700" fill="#DC2626" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">房水回流受阻 → 眼压升高 → 青光眼</text>
+</svg>

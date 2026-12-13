@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="278" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 7-3  马吕斯定律与布儒斯特角全偏振反射</text>
+  
+    <!-- Left: Malus law -->
+    <rect x="20" y="44" width="350" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 起偏器与马吕斯定律</text>
+    <line x1="42" y1="145" x2="352" y2="145" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-ink)"/>
+    <text x="40" y="128" font-size="11.5" font-weight="700" fill="#475569">自然光 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+    <ellipse cx="135" cy="145" rx="14" ry="42" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <line x1="135" y1="100" x2="135" y2="190" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="115" y="205" font-size="11" font-weight="700" fill="#2563eb">起偏器</text>
+    <text x="170" y="132" font-size="12" font-weight="700" fill="#2563eb">线偏振光 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+
+    <ellipse cx="265" cy="145" rx="14" ry="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <line x1="250" y1="106" x2="280" y2="184" stroke="#dc2626" stroke-width="2"/>
+    <line x1="265" y1="100" x2="265" y2="190" stroke="#475569" stroke-dasharray="3,2"/>
+    <text x="275" y="114" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan></text>
+    <text x="245" y="205" font-size="11" font-weight="700" fill="#0d9488">检偏器</text>
+    <text x="292" y="132" font-size="12" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>cos<tspan baseline-shift="super" font-size="74%">2</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan></text>
+
+    <text x="35" y="232" font-size="11.5" fill="#0f172a">1. 自然光过第一个偏振片：光强减半（2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> → <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>）</text>
+    <text x="35" y="251" font-size="11.5" font-weight="700" fill="#2563eb">2. 线偏振光过检偏器：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">I</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> cos<tspan baseline-shift="super" font-size="74%">2</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan>（<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">θ</tspan> 为两透射轴夹角）</text>
+
+    <!-- Right: Brewster's law -->
+    <rect x="390" y="44" width="350" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="405" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 布儒斯特定律（反射与折射垂直）</text>
+    <rect x="415" y="150" width="300" height="58" fill="#dbeafe" fill-opacity="0.5"/>
+    <line x1="415" y1="150" x2="715" y2="150" stroke="#2563eb" stroke-width="2"/>
+    <line x1="565" y1="86" x2="565" y2="207" stroke="#475569" stroke-dasharray="4,3"/>
+    <text x="422" y="142" font-size="11" fill="#475569"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan></text>
+    <text x="422" y="168" font-size="11" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan></text>
+
+    <line x1="470" y1="88" x2="565" y2="150" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-ink)"/>
+    <text x="455" y="110" font-size="11" fill="#0f172a">自然光</text>
+    <text x="538" y="124" font-size="11.5" font-weight="700" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+
+    <!-- Reflected ray shortened slightly & label cleanly placed above ray -->
+    <line x1="565" y1="150" x2="648" y2="96" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <circle cx="607" cy="123" r="3" fill="#dc2626"/><circle cx="624" cy="112" r="3" fill="#dc2626"/>
+    <text x="576" y="84" font-size="11" font-weight="700" fill="#dc2626">完全线偏振光 (⊥ 入射面)</text>
+
+    <!-- Refracted -->
+    <line x1="565" y1="150" x2="608" y2="208" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="573" y="185" font-size="12" font-weight="700" fill="#0d9488"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">γ</tspan></text>
+    <text x="616" y="194" font-size="11" fill="#0d9488">部分偏振光</text>
+
+    <path d="M 584 138 L 593 151 L 579 160" fill="none" stroke="#d97706" stroke-width="1.6"/>
+    <text x="598" y="148" font-size="11" font-weight="700" fill="#d97706">90°</text>
+
+    <text x="405" y="233" font-size="12" font-weight="700" fill="#dc2626">tan <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">2</tspan>/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan><tspan baseline-shift="sub" font-size="74%">1</tspan> 且 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> + <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">γ</tspan> = 90°（应用：玻片堆起偏）</text>
+    <text x="405" y="251" font-size="11" fill="#475569">多次反射把垂直振动分量滤完，透射光只剩面内偏振光</text>
+    
+</svg>

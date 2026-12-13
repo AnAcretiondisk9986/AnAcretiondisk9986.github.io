@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="278" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 4-1  表面张力界面数、连通肥皂泡与拉普拉斯附加压强</text>
+  
+    <!-- Panel A: Interface count -->
+    <rect x="20" y="44" width="230" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="32" y="66" font-size="12.5" font-weight="700" fill="#0f172a">A. 界面数决定 1 倍还是 2 倍</text>
+    <circle cx="70" cy="115" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="105" y="110" font-size="12" font-weight="700" fill="#0f172a">液滴 / 水中气泡</text>
+    <text x="105" y="127" font-size="11.5" fill="#2563eb">1 个气液界面 → 1 倍</text>
+
+    <circle cx="70" cy="182" r="26" fill="none" stroke="#0d9488" stroke-width="5"/>
+    <circle cx="70" cy="182" r="26" fill="none" stroke="#0f172a" stroke-width="1"/>
+    <circle cx="70" cy="182" r="21" fill="none" stroke="#0f172a" stroke-width="1"/>
+    <text x="105" y="177" font-size="12" font-weight="700" fill="#0f172a">空气中肥皂泡</text>
+    <text x="105" y="194" font-size="11.5" fill="#0d9488">内外 2 个界面 → 2 倍</text>
+    <text x="32" y="232" font-size="11.5" font-weight="700" fill="#0f172a">表面张力 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">F</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">αL</tspan>；表面能 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">W</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">αΔS</tspan></text>
+    <text x="32" y="250" font-size="11.5" fill="#dc2626">每穿过 1 个界面，算一次 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δp</tspan> = 2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">α/R</tspan></text>
+
+    <!-- Panel B: Two bubbles connected -->
+    <rect x="265" y="44" width="245" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="277" y="66" font-size="12.5" font-weight="700" fill="#0f172a">B. 连通肥皂泡实验（拉普拉斯公式）</text>
+    <circle cx="330" cy="135" r="38" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="330" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">大泡 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="74%">大</tspan></text>
+    <text x="330" y="150" text-anchor="middle" font-size="11.5" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">大</tspan> 较小</text>
+
+    <rect x="368" y="129" width="60" height="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.3"/>
+    <line x1="398" y1="115" x2="398" y2="129" stroke="#0f172a" stroke-width="2"/>
+    <line x1="388" y1="115" x2="408" y2="115" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="418" y1="135" x2="378" y2="135" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+    <circle cx="450" cy="135" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="450" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">小泡</text>
+    <text x="450" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="74%">小</tspan> ⇒ <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">小</tspan> 更大</text>
+    <text x="280" y="210" font-size="12" font-weight="700" fill="#dc2626">拉开阀门：小的变小，大的变大</text>
+    <text x="280" y="230" font-size="11" fill="#475569">因 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δp</tspan> = 4<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">α/R</tspan>，半径越小附加压强越大，</text>
+    <text x="280" y="247" font-size="11" fill="#475569">气体从压强高的小泡流向大泡（同肺泡原理）</text>
+
+    <!-- Panel C: Concave vs convex -->
+    <rect x="525" y="44" width="215" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="537" y="66" font-size="12.5" font-weight="700" fill="#0f172a">C. 凹/凸液面压强方向</text>
+    <path d="M 548 92 L 548 165 L 615 165 L 615 92" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+    <path d="M 548 118 Q 581.5 142 615 118 L 615 165 L 548 165 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="581" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> (大)</text>
+    <text x="581" y="152" text-anchor="middle" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">内</tspan></text>
+    <text x="581" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">凹面：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">内</tspan>+<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δp</tspan></text>
+
+    <path d="M 648 92 L 648 165 L 715 165 L 715 92" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+    <path d="M 648 132 Q 681.5 108 715 132 L 715 165 L 648 165 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="681" y="108" text-anchor="middle" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+    <text x="681" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">内</tspan> (大)</text>
+    <text x="681" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">凸面：<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">内</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">p</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>+<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">Δp</tspan></text>
+
+    <rect x="537" y="203" width="190" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="632" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">口诀：曲率中心所在侧</text>
+    <text x="632" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">（凹侧）永远压强大！</text>
+    
+</svg>

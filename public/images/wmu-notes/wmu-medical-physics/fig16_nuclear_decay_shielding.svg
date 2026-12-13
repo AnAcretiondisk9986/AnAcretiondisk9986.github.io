@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="100%" style="max-width:760px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="280" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">图 10-1  四种常见射线防护穿透力与原子核一级衰变曲线</text>
+  
+    <!-- Left: Radiation shielding -->
+    <rect x="20" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="35" y="66" font-size="13" font-weight="700" fill="#0f172a">A. 四种电离辐射的穿透力与防护材料</text>
+
+    <rect x="145" y="84" width="12" height="142" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+    <text x="151" y="242" text-anchor="middle" font-size="10.5" fill="#475569">一张纸</text>
+
+    <rect x="195" y="84" width="18" height="142" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="204" y="242" text-anchor="middle" font-size="10.5" fill="#2563eb">有机玻璃</text>
+
+    <rect x="250" y="84" width="24" height="142" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4"/>
+    <text x="262" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">铅板 Pb</text>
+
+    <rect x="312" y="84" width="28" height="142" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+    <text x="326" y="242" text-anchor="middle" font-size="10.5" fill="#0d9488">水/石蜡/塑料</text>
+
+    <text x="34" y="108" font-size="12.5" font-weight="700" fill="#dc2626"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">α</tspan> 粒子</text>
+    <line x1="88" y1="104" x2="145" y2="104" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+
+    <text x="34" y="140" font-size="12.5" font-weight="700" fill="#2563eb"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">β</tspan> 粒子</text>
+    <line x1="88" y1="136" x2="195" y2="136" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+    <text x="34" y="174" font-size="12.5" font-weight="700" fill="#d97706">X / <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">γ</tspan></text>
+    <line x1="88" y1="170" x2="256" y2="170" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,2" marker-end="url(#arr-amber)"/>
+
+    <text x="34" y="208" font-size="12" font-weight="700" fill="#0d9488">中子 <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">n</tspan></text>
+    <line x1="88" y1="204" x2="318" y2="204" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <!-- Right: Radioactive decay curve -->
+    <rect x="390" y="44" width="350" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="405" y="66" font-size="13" font-weight="700" fill="#0f172a">B. 一级衰变规律与有效半衰期</text>
+    <line x1="425" y1="198" x2="718" y2="198" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+    <line x1="425" y1="198" x2="425" y2="78" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+    <text x="712" y="213" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">t</tspan></text>
+    <text x="397" y="84" font-size="11.5" fill="#0f172a"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N, A</tspan></text>
+    <path d="M 425,96.0 L 429,99.5 L 433,102.8 L 437,106.1 L 441,109.2 L 445,112.2 L 449,115.2 L 453,118.0 L 457,120.7 L 461,123.3 L 465,125.9 L 469,128.3 L 473,130.7 L 477,133.0 L 481,135.2 L 485,137.4 L 489,139.4 L 493,141.4 L 497,143.3 L 501,145.2 L 505,147.0 L 509,148.7 L 513,150.4 L 517,152.0 L 521,153.6 L 525,155.1 L 529,156.6 L 533,158.0 L 537,159.3 L 541,160.7 L 545,161.9 L 549,163.2 L 553,164.4 L 557,165.5 L 561,166.6 L 565,167.7 L 569,168.7 L 573,169.7 L 577,170.7 L 581,171.6 L 585,172.5 L 589,173.4 L 593,174.2 L 597,175.0 L 601,175.8 L 605,176.6 L 609,177.3 L 613,178.0 L 617,178.7 L 621,179.3 L 625,180.0 L 629,180.6 L 633,181.2 L 637,181.7 L 641,182.3 L 645,182.8 L 649,183.4 L 653,183.9 L 657,184.3 L 661,184.8 L 665,185.2 L 669,185.7 L 673,186.1 L 677,186.5 L 681,186.9 L 685,187.3 L 689,187.6 L 693,188.0 L 697,188.3 L 701,188.7" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+
+    <line x1="425" y1="147" x2="505" y2="147" stroke="#475569" stroke-dasharray="3,2"/>
+    <line x1="505" y1="147" x2="505" y2="198" stroke="#475569" stroke-dasharray="3,2"/>
+    <circle cx="505" cy="147" r="3.5" fill="#7c3aed"/>
+    <text x="500" y="213" font-size="11" font-weight="700" fill="#7c3aed"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan></text>
+    <text x="398" y="151" font-size="10.5" fill="#7c3aed">½<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+
+    <line x1="425" y1="172.5" x2="585" y2="172.5" stroke="#475569" stroke-dasharray="3,2"/>
+    <line x1="585" y1="172.5" x2="585" y2="198" stroke="#475569" stroke-dasharray="3,2"/>
+    <circle cx="585" cy="172.5" r="3.5" fill="#7c3aed"/>
+    <text x="577" y="213" font-size="11" font-weight="700" fill="#7c3aed">2<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan></text>
+
+    <text x="405" y="235" font-size="11.5" font-weight="700" fill="#7c3aed"><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">e</tspan><tspan baseline-shift="super" font-size="74%" font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">−λt</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">N</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan>(½)<tspan baseline-shift="super" font-size="74%" font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">t/T</tspan>；<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">λN</tspan> = <tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="74%">0</tspan><tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">e</tspan><tspan baseline-shift="super" font-size="74%" font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">−λt</tspan></text>
+    <text x="405" y="255" font-size="11" font-weight="700" fill="#0f172a">1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="74%">有效</tspan> = 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="74%">物理</tspan> + 1/<tspan font-family="'Times New Roman', 'STIXGeneral', Georgia, serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="74%">生物</tspan>；1 Ci = 3.7×10<tspan baseline-shift="super" font-size="74%">10</tspan> Bq</text>
+    
+</svg>

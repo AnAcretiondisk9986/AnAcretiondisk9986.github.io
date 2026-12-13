@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="100%" style="max-width:860px;height:auto;font-family:'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="428" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">新民主主义革命总路线、三大法宝与基本纲领（第二章核心骨架）</text>
+  <rect x="25" y="44" width="810" height="46" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="430" y="64" font-size="11.2" font-weight="700" fill="#dc2626" text-anchor="middle">1948《在晋绥干部会议上的讲话》总路线：无产阶级领导的，人民大众的，反对帝国主义、封建主义和官僚资本主义的革命</text>
+<text x="430" y="82" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="middle">核心问题 = 无产阶级领导权（区别新旧民主主义革命的根本标志） | 性质 = 新式资产阶级民主革命 | 前途 = 社会主义</text>
+<rect x="25" y="106" width="395" height="198" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="40" y="127" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">一、分清敌友：对象 vs 动力（第二章第二节）</text>
+<rect x="38" y="138" width="178" height="152" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="127" y="156" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">革命对象（三座大山）</text>
+<text x="46" y="177" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">1. 帝国主义（首要对象/总根源）</text>
+<text x="46" y="197" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">2. 封建主义（主要直接障碍）</text>
+<text x="46" y="217" font-size="9.6" font-weight="400" fill="#0f172a" text-anchor="start">3. 官僚资本主义（买办/封建/垄断）</text>
+<text x="46" y="240" font-size="9.6" font-weight="600" fill="#b91c1c" text-anchor="start">★ 易混：没收官僚资本具双重</text>
+<text x="46" y="256" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">  性质（民主+社会主义革命）；</text>
+<text x="46" y="272" font-size="9.6" font-weight="600" fill="#b91c1c" text-anchor="start">  民族资本不是对象，必须保护！</text>
+<rect x="228" y="138" width="180" height="152" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<text x="318" y="156" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">革命动力（四支力量）</text>
+<text x="236" y="177" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">1. 无产阶级：最基本动力+领导</text>
+<text x="236" y="197" font-size="9.8" font-weight="600" fill="#0f172a" text-anchor="start">2. 农民阶级：主力军（>80%）</text>
+<text x="236" y="217" font-size="9.6" font-weight="400" fill="#0f172a" text-anchor="start">3. 城市小资产阶级：可靠同盟者</text>
+<text x="236" y="237" font-size="9.6" font-weight="600" fill="#0f172a" text-anchor="start">4. 民族资产阶级：两面性</text>
+<text x="236" y="254" font-size="9.4" font-weight="400" fill="#475569" text-anchor="start">  (既革命又动摇→又联合又斗争)</text>
+<text x="236" y="274" font-size="9.6" font-weight="600" fill="#0d9488" text-anchor="start">★ 根本保证=无产阶级政党领导</text>
+<rect x="440" y="106" width="395" height="198" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+<text x="455" y="127" font-size="11.8" font-weight="700" fill="#d97706" text-anchor="start">二、三大法宝与革命道路（《发刊词》/ 六届六中全会）</text>
+<rect x="535" y="140" width="205" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="637" y="157" font-size="11.2" font-weight="700" fill="#d97706" text-anchor="middle">党的建设（英勇战士）</text>
+<text x="637" y="173" font-size="9.6" font-weight="500" fill="#0f172a" text-anchor="middle">思想建设居首位 · 三大优良作风</text>
+<rect x="454" y="210" width="172" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="540" y="229" font-size="10.8" font-weight="700" fill="#2563eb" text-anchor="middle">统一战线（两个联盟）</text>
+<text x="540" y="246" font-size="9.4" font-weight="500" fill="#0f172a" text-anchor="middle">工农联盟(基础)+民族资产阶级</text>
+<rect x="648" y="210" width="174" height="46" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="735" y="229" font-size="10.8" font-weight="700" fill="#dc2626" text-anchor="middle">武装斗争（中心支柱）</text>
+<text x="735" y="246" font-size="9.4" font-weight="500" fill="#0f172a" text-anchor="middle">党绝对领导 · 全心为民宗旨</text>
+<line x1="590" y1="180" x2="555" y2="208" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+<line x1="685" y1="180" x2="720" y2="208" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+<line x1="628" y1="233" x2="646" y2="233" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+<rect x="454" y="266" width="368" height="28" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="638" y="284" font-size="9.2" font-weight="600" fill="#0f172a" text-anchor="middle">三位一体道路：农村包围城市（土地革命基本内容 · 武装斗争主要形式 · 根据地依托）</text>
+<rect x="25" y="318" width="810" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="40" y="338" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">三、新民主主义基本纲领（1940《新民主主义论》+ 1945《论联合政府》）</text>
+<rect x="40" y="348" width="245" height="56" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50" y="366" font-size="11" font-weight="700" fill="#2563eb" text-anchor="start">政治纲领</text>
+<text x="50" y="383" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">国体：各革命阶级联合专政</text>
+<text x="50" y="398" font-size="9.8" font-weight="400" fill="#0f172a" text-anchor="start">政体：民主集中制人民代表大会制</text>
+<rect x="300" y="348" width="270" height="56" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+<text x="310" y="366" font-size="11" font-weight="700" fill="#0d9488" text-anchor="start">经济纲领（三大内容）</text>
+<text x="310" y="383" font-size="9.6" font-weight="400" fill="#0f172a" text-anchor="start">没收封建土地归农民；没收官僚资本归国家</text>
+<text x="310" y="398" font-size="9.8" font-weight="600" fill="#0d9488" text-anchor="start">保护民族工商业（极具特色的一项内容）</text>
+<rect x="585" y="348" width="235" height="56" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="595" y="366" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="start">文化纲领</text>
+<text x="595" y="383" font-size="9.6" font-weight="400" fill="#0f172a" text-anchor="start">无产阶级领导的人民大众反帝反封建文化</text>
+<text x="595" y="398" font-size="10" font-weight="600" fill="#7c3aed" text-anchor="start">民族的 · 科学的 · 大众的文化</text>
+</svg>
