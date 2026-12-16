@@ -4,7 +4,7 @@ import PostRow from '../components/hz/PostRow.astro';
 import { getPublicPosts } from '../lib/posts';
 import { sortNewestFirst, thumbOf, type GalleryImageBrief } from '../lib/gallery';
 import { safeLink } from '../lib/safe-link';
-import { fmtMass, folioCodes, massOf, mjd } from '../lib/horizon';
+import { fmtMass, folioCodes, mjd, postMassOf } from '../lib/horizon';
 import frontend from '../data/frontend.json';
 import about from '../data/about.json';
 import standaloneGallery from '../data/gallery.json';
@@ -14,7 +14,7 @@ import '../styles/hz/log.css';
 const posts = await getPublicPosts();
 const folioFor = folioCodes(posts);
 const recentPosts = posts.slice(0, 8);
-const totalChars = posts.reduce((sum, p) => sum + massOf(p.body ?? ''), 0);
+const totalChars = posts.reduce((sum, p) => sum + postMassOf(p), 0);
 const latestMjd = posts[0] ? mjd(posts[0].data.pubDate).toFixed(1) : '—';
 
 const sortedGallery = sortNewestFirst(standaloneGallery as GalleryImageBrief[]);

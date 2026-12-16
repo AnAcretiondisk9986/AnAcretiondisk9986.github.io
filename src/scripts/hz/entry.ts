@@ -496,7 +496,7 @@ function enhanceProse() {
         if (spyRaf) cancelAnimationFrame(spyRaf);
       };
       syncToc();
-    } else {
+    } else if (!document.querySelector('[data-pdf-reader]')) {
       tocNav.hidden = true;
     }
   }
@@ -572,6 +572,8 @@ function initProgress() {
   const bar = document.querySelector<HTMLElement>('[data-reading-bar]');
   const article = document.querySelector<HTMLElement>('[data-entry-article]');
   if (!bar || !article) return;
+  // PDF 交互式阅读器自行按页码与视口滚动驱动阅读进度条
+  if (document.querySelector('[data-pdf-reader]')) return;
 
   let raf = 0;
   const update = () => {

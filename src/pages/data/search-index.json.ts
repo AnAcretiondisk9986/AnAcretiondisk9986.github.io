@@ -57,6 +57,8 @@ export const GET: APIRoute = async () => {
       date: p.data.pubDate.toISOString().split('T')[0],
       categories: normalizePostCategories(p.data.categories),
       tags: p.data.tags || [],
+      format: p.data.format || 'article',
+      ...(p.data.pdfPages ? { pdfPages: p.data.pdfPages } : {}),
       headings: extractHeadings(p.body ?? ''),
     })),
     projects: projects.map((p) => ({

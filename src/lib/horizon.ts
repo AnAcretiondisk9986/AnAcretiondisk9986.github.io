@@ -38,6 +38,25 @@ export const massOf = (body = '') => plainText(body).length;
 /** 阅读时长：中文约 400 字 / 分钟 */
 export const readingMinutes = (body = '') => Math.max(1, Math.round(massOf(body) / 400));
 
+/** 是否为 PDF 交互式文档文章 */
+export const isPdfPost = (post: { data: { format?: string; pdf?: string } }) =>
+  post.data.format === 'pdf' && Boolean(post.data.pdf?.trim());
+
+/** 文章级质量：PDF 文档优先使用 pdfChars（若未提供则按正文/页数估算） */
+export const postMassOf = (post: { body?: string; data: { format?: string; pdf?: string; pdfChars?: number; pdfPages?: number } }) => {
+  if (isPdfPost(post)) {
+    if (typeof post.data.pdfChars === 'number' && post.data.pdfChars > 0) return post.data.pdfChars;
+    const bodyMass = massOf(post.body ?? '');
+    if (bodyMass > 0) return bodyMass;
+    return Math.max(800, (post.data.pdfPages ?? 1) * 900);
+  }
+  return massOf(post.body ?? '');
+};
+
+/** 文章级阅读时长 */
+export const postReadingMinutes = (post: { body?: string; data: { format?: string; pdf?: string; pdfChars?: number; pdfPages?: number } }) =>
+  Math.max(1, Math.round(postMassOf(post) / 400));
+
 /** 质量的短写：8.4k */
 export const fmtMass = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 

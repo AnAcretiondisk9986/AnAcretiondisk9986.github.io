@@ -131,6 +131,13 @@
   border-color: rgb(255 90 26 / 0.42);
   background: rgb(255 90 26 / 0.1);
 }
+.hz-tag--pdf {
+  color: var(--hz-blue);
+  border-color: color-mix(in oklab, var(--hz-blue) 48%, transparent);
+  background: color-mix(in oklab, var(--hz-blue) 13%, transparent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
 
 .hz-row__stat {
   display: grid;

@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { coverOf, fmtMass, mjd, readingMinutes, redshift, massOf } from '../../lib/horizon';
+import { coverOf, fmtMass, isPdfPost, mjd, postMassOf, postReadingMinutes, redshift } from '../../lib/horizon';
 import { normalizePostCategories } from '../../lib/categories';
 
 interface Props {
@@ -24,8 +24,9 @@ const {
 
 const normBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
 const href = `${normBase}${post.id}/`;
-const mass = massOf(post.body ?? '');
-const minutes = readingMinutes(post.body ?? '');
+const isPdf = isPdfPost(post);
+const mass = postMassOf(post);
+const minutes = postReadingMinutes(post);
 const mjdVal = mjd(post.data.pubDate);
 const rs = redshift(post.data.pubDate);
 const cover = coverOf(post);
@@ -39,6 +40,7 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
   data-post-row
   data-id={post.id}
   data-folio={folioCode}
+  data-format={isPdf ? 'pdf' : 'article'}
   data-date={post.data.pubDate.toISOString()}
   data-day-index={post.data.dayIndex ?? 0}
   data-pos={index}
@@ -46,7 +48,7 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
   data-z={rs.z.toFixed(4)}
   data-categories={JSON.stringify(categories)}
   data-tags={JSON.stringify(post.data.tags)}
-  data-search={`${post.data.title} ${post.data.description} ${categories.join(' ')} ${post.data.tags.join(' ')}`.toLowerCase()}
+  data-search={`${post.data.title} ${post.data.description} ${categories.join(' ')} ${post.data.tags.join(' ')} ${isPdf ? 'pdf 文档' : ''}`.toLowerCase()}
   data-lens-thumb={cover.thumb || undefined}
   data-lens-orig={cover.original || undefined}
   data-lens-label={folioCode}
@@ -77,8 +79,13 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
       <a class="hz-row__link" href={href}>{post.data.title}</a>
     </Heading>
     {post.data.description && <p class="hz-row__desc">{post.data.description}</p>}
-    {(categories.length > 0 || post.data.tags.length > 0 || isAuth || isPrivate) && (
+    {(categories.length > 0 || post.data.tags.length > 0 || isAuth || isPrivate || isPdf) && (
       <div class="hz-row__tags">
+        {isPdf && (
+          <span class="hz-tag hz-tag--pdf">
+            PDF{post.data.pdfPages ? ` · ${post.data.pdfPages}P` : ''}
+          </span>
+        )}
         {isPrivate && <span class="hz-tag hz-tag--hot">DARKROOM</span>}
         {!isPrivate && isAuth && <span class="hz-tag hz-tag--hot">AUTH</span>}
         {categories.map((cat) => <span class="hz-tag hz-tag--cat">{cat}</span>)}
@@ -88,8 +95,17 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
   </div>
 
   <div class="hz-row__stat">
-    <span class="hz-row__mass">{fmtMass(mass)} 字</span>
-    <span class="hz-row__dur">~{minutes} min</span>
+    {isPdf ? (
+      <>
+        <span class="hz-row__mass">{post.data.pdfPages ? `${post.data.pdfPages} 页` : 'PDF'}</span>
+        <span class="hz-row__dur">{post.data.pdfSize || `~${minutes} min`}</span>
+      </>
+    ) : (
+      <>
+        <span class="hz-row__mass">{fmtMass(mass)} 字</span>
+        <span class="hz-row__dur">~{minutes} min</span>
+      </>
+    )}
     <span class="hz-row__arrow" aria-hidden="true">↗</span>
   </div>
 </article>

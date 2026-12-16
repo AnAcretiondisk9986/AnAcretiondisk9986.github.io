@@ -15,6 +15,8 @@ export interface PostMeta {
   archived: boolean;
   scheduledAt: string;
   access: 'public' | 'authorized' | 'admin';
+  format?: 'article' | 'pdf';
+  pdf?: string;
   extra: Record<string, string>;
 }
 
@@ -97,6 +99,11 @@ export function parsePostFile(raw: string): { meta: PostMeta; content: string } 
     else if (key === 'access') {
       const clean = unquoteYaml(val);
       if (clean === 'public' || clean === 'authorized' || clean === 'admin') meta.access = clean;
+    } else if (key === 'format') {
+      const clean = unquoteYaml(val);
+      if (clean === 'article' || clean === 'pdf') meta.format = clean;
+    } else if (key === 'pdf') {
+      meta.pdf = unquoteYaml(val);
     } else {
       meta.extra[key] = rawVal;
     }
@@ -129,6 +136,8 @@ export function serializePostFile(meta: PostMeta, content: string): string {
   }
   lines.push(`draft: ${Boolean(meta.draft)}`);
   lines.push(`access: ${meta.access || 'public'}`);
+  if (meta.format === 'pdf') lines.push('format: pdf');
+  if (meta.pdf && meta.pdf.trim()) lines.push(`pdf: ${yamlStr(meta.pdf.trim())}`);
   if (meta.archived) lines.push('archived: true');
   if (meta.scheduledAt && meta.scheduledAt.trim()) lines.push(`scheduledAt: ${yamlStr(meta.scheduledAt.trim())}`);
   for (const [k, v] of Object.entries(meta.extra || {})) {

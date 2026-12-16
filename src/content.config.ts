@@ -24,6 +24,12 @@ const blog = defineCollection({
     archived: z.boolean().default(false),
     scheduledAt: z.coerce.date().optional(),
     access: z.enum(['public', 'authorized', 'admin']).default('public'),
+    // 文章形式：article（常规 Markdown 文章）或 pdf（PDF 交互式文档直接展示）
+    format: z.enum(['article', 'pdf']).default('article'),
+    pdf: z.string().optional(),
+    pdfPages: z.number().int().min(1).optional(),
+    pdfSize: z.string().optional(),
+    pdfChars: z.number().int().min(0).optional(),
   }),
 });
 

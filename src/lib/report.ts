@@ -1,4 +1,4 @@
-import { massOf, mjd, pad2 } from './horizon';
+import { mjd, pad2, postMassOf } from './horizon';
 import { normalizePostCategories, UNCATEGORIZED_LABEL } from './categories';
 
 export interface ReportMilestone {
@@ -144,7 +144,7 @@ function shanghaiDay(isoOrDate: Date | string): { day: string; month: string; ms
 export function computePeriodTelemetry(options: {
   dateStart?: string;
   dateEnd?: string;
-  posts: Array<{ id: string; body?: string; data: { title: string; pubDate: Date; tags: string[]; categories?: string[] } }>;
+  posts: Array<{ id: string; body?: string; data: { title: string; pubDate: Date; tags: string[]; categories?: string[]; format?: string; pdf?: string; pdfChars?: number; pdfPages?: number } }>;
   dailies: Array<{ id: string; createdAt: string; images?: unknown[]; tags?: string[]; device?: string; location?: string }>;
   gallery: Array<{ id: string; date?: string }>;
 }): PeriodTelemetry {
@@ -176,7 +176,7 @@ export function computePeriodTelemetry(options: {
   };
 
   for (const post of posts) {
-    const chars = massOf(post.body ?? '');
+    const chars = postMassOf(post);
     totalChars += chars;
     if (!longestPost || chars > longestPost.chars) {
       longestPost = { id: post.id, title: post.data.title, chars };

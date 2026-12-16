@@ -3,13 +3,15 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Gate from './Gate.astro';
 import InteractPanel from './InteractPanel.astro';
+import PdfReader from './PdfReader.astro';
 import { getPublicPosts } from '../../lib/posts';
 import { normalizePostCategories } from '../../lib/categories';
 import { shortIdForPath } from '../../lib/shortlink';
-import { coverOf, fmtMass, fmtMinute, massOf, mjd, readingMinutes, redshift } from '../../lib/horizon';
+import { coverOf, fmtMass, fmtMinute, isPdfPost, mjd, postMassOf, postReadingMinutes, redshift } from '../../lib/horizon';
 import '../../styles/hz/prose.css';
 import '../../styles/hz/entry.css';
 import '../../styles/hz/interact.css';
+import '../../styles/hz/pdf-reader.css';
 
 interface NavBrief {
   id: string;
@@ -37,8 +39,12 @@ const {
 
 const { Content } = await render(post);
 const body = post.body ?? '';
-const mass = massOf(body);
-const minutes = readingMinutes(body);
+const isPdf = isPdfPost(post);
+const pdfUrl = post.data.pdf?.trim() || '';
+const pdfDownloadName = `${post.data.title.replace(/[\\/:*?"<>|]/g, '').trim() || 'document'}.pdf`;
+const hasProseBody = body.trim().length > 0;
+const mass = postMassOf(post);
+const minutes = postReadingMinutes(post);
 const mjdVal = mjd(post.data.pubDate);
 const rs = redshift(post.data.pubDate);
 const isAdmin = mode === 'admin';
@@ -100,6 +106,7 @@ if (mode === 'public') {
     class="hz-entry hz-wrap"
     id="top"
     data-entry-root
+    data-entry-format={isPdf ? 'pdf' : 'article'}
     data-rail-collapsed="false"
     data-busuanzi={isAdmin ? undefined : 'true'}
   >
@@ -146,7 +153,14 @@ if (mode === 'public') {
             <span>FOLIO {folioCode}</span>
             <span>MJD {mjdVal.toFixed(2)}</span>
             <span>z={rs.z.toFixed(4)}</span>
-            <span>{fmtMass(mass)} CHARS</span>
+            {isPdf ? (
+              <>
+                <span>PDF{post.data.pdfPages ? ` · ${post.data.pdfPages}P` : ''}</span>
+                {post.data.pdfSize && <span>{post.data.pdfSize}</span>}
+              </>
+            ) : (
+              <span>{fmtMass(mass)} CHARS</span>
+            )}
             <span>~{minutes} MIN</span>
             <span lang="ja">観測記録</span>
           </div>
@@ -186,8 +200,13 @@ if (mode === 'public') {
             )}
           </div>
 
-          {(categories.length > 0 || post.data.tags.length > 0 || mode !== 'public') && (
+          {(categories.length > 0 || post.data.tags.length > 0 || mode !== 'public' || isPdf) && (
             <div class="hz-entry__tags">
+              {isPdf && (
+                <span class="hz-tag hz-tag--pdf">
+                  PDF 文档{post.data.pdfPages ? ` · ${post.data.pdfPages} 页` : ''}
+                </span>
+              )}
               {mode === 'admin' && <span class="hz-tag hz-tag--hot">DARKROOM</span>}
               {mode === 'authorized' && <span class="hz-tag hz-tag--hot">AUTHORIZED</span>}
               {categories.map((cat) => (
@@ -222,10 +241,23 @@ if (mode === 'public') {
         </div>
         <div class="hz-entry__rail-inner">
           <div class="hz-entry__actions">
-            <button class="hz-rail-btn" type="button" data-print-btn>
-              <span>导出 PDF</span>
-              <span class="hz-mono" aria-hidden="true">PRINT</span>
-            </button>
+            {isPdf ? (
+              <>
+                <a class="hz-rail-btn" href={pdfUrl} download={pdfDownloadName}>
+                  <span>下载原版 PDF</span>
+                  <span class="hz-mono" aria-hidden="true">{post.data.pdfSize || 'PDF'}</span>
+                </a>
+                <button class="hz-rail-btn" type="button" data-pdf-print-btn>
+                  <span>打印原版 PDF</span>
+                  <span class="hz-mono" aria-hidden="true">PRINT</span>
+                </button>
+              </>
+            ) : (
+              <button class="hz-rail-btn" type="button" data-print-btn>
+                <span>导出 PDF</span>
+                <span class="hz-mono" aria-hidden="true">PRINT</span>
+              </button>
+            )}
 
             {!isAdmin && (
               <div class="hz-shortlink" data-shortlink>
@@ -250,14 +282,16 @@ if (mode === 'public') {
               </div>
             )}
 
-            <div class="hz-font-ctrl" role="group" aria-label="正文字号调节">
-              <span class="hz-mono hz-font-ctrl__label">TYPE</span>
-              <div class="hz-font-ctrl__btns">
-                <button type="button" data-entry-fontsize="sm" aria-pressed="false" title="紧凑字号">A-</button>
-                <button type="button" data-entry-fontsize="md" aria-pressed="true" title="标准字号">A</button>
-                <button type="button" data-entry-fontsize="lg" aria-pressed="false" title="舒展字号">A+</button>
+            {!isPdf && (
+              <div class="hz-font-ctrl" role="group" aria-label="正文字号调节">
+                <span class="hz-mono hz-font-ctrl__label">TYPE</span>
+                <div class="hz-font-ctrl__btns">
+                  <button type="button" data-entry-fontsize="sm" aria-pressed="false" title="紧凑字号">A-</button>
+                  <button type="button" data-entry-fontsize="md" aria-pressed="true" title="标准字号">A</button>
+                  <button type="button" data-entry-fontsize="lg" aria-pressed="false" title="舒展字号">A+</button>
+                </div>
               </div>
-            </div>
+            )}
 
             {!isAdmin && (
               <a class="hz-rail-btn" href="/private/">
@@ -269,6 +303,9 @@ if (mode === 'public') {
 
           <dl class="hz-entry__dl">
             <div><dt>编号</dt><dd>{folioCode}</dd></div>
+            {isPdf && <div><dt>形式</dt><dd>PDF // 交互式文档</dd></div>}
+            {isPdf && post.data.pdfPages && <div><dt>页数</dt><dd>{post.data.pdfPages} 页</dd></div>}
+            {isPdf && post.data.pdfSize && <div><dt>体积</dt><dd>{post.data.pdfSize}</dd></div>}
             <div><dt>儒略日</dt><dd>{mjdVal.toFixed(2)}</dd></div>
             <div><dt>红移</dt><dd>z = {rs.z.toFixed(4)}</dd></div>
             <div><dt>质量</dt><dd>{mass.toLocaleString('zh-CN')} 字</dd></div>
@@ -291,18 +328,39 @@ if (mode === 'public') {
 
       <article class="hz-entry__well" data-entry-article>
         {mode === 'public' && (
-          <div class="hz-prose prose"><Content /></div>
+          isPdf ? (
+            <>
+              {hasProseBody && <div class="hz-prose prose hz-pdf-intro"><Content /></div>}
+              <PdfReader src={pdfUrl} title={post.data.title} pages={post.data.pdfPages} size={post.data.pdfSize} />
+            </>
+          ) : (
+            <div class="hz-prose prose"><Content /></div>
+          )
         )}
 
         {mode === 'authorized' && (
           <Gate mode="authorized" articleId={post.id}>
-            <div class="hz-prose prose"><Content /></div>
+            {isPdf ? (
+              <>
+                {hasProseBody && <div class="hz-prose prose hz-pdf-intro"><Content /></div>}
+                <PdfReader src={pdfUrl} title={post.data.title} pages={post.data.pdfPages} size={post.data.pdfSize} />
+              </>
+            ) : (
+              <div class="hz-prose prose"><Content /></div>
+            )}
           </Gate>
         )}
 
         {mode === 'admin' && (
           <Gate mode="admin" articleId={post.id} hash={passwordHash}>
-            <div class="hz-prose prose"><Content /></div>
+            {isPdf ? (
+              <>
+                {hasProseBody && <div class="hz-prose prose hz-pdf-intro"><Content /></div>}
+                <PdfReader src={pdfUrl} title={post.data.title} pages={post.data.pdfPages} size={post.data.pdfSize} />
+              </>
+            ) : (
+              <div class="hz-prose prose"><Content /></div>
+            )}
           </Gate>
         )}
 
@@ -379,7 +437,17 @@ if (mode === 'public') {
   import { initSongPlayers } from '../../scripts/song-player';
 
   initSongPlayers();
-  document.addEventListener('hz:gate-unlocked', () => initSongPlayers());
+  const bootPdf = () => {
+    if (!document.querySelector('[data-pdf-reader]')) return;
+    import('../../scripts/hz/pdf-reader')
+      .then((m) => m.initPdfReaders())
+      .catch((err) => console.error('[hz-pdf] init failed:', err));
+  };
+  bootPdf();
+  document.addEventListener('hz:gate-unlocked', () => {
+    initSongPlayers();
+    bootPdf();
+  });
 </script>
 
 <style is:global is:inline>

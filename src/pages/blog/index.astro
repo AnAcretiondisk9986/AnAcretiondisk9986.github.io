@@ -4,7 +4,7 @@ import PostRow from '../../components/hz/PostRow.astro';
 import { getPublicPosts } from '../../lib/posts';
 import { buildCategoryStats, normalizeCategoryList, UNCATEGORIZED_ID, UNCATEGORIZED_LABEL } from '../../lib/categories';
 import categoriesRaw from '../../data/categories.json';
-import { fmtDot, fmtMass, folioCodes, massOf, redshift } from '../../lib/horizon';
+import { fmtDot, fmtMass, folioCodes, postMassOf, redshift } from '../../lib/horizon';
 import '../../styles/hz/log.css';
 
 const posts = await getPublicPosts();
@@ -19,7 +19,7 @@ for (const post of posts) {
 }
 const allTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-const masses = posts.map((p) => massOf(p.body ?? ''));
+const masses = posts.map((p) => postMassOf(p));
 const maxLogMass = Math.max(1, ...masses.map((m) => Math.log10(Math.max(50, m))));
 const totalChars = masses.reduce((a, b) => a + b, 0);
 
@@ -27,7 +27,7 @@ const totalChars = masses.reduce((a, b) => a + b, 0);
 const spectralBars = [...posts]
   .reverse()
   .map((post) => {
-    const mass = massOf(post.body ?? '');
+    const mass = postMassOf(post);
     const h = Math.round(18 + (Math.log10(Math.max(50, mass)) / maxLogMass) * 82);
     const rs = redshift(post.data.pubDate);
     return {

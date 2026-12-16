@@ -1,0 +1,846 @@
+/* ==========================================================================
+   HORIZON · pdf-reader.css —— 原生交互式 PDF 文档阅读器（PDF.js）
+   对齐 HORIZON VOID(暗) / PLATE(亮) 仪器面板视觉语言
+   ========================================================================== */
+
+/* PDF 文章模式下适度放宽内容栏宽度，让 A4 文档获得宽敞舒适的阅读视口 */
+[data-entry-root][data-entry-format='pdf'] .hz-entry__head-main {
+  width: min(100%, 1080px);
+}
+
+[data-entry-root][data-entry-format='pdf'] .hz-entry__grid {
+  grid-template-columns: minmax(196px, 244px) minmax(0, 1080px) minmax(0, 1fr);
+}
+
+[data-entry-root][data-entry-format='pdf'][data-rail-collapsed='true'] .hz-entry__grid {
+  grid-template-columns: minmax(0, 1220px);
+  justify-content: center;
+}
+
+[data-entry-root][data-entry-format='pdf'] .hz-entry__well {
+  max-width: none;
+}
+
+@media (max-width: 1219px) {
+  [data-entry-root][data-entry-format='pdf'] .hz-entry__grid {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  [data-entry-root][data-entry-format='pdf'][data-rail-collapsed='true'] .hz-entry__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1020px) {
+  [data-entry-root][data-entry-format='pdf'] .hz-entry__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 可选简短导言 */
+.hz-pdf-intro {
+  margin-bottom: var(--s-5);
+}
+
+/* ── 主容器壳体 ─────────────────────────────────────────────────────────────── */
+.hz-pdf {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  border: 1px solid var(--hz-line-2);
+  border-radius: 14px;
+  background: var(--hz-bg-2);
+  box-shadow:
+    0 24px 64px -28px rgb(0 0 0 / 0.65),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
+  overflow: hidden;
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+}
+
+:root[data-theme='light'] .hz-pdf {
+  box-shadow:
+    0 20px 54px -28px rgb(13 13 16 / 0.24),
+    inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.hz-pdf:fullscreen,
+.hz-pdf.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--hz-bg);
+}
+
+/* ── 顶部仪器工具栏 ─────────────────────────────────────────────────────────── */
+.hz-pdf__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hz-line);
+  background: color-mix(in oklab, var(--hz-bg-2) 92%, var(--hz-bg-3));
+  backdrop-filter: blur(12px);
+  z-index: 8;
+}
+
+.hz-pdf__group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hz-pdf__sep {
+  width: 1px;
+  height: 18px;
+  background: var(--hz-line-2);
+  margin-inline: 2px;
+}
+
+.hz-pdf__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--hz-line);
+  border-radius: 7px;
+  background: var(--hz-bg);
+  color: var(--hz-ink-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--d-1) var(--e-out),
+    color var(--d-1) var(--e-out),
+    background-color var(--d-1) var(--e-out);
+}
+
+.hz-pdf__btn:hover:not(:disabled) {
+  border-color: var(--hz-hot);
+  color: var(--hz-hot-ink);
+}
+
+.hz-pdf__btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.hz-pdf__btn[aria-pressed='true'],
+.hz-pdf__btn.is-active {
+  border-color: var(--hz-hot);
+  background: color-mix(in oklab, var(--hz-hot) 16%, var(--hz-bg));
+  color: var(--hz-hot-ink);
+}
+
+.hz-pdf__btn--primary {
+  border-color: color-mix(in oklab, var(--hz-hot) 55%, var(--hz-line-2));
+  background: color-mix(in oklab, var(--hz-hot) 14%, var(--hz-bg));
+  color: var(--hz-hot-ink);
+}
+
+.hz-pdf__btn--primary:hover {
+  background: var(--hz-hot);
+  color: #08080b;
+}
+
+.hz-pdf__btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 页码步进器 */
+.hz-pdf__pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: 1px solid var(--hz-line);
+  border-radius: 8px;
+  background: var(--hz-bg);
+}
+
+.hz-pdf__pager .hz-pdf__btn {
+  min-width: 28px;
+  min-height: 26px;
+  padding: 0 6px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.hz-pdf__pager .hz-pdf__btn:hover:not(:disabled) {
+  background: var(--hz-bg-2);
+  border-color: var(--hz-line);
+}
+
+.hz-pdf__page-input {
+  width: 3.4em;
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--hz-line);
+  border-radius: 5px;
+  background: var(--hz-bg-2);
+  color: var(--hz-ink);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.hz-pdf__page-input::-webkit-inner-spin-button,
+.hz-pdf__page-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.hz-pdf__page-input:focus-visible {
+  outline: none;
+  border-color: var(--hz-hot);
+}
+
+.hz-pdf__page-total {
+  padding-right: 4px;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--hz-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 缩放选择器 */
+.hz-pdf__zoom-select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--hz-line);
+  border-radius: 7px;
+  background: var(--hz-bg);
+  color: var(--hz-ink);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  cursor: pointer;
+}
+
+.hz-pdf__zoom-select:focus-visible {
+  outline: none;
+  border-color: var(--hz-hot);
+}
+
+/* 分段切换条（阅读模式 / 纸色） */
+.hz-pdf__seg {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--hz-line);
+  border-radius: 8px;
+  background: var(--hz-bg);
+  gap: 2px;
+}
+
+.hz-pdf__seg button {
+  min-height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hz-ink-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--d-1), color var(--d-1);
+}
+
+.hz-pdf__seg button:hover {
+  color: var(--hz-ink);
+}
+
+.hz-pdf__seg button[aria-pressed='true'] {
+  background: var(--hz-hot);
+  color: #08080b;
+  font-weight: 600;
+}
+
+/* ── 全文搜索栏 ─────────────────────────────────────────────────────────────── */
+.hz-pdf__find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--hz-line);
+  background: var(--hz-bg);
+}
+
+.hz-pdf__find[hidden] {
+  display: none;
+}
+
+.hz-pdf__find-box {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 220px;
+  max-width: 420px;
+  gap: 6px;
+  padding: 0 10px;
+  height: 32px;
+  border: 1px solid var(--hz-line-2);
+  border-radius: 7px;
+  background: var(--hz-bg-2);
+}
+
+.hz-pdf__find-box:focus-within {
+  border-color: var(--hz-hot);
+}
+
+.hz-pdf__find-box input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--hz-ink);
+  font-family: var(--f-sans);
+  font-size: var(--t-small);
+  outline: none;
+}
+
+.hz-pdf__find-status {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--hz-ink-3);
+  font-variant-numeric: tabular-nums;
+  min-width: 72px;
+}
+
+/* ── 主体区（左侧抽屉 + 右侧阅读舞台） ────────────────────────────────────────── */
+.hz-pdf__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: clamp(560px, 76svh, 940px);
+  min-height: 460px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--hz-void) 76%, var(--hz-bg));
+}
+
+.hz-pdf:fullscreen .hz-pdf__body,
+.hz-pdf.is-fullscreen .hz-pdf__body {
+  height: 100%;
+  min-height: 0;
+}
+
+.hz-pdf[data-drawer-open='true'] .hz-pdf__body {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+/* 抽屉面板（大纲 + 缩略图） */
+.hz-pdf__drawer {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--hz-line);
+  background: var(--hz-bg-2);
+  overflow: hidden;
+}
+
+.hz-pdf[data-drawer-open='true'] .hz-pdf__drawer {
+  display: flex;
+}
+
+.hz-pdf__drawer-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--hz-line);
+}
+
+.hz-pdf__drawer-tabs button {
+  min-height: 28px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hz-ink-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  cursor: pointer;
+}
+
+.hz-pdf__drawer-tabs button[aria-selected='true'] {
+  border-color: var(--hz-line-2);
+  background: var(--hz-bg);
+  color: var(--hz-hot-ink);
+}
+
+.hz-pdf__drawer-pane {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px;
+  scrollbar-width: thin;
+}
+
+.hz-pdf__drawer-pane[hidden] {
+  display: none;
+}
+
+/* 大纲列表 */
+.hz-pdf__outline {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.hz-pdf__outline-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hz-ink-2);
+  font-family: var(--f-sans);
+  font-size: 0.79rem;
+  line-height: 1.38;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--d-1), color var(--d-1), border-color var(--d-1);
+}
+
+.hz-pdf__outline-btn:hover {
+  background: var(--hz-bg);
+  color: var(--hz-ink);
+}
+
+.hz-pdf__outline-btn.is-active {
+  border-left-color: var(--hz-hot);
+  background: color-mix(in oklab, var(--hz-hot) 12%, var(--hz-bg));
+  color: var(--hz-hot-ink);
+}
+
+.hz-pdf__outline-item--sub .hz-pdf__outline-btn {
+  padding-left: 18px;
+  font-size: 0.75rem;
+  color: var(--hz-ink-3);
+}
+
+.hz-pdf__outline-page {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: var(--hz-ink-3);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-pdf__outline-empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--hz-ink-3);
+  line-height: 1.6;
+}
+
+/* 缩略图列表 */
+.hz-pdf__thumbs {
+  display: grid;
+  gap: 10px;
+}
+
+.hz-pdf__thumb {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--hz-line);
+  border-radius: 8px;
+  background: var(--hz-bg);
+  color: var(--hz-ink-2);
+  cursor: pointer;
+  transition: border-color var(--d-1), transform var(--d-1);
+}
+
+.hz-pdf__thumb:hover {
+  border-color: var(--hz-line-2);
+}
+
+.hz-pdf__thumb.is-active {
+  border-color: var(--hz-hot);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--hz-hot) 45%, transparent);
+  color: var(--hz-hot-ink);
+}
+
+.hz-pdf__thumb-box {
+  width: 132px;
+  aspect-ratio: 595 / 842;
+  background: #ffffff;
+  border-radius: 3px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+}
+
+.hz-pdf__thumb-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hz-pdf__thumb-num {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 文档视口舞台 ───────────────────────────────────────────────────────────── */
+.hz-pdf__stage {
+  position: relative;
+  overflow: auto;
+  padding: clamp(14px, 2.2vw, 28px);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hz-pdf__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-height: 100%;
+}
+
+.hz-pdf__pages[data-mode='spread'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hz-pdf__page-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.hz-pdf__page-wrap[hidden] {
+  display: none;
+}
+
+.hz-pdf__page-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: 2px;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--hz-ink-3);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.hz-pdf__page {
+  position: relative;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow:
+    0 14px 36px -10px rgb(0 0 0 / 0.55),
+    0 2px 6px rgb(0 0 0 / 0.25);
+  overflow: hidden;
+  transition: box-shadow var(--d-2) var(--e-out);
+}
+
+:root[data-theme='light'] .hz-pdf__page {
+  box-shadow:
+    0 12px 30px -12px rgb(13 13 16 / 0.26),
+    0 0 0 1px rgb(13 13 16 / 0.08);
+}
+
+.hz-pdf__page.is-loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgb(245 244 240) 25%,
+    rgb(235 233 226) 50%,
+    rgb(245 244 240) 75%
+  );
+  background-size: 200% 100%;
+  animation: hz-pdf-shimmer 1.4s linear infinite;
+}
+
+@keyframes hz-pdf-shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+.hz-pdf__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: filter var(--d-2) var(--e-out);
+}
+
+/* 纸张色调滤镜仅作用于 canvas，保证文本层选区与复制丝滑无干扰 */
+.hz-pdf__pages[data-tone='warm'] .hz-pdf__page {
+  background: #f6efe0;
+}
+.hz-pdf__pages[data-tone='warm'] .hz-pdf__canvas {
+  filter: sepia(0.16) brightness(0.97) contrast(0.98);
+}
+
+.hz-pdf__pages[data-tone='night'] .hz-pdf__page {
+  background: #17181d;
+}
+.hz-pdf__pages[data-tone='night'] .hz-pdf__canvas {
+  filter: invert(0.89) hue-rotate(180deg) contrast(0.94) brightness(0.96);
+}
+
+/* ── PDF.js v6 精准可选文本层 ──────────────────────────────────────────────── */
+.hz-pdf__page .textLayer {
+  color-scheme: only light;
+  position: absolute;
+  inset: 0;
+  text-align: initial;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor, 1) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.hz-pdf__page .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.hz-pdf__page .textLayer > :not(.markedContent),
+.hz-pdf__page .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.hz-pdf__page .textLayer .markedContent {
+  display: contents;
+}
+
+.hz-pdf__page .textLayer ::selection {
+  background: rgb(255 90 26 / 0.28);
+  color: transparent;
+}
+
+.hz-pdf__page .textLayer br::selection {
+  background: transparent;
+}
+
+.hz-pdf__page .textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.hz-pdf__page .textLayer.selecting .endOfContent {
+  top: 0;
+}
+
+/* 全文搜索高亮 */
+.hz-pdf__page .textLayer mark.hz-pdf__hit {
+  background: rgb(255 190 40 / 0.42);
+  color: transparent;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(255 150 0 / 0.35);
+}
+
+.hz-pdf__page .textLayer mark.hz-pdf__hit.is-current {
+  background: rgb(255 90 26 / 0.54);
+  box-shadow: 0 0 0 2px rgb(255 90 26 / 0.85);
+}
+
+/* ── 链接注释层 ─────────────────────────────────────────────────────────────── */
+.hz-pdf__links {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hz-pdf__link {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 2px;
+  transition: background-color var(--d-1);
+}
+
+.hz-pdf__link:hover {
+  background: rgb(255 90 26 / 0.14);
+  outline: 1px solid rgb(255 90 26 / 0.45);
+}
+
+/* ── 加载 / 错误遮罩层 ──────────────────────────────────────────────────────── */
+.hz-pdf__status {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: var(--s-6);
+  background: color-mix(in oklab, var(--hz-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.hz-pdf__status[hidden] {
+  display: none;
+}
+
+.hz-pdf__status-card {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 380px);
+  padding: 22px 24px;
+  border: 1px solid var(--hz-line-2);
+  border-radius: 12px;
+  background: var(--hz-bg-2);
+  text-align: center;
+}
+
+.hz-pdf__status-title {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  letter-spacing: 0.08em;
+  color: var(--hz-ink);
+}
+
+.hz-pdf__status-sub {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--hz-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-pdf__meter {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--hz-line);
+  overflow: hidden;
+}
+
+.hz-pdf__meter span {
+  display: block;
+  height: 100%;
+  width: 12%;
+  background: linear-gradient(90deg, var(--hz-hot), var(--hz-hot-2));
+  border-radius: inherit;
+  transition: width 140ms ease-out;
+}
+
+.hz-pdf__error-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ── 底部状态提示条 ─────────────────────────────────────────────────────────── */
+.hz-pdf__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--hz-line);
+  background: var(--hz-bg-2);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--hz-ink-3);
+}
+
+/* ── 响应式适配 ─────────────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .hz-pdf__btn-spread {
+    display: none;
+  }
+  .hz-pdf[data-drawer-open='true'] .hz-pdf__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hz-pdf[data-drawer-open='true'] .hz-pdf__drawer {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(260px, 82%);
+    z-index: 9;
+    box-shadow: 16px 0 40px rgb(0 0 0 / 0.55);
+  }
+}
+
+@media (max-width: 640px) {
+  .hz-pdf__bar {
+    padding: 8px 10px;
+    gap: 6px 8px;
+  }
+  .hz-pdf__btn .hz-pdf__btn-label {
+    display: none;
+  }
+  .hz-pdf__sep {
+    display: none;
+  }
+  .hz-pdf__body {
+    height: 72svh;
+    min-height: 420px;
+  }
+  .hz-pdf__stage {
+    padding: 10px;
+  }
+  .hz-pdf__foot-hints {
+    display: none;
+  }
+}

@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { safeLink } from '../lib/safe-link';
 import { getPublicPosts } from '../lib/posts';
 import { buildWordCloud } from '../lib/wordcloud';
-import { fmtMass, linkify, massOf } from '../lib/horizon';
+import { fmtMass, linkify, postMassOf } from '../lib/horizon';
 import about from '../data/about.json';
 import standaloneGallery from '../data/gallery.json';
 import '../styles/hz/about.css';
 
 const posts = await getPublicPosts();
-const totalChars = posts.reduce((sum, p) => sum + massOf(p.body ?? ''), 0);
+const totalChars = posts.reduce((sum, p) => sum + postMassOf(p), 0);
 const cloudWords = buildWordCloud(
   posts.map((post) => ({ title: post.data.title, body: post.body ?? '' })),
 );
