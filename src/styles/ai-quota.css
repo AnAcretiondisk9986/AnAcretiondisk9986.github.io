@@ -751,6 +751,8 @@
       flex-direction: column;
       gap: var(--p-sp-2);
     }
+    .aq-top__sep { display: none; }
+    .aq-top__timing { display: block; }
     .aq-top__ctrl {
       width: 100%;
       justify-content: space-between;
@@ -771,15 +773,6 @@
     }
   }
 
-  @media (max-width: 440px) {
-    body.page-quota .hz-brand__name { font-size: 0.68rem; }
-    body.page-quota .hz-brand { gap: 5px; }
-    body.page-quota .hz-tools { gap: 4px; }
-  }
-  @media (max-width: 360px) {
-    body.page-quota .hz-brand__text { display: none; }
-  }
-
   /* 减弱动效：本页只有进度条一次性位移 */
   @media (prefers-reduced-motion: reduce) {
     .aq-page *,
@@ -790,4 +783,14 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* 窄屏下为搜索和主题按钮留出空间，和全站导航保持在同一层。 */
+@media (max-width: 440px) {
+  body.page-quota .hz-brand__name { font-size: 0.68rem; }
+  body.page-quota .hz-brand { gap: 5px; }
+  body.page-quota .hz-tools { gap: 4px; }
+}
+@media (max-width: 360px) {
+  body.page-quota .hz-brand__text { display: none; }
 }

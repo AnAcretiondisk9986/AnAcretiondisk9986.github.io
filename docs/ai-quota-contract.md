@@ -34,7 +34,7 @@ ChatGPT Plus 仍然独立取数。此时如果 Codex 也不可用，顶层 `ok` 
 | `group` | `"subscription"｜"platform"` | 页面分区 |
 | `status` | `"ok"｜"unavailable"｜"missing-key"｜"auth"｜"network"｜"timeout"｜"upstream"｜"config-error"` | 查询结果 |
 | `message` | string \| null | 失败时的中文一句话说明（可直接展示） |
-| `updatedAt` | ISO string | 该条读数时间 |
+| `updatedAt` | ISO string 或 null | 该条读数时间 |
 | `currency` | `"USD"｜"CNY"｜null` | 金额币种 |
 | `balance` | number \| null | 余额（原币种） |
 | `quota` | Quota \| null | 套餐/额度区间信息 |
@@ -56,8 +56,8 @@ type Window = {
   label: string;           // 中文标签，如"滚动 5 小时"
   percent: number | null;  // 已用百分比 0..100
   resetsAt: string | null; // 重置时刻 ISO
-  startAt?: string | null; // 窗口起点 ISO；上游不给，OpenCode GO 按已知周期反推，见 §4.1
-  status: string;          // 上游原文状态，如 active
+  startAt?: string | null; // 窗口起点 ISO；上游不给，OpenCode GO 按已知周期反推，见 §5.1
+  status?: string;         // 上游原文状态，如 active
 };
 
 type Usage = {
