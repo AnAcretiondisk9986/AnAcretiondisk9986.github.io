@@ -2,7 +2,7 @@
 /**
  * 额度页 /ai-quota/ —— 与「首页 / 编目 / 图志 / 关于」并列的第五个导航项。
  *
- * 版式目标：桌面一屏看完（不滚动）。6 张卡按 3×2 平铺，页头压成一行，
+ * 版式目标：桌面一屏看完（不滚动）。4 张卡按 2×2 平铺，页头压成一行，
  * 「可读口径」收进 <details>；窄屏才退回单列长页。
  *
  * 这一页只负责结构与取数入口，不持有任何密钥：
@@ -52,8 +52,9 @@ const pollSeconds = Number(quota.pollSeconds) > 0 ? Math.round(Number(quota.poll
 const snapshotJson = (() => {
   try {
     const raw = readFileSync(resolve(process.cwd(), 'public/quota/snapshot.json'), 'utf8');
-    const parsed = JSON.parse(raw) as { payload?: { providers?: unknown[] } };
+    const parsed = JSON.parse(raw) as { payload?: { providers?: { id?: string }[] } };
     if (!parsed?.payload || !Array.isArray(parsed.payload.providers)) return '';
+    parsed.payload.providers = parsed.payload.providers.filter(p => p?.id && Object.hasOwn(metaMap, p.id));
     // 内联进 <script> 必须掐掉 "<"，否则数据里出现 </script> 会提前闭合标签
     return JSON.stringify(parsed).replace(/</g, '\\u003c');
   } catch {
@@ -61,19 +62,9 @@ const snapshotJson = (() => {
   }
 })();
 
-/* 分区元数据；卡片平铺后只在卡头留一个字的分区标记 */
-const groups = [
-  { id: 'subscription', short: '订阅', title: '订阅配额', ids: ['opencode-go'] },
-  { id: 'relay', short: '中转', title: '中转站', ids: ['yundu', 'toolcode', 'taffcloud'] },
-  { id: 'platform', short: '平台', title: '开放平台', ids: ['deepseek', 'glm'] },
-];
-
-/* 一屏版式：第一行 订阅 + 两家中转，第二行 第三家中转 + 两家平台 */
 const flatCards = [
+  { id: 'chatgpt-plus', group: 'subscription' },
   { id: 'opencode-go', group: 'subscription' },
-  { id: 'yundu', group: 'relay' },
-  { id: 'toolcode', group: 'relay' },
-  { id: 'taffcloud', group: 'relay' },
   { id: 'deepseek', group: 'platform' },
   { id: 'glm', group: 'platform' },
 ];
@@ -81,7 +72,7 @@ const flatCards = [
 const labelOf = (id: string) => metaMap[id]?.label || id;
 const homeOf = (id: string) => metaMap[id]?.home || '';
 const noteOf = (id: string) => metaMap[id]?.note || '';
-const shortOf = (groupId: string) => groups.find((item) => item.id === groupId)?.short || '';
+const shortOf = (group: string) => group === 'subscription' ? '订阅' : '平台';
 const hostOf = (url: string) => {
   try {
     return new URL(url).host;
@@ -89,11 +80,10 @@ const hostOf = (url: string) => {
     return url.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   }
 };
-const totalProviders = flatCards.length;
 const readonlyProviderId = 'google-ai-pro';
 const readonlyLinks = metaMap[readonlyProviderId]?.links || [];
 const amountLabel = (group: string) =>
-  group === 'subscription' ? '总额度' : group === 'platform' ? '可用余额' : '余额';
+  group === 'subscription' ? '总额度' : '可用余额';
 ---
 
 <BaseLayout title={quota.title} description={quota.subtitle} bodyClass="page-quota" page="flux" noFoot>
@@ -117,15 +107,17 @@ const amountLabel = (group: string) =>
         <p class="aq-top__deck">
           {quota.subtitle}
           <span class="aq-top__sep" aria-hidden="true">/</span>
-          {totalProviders} 个自动取数 · 1 项只读 · 每 {pollSeconds} 秒刷新 · 服务端取数，页面无密钥
+          每 {pollSeconds} 秒刷新 · Codex 每 5 分钟同步
         </p>
       </div>
       <div class="aq-top__ctrl">
         <span class="aq-stat"><i>最近</i><b data-aq-updated>—</b></span>
         <span class="aq-stat"><i>下次</i><b data-aq-next>—</b></span>
         <span class="aq-stat aq-stat--conn"><i>连接</i><b data-aq-conn>待连接</b></span>
-        <button type="button" class="aq-btn" data-aq-refresh>刷新</button>
-        <button type="button" class="aq-btn aq-btn--ghost" data-aq-auto aria-pressed="true">自动刷新：开</button>
+        <div class="aq-top__buttons">
+          <button type="button" class="aq-btn" data-aq-refresh>刷新</button>
+          <button type="button" class="aq-btn aq-btn--ghost" data-aq-auto aria-pressed="true">自动刷新：开</button>
+        </div>
       </div>
     </header>
 
@@ -156,7 +148,7 @@ const amountLabel = (group: string) =>
       <button type="button" class="aq-btn" data-aq-retry>重新连接</button>
     </section>
 
-    {/* 整页级状态 2：代理在线但读不到密钥文件（ok:false；六个 provider 全 config-error 也归到这里）。 */}
+    {/* 整页级状态 2：代理在线但读不到密钥文件。 */}
     <section class="aq-notice" data-aq-empty hidden aria-labelledby="aq-empty-title">
       <p class="aq-notice__kicker">NO KEYS</p>
       <h2 class="aq-notice__title" id="aq-empty-title">查询代理已连接，但读不到密钥文件</h2>
@@ -182,7 +174,7 @@ const amountLabel = (group: string) =>
             <header class="aq-card__head">
               <h2 class="aq-card__label">
                 {labelOf(id)}
-                <span class="aq-card__group">{shortOf(group)}</span>
+                <span class="aq-card__group">{id === 'chatgpt-plus' ? 'Codex' : shortOf(group)}</span>
                 {id === 'opencode-go' && (
                   <a class="aq-card__jump" href="/ai-quota/pricing/">计价明细 →</a>
                 )}
@@ -200,32 +192,12 @@ const amountLabel = (group: string) =>
             </div>
 
             {/* 订阅窗口：订阅制与 GLM 计划共用同一套渲染 */}
-            {(group === 'subscription' || group === 'platform') && (
-              <div class="aq-windows" data-aq-windows hidden />
-            )}
+            <div class="aq-windows" data-aq-windows hidden />
 
             {/* 开放平台：赠送 / 充值 / 累计消费拆分 */}
             {group === 'platform' && <dl class="aq-split" data-aq-split hidden />}
 
-            {/* 用量键值行（中转站与开放平台） */}
-            {group !== 'subscription' && <dl class="aq-kv" data-aq-kv hidden />}
-
-            {/* 近 14 天迷你折线：内联 SVG，无图表库 */}
-            {group === 'relay' && (
-              <figure class="aq-chart" data-aq-chart hidden>
-                <svg
-                  class="aq-chart__svg"
-                  viewBox="0 0 100 32"
-                  preserveAspectRatio="none"
-                  role="img"
-                  aria-label="近 14 天用量折线"
-                >
-                  <line class="aq-chart__axis" x1="0" y1="31.5" x2="100" y2="31.5" />
-                  <g data-aq-chart-lines />
-                </svg>
-                <figcaption class="aq-chart__cap" data-aq-chart-cap>近 14 天</figcaption>
-              </figure>
-            )}
+            {group === 'platform' && <dl class="aq-kv" data-aq-kv hidden />}
 
             <div class="aq-skeleton" data-aq-skeleton aria-hidden="true">
               <span class="aq-skeleton__bar" />
@@ -243,7 +215,7 @@ const amountLabel = (group: string) =>
             <footer class="aq-card__foot">
               {homeOf(id) ? (
                 <a class="aq-card__home" href={homeOf(id)} target="_blank" rel="noopener noreferrer">
-                  {hostOf(homeOf(id))}
+                  {id === 'chatgpt-plus' ? 'Codex 官方用量' : hostOf(homeOf(id))}
                   <Icon name="arrow-up-right" />
                 </a>
               ) : (

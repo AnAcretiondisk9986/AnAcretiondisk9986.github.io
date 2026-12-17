@@ -9,13 +9,12 @@
 //
 // 密钥两种来源，任选其一：
 //   a) env.AI_QUOTA_KEYS_JSON —— 与 .ai-quota.keys.json 同结构的 JSON 字符串（推荐，一次配齐）；
-//   b) 分项 env.OPENCODE_GO_API_KEY / YUNDU_API_KEY / TOOLCODE_API_KEY /
-//      TAFFCLOUD_API_KEY / TAFFCLOUD_ACCESS_TOKEN / TAFFCLOUD_USER_ID / DEEPSEEK_API_KEY / GLM_API_KEY。
+//   b) 分项 env.OPENCODE_GO_API_KEY / DEEPSEEK_API_KEY / GLM_API_KEY。
 //
 // env.ALLOWED_ORIGIN 支持逗号分隔的多个来源（默认只放 https://blog.acretiondisk.top；
 // 本地联调时可追加 http://127.0.0.1:4321）。
 
-import { baseProvider, collectProviders, PROVIDER_DEFS } from './ai-quota-core.mjs';
+import { codexProvider, baseProvider, collectProviders, PROVIDER_DEFS } from './ai-quota-core.mjs';
 
 const DEFAULT_ALLOWED_ORIGIN = 'https://blog.acretiondisk.top';
 const DEFAULT_TTL_MS = 30_000;
@@ -35,13 +34,6 @@ function parseKeys(env) {
   }
   return {
     'opencode-go': { apiKey: env.OPENCODE_GO_API_KEY || '' },
-    yundu: { apiKey: env.YUNDU_API_KEY || '' },
-    toolcode: { apiKey: env.TOOLCODE_API_KEY || '' },
-    taffcloud: {
-      apiKey: env.TAFFCLOUD_API_KEY || '',
-      accessToken: env.TAFFCLOUD_ACCESS_TOKEN || '',
-      userId: env.TAFFCLOUD_USER_ID || '',
-    },
     deepseek: { apiKey: env.DEEPSEEK_API_KEY || '' },
     glm: { apiKey: env.GLM_API_KEY || '' },
   };
@@ -49,21 +41,24 @@ function parseKeys(env) {
 
 async function collect(env) {
   const generatedAt = new Date().toISOString();
+  const readLimits = () => env.QUOTA_KV?.get('codex', 'json');
   let keys = null;
   try {
     keys = parseKeys(env);
   } catch {
+    const plus = await codexProvider(readLimits);
     return {
-      ok: false,
+      ok: plus.status === 'ok',
       generatedAt,
       cacheSeconds: Math.round(DEFAULT_TTL_MS / 1000),
-      providers: PROVIDER_DEFS.map((def) =>
+      providers: [plus, ...PROVIDER_DEFS.map((def) =>
         baseProvider(def, { status: 'config-error', message: '密钥读取失败或格式错误', updatedAt: generatedAt }),
-      ),
+      )],
     };
   }
 
   const providers = await collectProviders({
+    readLimits,
     fetch: (...args) => fetch(...args),
     keys,
     nowMs: Date.now(),
@@ -109,7 +104,7 @@ function corsHeaders(env, request) {
 }
 
 function jsonResponse(payload, env, request, status = 200) {
-  // 允许 Cloudflare 边缘缓存一小会儿：国内用户不必每次都等 Worker 回源六家上游。
+  // 允许 Cloudflare 边缘缓存一小会儿：国内用户不必每次都等 Worker 回源各平台。
   // force=1（手动刷新）显式绕过；契约里的 cacheSeconds 就是这份 TTL。
   const ttl = Number(payload && payload.cacheSeconds) > 0 ? Math.round(Number(payload.cacheSeconds)) : 30;
   const force = (() => {

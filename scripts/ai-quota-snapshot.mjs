@@ -4,7 +4,7 @@
  * ----------------------------------------------------------------------------
  * 为什么需要它：页面本身是静态站（GitHub Pages），额度数据要等浏览器打到
  * Cloudflare Worker 才回来。国内直连 workers.dev 经常 3–15s 甚至直接卡死，
- * 于是「打开页面 → 六张卡全是骨架 → 等十几秒」就是现在这副样子。
+ * 于是「打开页面 → 所有卡片全是骨架 → 等十几秒」就是现在这副样子。
  *
  * 做法：构建时在 CI 里先抓一份，写进 public/quota/snapshot.json；
  *      页面构建时把这份 JSON 内联进 HTML（见 src/pages/ai-quota.astro），
@@ -12,11 +12,12 @@
  *
  * 纪律：
  *   · 抓不到就沿用旧快照、退出码 0 —— 构建绝不能因为 API 抽风而失败；
- *   · 只做原样搬运，不改字段、不补 0，契约（docs/ai-quota-contract.md）说了算；
+ *   · 只保留仍在展示的服务，不改字段、不补 0，契约（docs/ai-quota-contract.md）说了算；
  *   · 快照带 savedAt，前端据此标注「快照 · 时间」，不会冒充实时数据。
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import quota from '../src/data/ai-quota.json' with { type: 'json' };
 
 const OUT_FILE = resolve('public/quota/snapshot.json');
 const TIMEOUT_MS = 12_000;
@@ -64,7 +65,7 @@ for (const url of CANDIDATES) {
   try {
     const payload = await grab(url);
     fresh = { savedAt: new Date().toISOString(), endpoint: url, payload };
-    console.log(`[ai-quota] 快照已更新：${payload.providers.length} 个服务 ← ${url}`);
+    console.log(`[ai-quota] 已获取快照 ← ${url}`);
     break;
   } catch (error) {
     console.warn(`[ai-quota] 抓取失败 ${url}：${error instanceof Error ? error.message : error}`);
@@ -78,9 +79,11 @@ if (!fresh) {
       ? '[ai-quota] 本轮抓取全部失败，沿用上一份快照，构建继续'
       : '[ai-quota] 没有历史快照，页面将退化为纯骨架（仍然构建通过）',
   );
-  process.exit(0);
+  if (!Array.isArray(previous?.payload?.providers)) process.exit(0);
+  fresh = previous;
 }
 
+fresh.payload.providers = fresh.payload.providers.filter(p => Object.hasOwn(quota.providers, p?.id));
 await mkdir(dirname(OUT_FILE), { recursive: true });
 await writeFile(OUT_FILE, `${JSON.stringify(fresh)}\n`, 'utf8');
 console.log(`[ai-quota] 写入 ${OUT_FILE}`);

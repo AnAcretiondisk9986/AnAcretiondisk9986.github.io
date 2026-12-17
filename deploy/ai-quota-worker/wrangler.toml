@@ -5,7 +5,7 @@
 #   npx wrangler secret put AI_QUOTA_KEYS_JSON --config deploy/ai-quota-worker/wrangler.toml
 #   npx wrangler deploy --config deploy/ai-quota-worker/wrangler.toml
 #
-# 密钥内容与项目根 .ai-quota.keys.json 相同（整份 JSON 粘进去，一次写全部六个服务）。
+# 密钥内容与项目根 .ai-quota.keys.json 相同（整份 JSON 粘进去，一次写各平台密钥）。
 name = "ai-quota"
 main = "../../scripts/ai-quota-worker.js"
 compatibility_date = "2026-01-01"
@@ -25,3 +25,7 @@ ALLOWED_ORIGIN = "https://blog.acretiondisk.top,http://127.0.0.1:4321"
 #
 # 另外建议给 Worker 单独挂一个自定义域名，便于 CDN/EdgeOne 以域名形式回源：
 # routes = [{ pattern = "api.acretiondisk.top/*", zone_name = "acretiondisk.top" }]
+
+[[kv_namespaces]]
+binding = "QUOTA_KV"
+id = "2942bfade4a9458bb0fb79b261e305fe"

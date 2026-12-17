@@ -7,9 +7,9 @@
  *   · 渲染只用 textContent / DOM API，上游字符串永远不进 innerHTML。
  *
  * 行为：
- *   1. 首次进入先读 sessionStorage['ai-quota:v1']（20s 内直接渲染），随后无条件回源；
+ *   1. 首次进入先读 sessionStorage['ai-quota:v2']（20s 内直接渲染），随后无条件回源；
  *   2. 每 pollSeconds 轮询；标签页隐藏时停表，回到前台立刻补一次；
- *   3. 手动刷新走 ?force=1，同一秒内重复点击只发一次；单次请求 12s 超时；
+ *   3. 手动刷新走 ?force=1，同一秒内重复点击只发一次；本地预留 CLI 启动时间；
  *   4. 倒计时（窗口重置 / 下次刷新）每秒走一格，重置时刻超过 24h 改显日期。
  *
  * 与 Astro View Transitions 的约定：
@@ -20,7 +20,7 @@
 
 /* ───────────────────────── 契约类型（只做注解，不引入额外构建步骤） ───────────────────────── */
 
-type ProviderStatus = 'ok' | 'missing-key' | 'auth' | 'network' | 'timeout' | 'upstream' | 'config-error';
+type ProviderStatus = 'ok' | 'unavailable' | 'missing-key' | 'auth' | 'network' | 'timeout' | 'upstream' | 'config-error';
 
 /** 卡片可呈现的状态：契约状态 + 本页自用的 loading / absent / offline */
 type CardState = ProviderStatus | 'loading' | 'absent' | 'offline';
@@ -42,37 +42,8 @@ interface QuotaWindow {
   status?: string | null;
 }
 
-interface TokenCounts {
-  input?: number | null;
-  output?: number | null;
-  cacheRead?: number | null;
-  total?: number | null;
-}
-
 interface UsageShape {
-  todayRequests?: number | null;
   todayCost?: number | null;
-  totalCost?: number | null;
-  isValid?: boolean | null;
-  mode?: string | null;
-  /** 云渡 / ToolCode 的 /v1/usage 直接给了今日 token 口径 */
-  todayTokens?: TokenCounts | null;
-  totalTokens?: number | null;
-  totalRequests?: number | null;
-}
-
-interface ProviderAccount {
-  label?: string | null;
-  used?: number | null;
-  unlimited?: boolean | null;
-  remaining?: number | null;
-  error?: string | null;
-}
-
-interface SeriesPoint {
-  date?: string | null;
-  cost?: number | null;
-  requests?: number | null;
 }
 
 interface ProviderShape {
@@ -87,9 +58,6 @@ interface ProviderShape {
   quota?: QuotaShape | null;
   windows?: QuotaWindow[] | null;
   usage?: UsageShape | null;
-  series?: SeriesPoint[] | null;
-  /** new-api 这类按令牌记账的上游：一个服务多把 key 各算各的 */
-  accounts?: ProviderAccount[] | null;
   meta?: Record<string, unknown> | null;
 }
 
@@ -121,10 +89,10 @@ interface Runtime {
 
 /* ───────────────────────── 常量与格式化器 ───────────────────────── */
 
-const CACHE_KEY = 'ai-quota:v1';
+const CACHE_KEY = 'ai-quota:v2';
 const CACHE_TTL_MS = 20_000;
 /** 跨会话长缓存：弱网下先把上一次的读数铺出来，再后台回源 */
-const PERSIST_KEY = 'ai-quota:persist:v1';
+const PERSIST_KEY = 'ai-quota:persist:v2';
 const PERSIST_TTL_MS = 7 * 86_400_000;
 /** 首屏还没有任何内容时的耐心：4.5s 内没回就先把骨架换成「未连接」，别让用户干等 */
 const FIRST_PAINT_TIMEOUT_MS = 4_500;
@@ -132,7 +100,6 @@ const REQUEST_TIMEOUT_MS = 8_000;
 /** 连续失败后的退避上限：最多 5 分钟试一次 */
 const MAX_BACKOFF_MS = 300_000;
 const DAY_MS = 86_400_000;
-const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /** 金额：USD 用 en-US（$8.05），CNY 用 zh-CN（¥13.16），其余币种退化为「数字 + 代码」 */
 const moneyFormatters: Record<string, Intl.NumberFormat> = {
@@ -149,7 +116,6 @@ const moneyFormatters: Record<string, Intl.NumberFormat> = {
     maximumFractionDigits: 2,
   }),
 };
-const numberFormatter = new Intl.NumberFormat('zh-CN');
 const percentFormatter = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const clockFormatter = new Intl.DateTimeFormat('zh-CN', {
   hour: '2-digit',
@@ -205,7 +171,7 @@ const STATE_COPY: Record<string, { chip: string; title: string; note: string }> 
   'config-error': {
     chip: '配置有误',
     title: '查询配置有误',
-    note: '服务端这一项配置不完整（例如缺 userId 或 access token），补齐后重启查询服务即可。',
+    note: '服务端这一项配置不完整，补齐后重启查询服务即可。',
   },
   absent: {
     chip: '未返回',
@@ -246,10 +212,6 @@ function formatMoney(value: number | null | undefined, currency: string | null |
   if (formatter) return formatter.format(value);
   const plain = numberFormatter.format(value);
   return currency ? `${plain} ${currency}` : plain;
-}
-
-function formatCount(value: number | null | undefined): string {
-  return isNumber(value) ? numberFormatter.format(value) : '—';
 }
 
 /** token 量级：卡片上只要可比的粗读数，精确值让上游页面去查 */
@@ -416,12 +378,13 @@ async function request(endpoint: string, force: boolean, timeoutMs: number): Pro
 
     const data = (await response.json()) as QuotaPayload;
     if (!data || typeof data !== 'object' || !Array.isArray(data.providers)) return { kind: 'offline' };
-    // 契约：服务端读不到密钥文件时 ok:false。实现有两种形状——空 providers，或六个 provider
-    // 全部 config-error；两者都归到整页的「读不到密钥」提示，免得六张卡片各说一遍同一件事。
+    // 旧 Worker 可能仍返回已下线的项目，写缓存前只保留当前卡片。
+    const ids = new Set(Array.from(document.querySelectorAll<HTMLElement>('[data-aq-card]'), card => card.dataset.provider));
+    data.providers = data.providers.filter(p => p?.id && ids.has(p.id));
     const keysUnreadable =
       data.ok === false &&
       (data.providers.length === 0 ||
-        data.providers.every((item) => item && (item as { status?: string }).status === 'config-error'));
+        data.providers.every((item) => item.status === 'config-error' || item.status === 'unavailable'));
     if (keysUnreadable) return { kind: 'empty', payload: data };
     return { kind: 'ok', payload: data };
   } catch {
@@ -444,7 +407,9 @@ async function refresh(force: boolean): Promise<void> {
   let outcome = await request(
     state.endpoint,
     force,
-    firstPaint ? FIRST_PAINT_TIMEOUT_MS : REQUEST_TIMEOUT_MS,
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+      ? 14_000
+      : firstPaint ? FIRST_PAINT_TIMEOUT_MS : REQUEST_TIMEOUT_MS,
   );
 
   // 主端点（本站 /api/ai-quota）挂了再退回 workers.dev：同源 404 只要几十毫秒，
@@ -526,8 +491,21 @@ function tick(): void {
   const now = Date.now();
 
   state.root.querySelectorAll<HTMLElement>('[data-countdown]').forEach((node) => {
-    node.textContent = formatCountdown(node.dataset.countdown, now);
+    const reset = node.dataset.countdown;
+    node.textContent = formatCountdown(reset, now);
+    if (reset && Date.parse(reset) <= now && node.closest('[data-provider="chatgpt-plus"]')) {
+      const row = node.closest('.aq-window');
+      if (row) {
+        delete node.dataset.countdown;
+        const value = row.querySelector('.aq-window__pct');
+        if (value) value.textContent = '待同步';
+        row.querySelector('.aq-window__rail')?.remove();
+      }
+    }
   });
+
+  const plus = qs<HTMLElement>(state.root, '[data-provider="chatgpt-plus"][data-state="ok"]');
+  if (plus && now - Number(plus.dataset.updated) > 15 * 60_000) setChip(plus, '上次同步');
 
   // 参考线随时间自己往前爬，不用等下一次请求
   paintReference(state.root, now);
@@ -592,7 +570,6 @@ function clearDynamic(card: HTMLElement): void {
   const windows = qs<HTMLElement>(card, '[data-aq-windows]');
   const kv = qs<HTMLElement>(card, '[data-aq-kv]');
   const split = qs<HTMLElement>(card, '[data-aq-split]');
-  const chart = qs<HTMLElement>(card, '[data-aq-chart]');
   const panel = qs<HTMLElement>(card, '[data-aq-panel]');
   const skeleton = qs<HTMLElement>(card, '[data-aq-skeleton]');
   const time = qs<HTMLElement>(card, '[data-aq-time]');
@@ -617,11 +594,6 @@ function clearDynamic(card: HTMLElement): void {
     split.replaceChildren();
     split.hidden = true;
   }
-  if (chart) {
-    const lines = qs<SVGGElement>(chart, '[data-aq-chart-lines]');
-    if (lines) lines.replaceChildren();
-    chart.hidden = true;
-  }
   if (panel) {
     panel.hidden = true;
     const title = qs<HTMLElement>(panel, '[data-aq-panel-title]');
@@ -644,7 +616,9 @@ function renderUnavailable(card: HTMLElement, state: CardState, provider: Provid
   card.setAttribute('aria-busy', 'false');
   clearDynamic(card);
 
-  const copy = STATE_COPY[state] || STATE_COPY.upstream;
+  const copy = card.dataset.provider === 'chatgpt-plus'
+    ? { chip: '待同步', title: '暂未取得 Codex 额度', note: '下次同步后自动更新，也可以在官方用量页查看。' }
+    : STATE_COPY[state] || STATE_COPY.upstream;
   setChip(card, copy.chip);
 
   const amountWrap = qs<HTMLElement>(card, '[data-aq-amount-wrap]');
@@ -656,7 +630,7 @@ function renderUnavailable(card: HTMLElement, state: CardState, provider: Provid
     const title = qs<HTMLElement>(panel, '[data-aq-panel-title]');
     const note = qs<HTMLElement>(panel, '[data-aq-panel-note]');
     if (title) title.textContent = copy.title;
-    if (note) note.textContent = provider?.message ? `${copy.note}（上游说明：${provider.message}）` : copy.note;
+    if (note) note.textContent = provider?.message && state !== 'unavailable' ? `${copy.note}（上游说明：${provider.message}）` : copy.note;
   }
 
   const time = qs<HTMLElement>(card, '[data-aq-time]');
@@ -701,8 +675,11 @@ function renderWindows(card: HTMLElement, windows: QuotaWindow[] | null | undefi
     const row = make('div', 'aq-window');
 
     const head = make('div', 'aq-window__head');
-    head.append(make('span', 'aq-window__label', item.label || item.key || '窗口'));
-    const percent = clampPercent(item.percent);
+    const remaining = card.dataset.provider === 'chatgpt-plus';
+    const label = item.label || item.key || '窗口';
+    head.append(make('span', 'aq-window__label', label + (remaining ? '剩余' : '已用')));
+    const used = clampPercent(item.percent);
+    const percent = remaining && used !== null ? 100 - used : used;
     head.append(make('b', 'aq-window__pct', percent === null ? '—' : percentFormatter.format(percent / 100)));
     row.append(head);
 
@@ -717,7 +694,7 @@ function renderWindows(card: HTMLElement, windows: QuotaWindow[] | null | undefi
       fill.style.transform = 'scaleX(0)';
     } else {
       fill.style.transform = `scaleX(${percent / 100})`;
-      if (percent >= 85) fill.dataset.level = 'high';
+      if (used !== null && used >= 85) fill.dataset.level = 'high';
     }
     track.append(fill);
     rail.append(track);
@@ -737,7 +714,10 @@ function renderWindows(card: HTMLElement, windows: QuotaWindow[] | null | undefi
     const meta = make('p', 'aq-window__meta');
     meta.append(make('span', undefined, '重置'));
     const countdown = make('b', 'aq-window__countdown', formatCountdown(item.resetsAt, Date.now()));
-    if (item.resetsAt) countdown.dataset.countdown = item.resetsAt;
+    if (item.resetsAt && Number.isFinite(Date.parse(item.resetsAt))) {
+      countdown.dataset.countdown = item.resetsAt;
+      countdown.title = dateFormatter.format(new Date(item.resetsAt));
+    }
     meta.append(countdown);
     if (ref !== null) {
       const refLabel = make('span', 'aq-window__ref');
@@ -789,79 +769,6 @@ function renderSplit(card: HTMLElement, rows: Array<[string, string]>): void {
   host.hidden = false;
 }
 
-/** 近 14 天迷你折线：一条 polyline 对应一段连续有值的日子，缺口不连线 */
-function renderSeries(card: HTMLElement, provider: ProviderShape): void {
-  const figure = qs<HTMLElement>(card, '[data-aq-chart]');
-  const lines = qs<SVGGElement>(card, '[data-aq-chart-lines]');
-  const caption = qs<HTMLElement>(card, '[data-aq-chart-cap]');
-  if (!figure || !lines) return;
-
-  const raw = Array.isArray(provider.series) ? provider.series.filter((p) => p && typeof p.date === 'string') : [];
-  const points = raw
-    .slice()
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
-    .slice(-14);
-
-  const costs = points.map((point) => (isNumber(point.cost) ? point.cost : null));
-  const requests = points.map((point) => (isNumber(point.requests) ? point.requests : null));
-  const useCost = costs.some((value) => value !== null);
-  const values = useCost ? costs : requests;
-
-  if (points.length < 2 || !values.some((value) => value !== null)) {
-    figure.hidden = true;
-    return;
-  }
-
-  const max = values.reduce<number>((acc, value) => (value !== null && value > acc ? value : acc), 0);
-  const scale = max > 0 ? max : 1;
-  const width = 100;
-  const baseline = 31;
-  const height = 29;
-  const step = points.length > 1 ? width / (points.length - 1) : width;
-  const xOf = (index: number) => (points.length > 1 ? index * step : width / 2);
-  const yOf = (value: number) => baseline - (value / scale) * height;
-
-  lines.replaceChildren();
-  let run: string[] = [];
-  const flush = () => {
-    if (run.length < 2) {
-      run = [];
-      return;
-    }
-    const polyline = document.createElementNS(SVG_NS, 'polyline');
-    polyline.setAttribute('class', useCost ? 'aq-chart__line' : 'aq-chart__line aq-chart__line--requests');
-    polyline.setAttribute('points', run.join(' '));
-    polyline.setAttribute('vector-effect', 'non-scaling-stroke');
-    lines.append(polyline);
-    run = [];
-  };
-  values.forEach((value, index) => {
-    if (value === null) {
-      flush();
-      return;
-    }
-    run.push(`${xOf(index).toFixed(2)},${yOf(value).toFixed(2)}`);
-  });
-  flush();
-
-  const total = values.reduce<number>((acc, value) => (value !== null ? acc + value : acc), 0);
-  if (caption) {
-    caption.textContent = useCost
-      ? `近 14 天花费 · 共 ${formatMoney(total, provider.currency ?? null)}`
-      : `近 14 天请求 · 共 ${formatCount(total)} 次`;
-  }
-  const svg = qs<SVGSVGElement>(figure, 'svg');
-  if (svg) {
-    svg.setAttribute(
-      'aria-label',
-      useCost
-        ? `近 ${points.length} 天花费折线，合计 ${formatMoney(total, provider.currency ?? null)}`
-        : `近 ${points.length} 天请求折线，合计 ${formatCount(total)} 次`,
-    );
-  }
-  figure.hidden = false;
-}
-
 function renderProvider(card: HTMLElement, provider: ProviderShape | null): void {
   if (!provider) {
     renderUnavailable(card, 'absent', null);
@@ -870,7 +777,7 @@ function renderProvider(card: HTMLElement, provider: ProviderShape | null): void
 
   const status = (provider.status || 'upstream') as CardState;
   if (status !== 'ok') {
-    renderUnavailable(card, status in STATE_COPY ? status : 'upstream', provider);
+    renderUnavailable(card, status === 'unavailable' || status in STATE_COPY ? status : 'upstream', provider);
     return;
   }
 
@@ -902,12 +809,6 @@ function renderProvider(card: HTMLElement, provider: ProviderShape | null): void
     else if (isNumber(quota?.remaining)) subText = `剩余 ${formatMoney(quota.remaining, currency)}`;
   } else {
     amountText = formatMoney(provider.balance ?? null, currency);
-    // 余额之上再给一句已用：面板额度能读到时（TaffCloud），两个数合起来才是充值总额
-    if (isNumber(quota?.used) && quota?.unlimited !== true) {
-      subText = `已用 ${formatMoney(quota.used, currency)}`;
-    } else if (isNumber(quota?.remaining) && quota.remaining !== provider.balance) {
-      subText = `剩余 ${formatMoney(quota.remaining, currency)}`;
-    }
   }
 
   if (amount) {
@@ -933,29 +834,6 @@ function renderProvider(card: HTMLElement, provider: ProviderShape | null): void
   const kvRows: Array<[string, string]> = [];
   if (usage) {
     if (isNumber(usage.todayCost)) kvRows.push(['今日花费', formatMoney(usage.todayCost, currency)]);
-    if (isNumber(usage.todayRequests)) kvRows.push(['今日请求', `${formatCount(usage.todayRequests)} 次`]);
-    // 只有云渡 / ToolCode 这一路网关会在 /v1/usage 里带 token 口径（含缓存命中）
-    const tokens = usage.todayTokens;
-    if (tokens && isNumber(tokens.total) && tokens.total > 0) {
-      if (isNumber(tokens.total)) kvRows.push(['今日 Token', formatTokens(tokens.total)]);
-      const parts: string[] = [];
-      if (isNumber(tokens.input)) parts.push(`入 ${formatTokens(tokens.input)}`);
-      if (isNumber(tokens.output)) parts.push(`出 ${formatTokens(tokens.output)}`);
-      if (isNumber(tokens.cacheRead)) parts.push(`缓存 ${formatTokens(tokens.cacheRead)}`);
-      if (parts.length) kvRows.push(['拆分', parts.join(' · ')]);
-    }
-    if (isNumber(usage.totalRequests)) kvRows.push(['请求总数', `${formatCount(usage.totalRequests)} 次`]);
-    if (isNumber(usage.totalCost) && group !== 'platform' && !(Array.isArray(provider.accounts) && provider.accounts.length > 1)) {
-      kvRows.push(['累计花费', formatMoney(usage.totalCost, currency)]);
-    }
-    // 按令牌记账的上游（TaffCloud）：一把 key 一行，合计已在上面
-    const accounts = Array.isArray(provider.accounts) ? provider.accounts : [];
-    for (const account of accounts) {
-      if (!account) continue;
-      const label = `令牌 ${account.label || '—'}`;
-      if (isNumber(account.used)) kvRows.push([label, formatMoney(account.used, currency)]);
-      else if (account.error) kvRows.push([label, '读取失败']);
-    }
   }
   renderKv(card, kvRows);
 
@@ -976,11 +854,14 @@ function renderProvider(card: HTMLElement, provider: ProviderShape | null): void
   }
   renderSplit(card, splitRows);
 
-  /* — 近 14 天折线（只有中转站卡片带图） — */
-  if (group === 'relay') renderSeries(card, provider);
-
   const time = qs<HTMLElement>(card, '[data-aq-time]');
-  if (time) time.textContent = formatClock(provider.updatedAt ?? null);
+  if (card.dataset.provider === 'chatgpt-plus' && provider.updatedAt) {
+    const updated = Date.parse(provider.updatedAt);
+    card.dataset.updated = String(updated);
+    if (time && Number.isFinite(updated)) time.textContent = '同步于 ' + dateFormatter.format(new Date(updated));
+  } else if (time) {
+    time.textContent = formatClock(provider.updatedAt ?? null);
+  }
 }
 
 /* ───────────────────────── 渲染：整页 ───────────────────────── */
@@ -1098,6 +979,10 @@ function init(): void {
 
   // 三档铺屏，全部零网络：会话缓存（20s）> localStorage 长缓存（7 天）> 构建期快照。
   // 取「更新的一份」，标注来源，随后无条件回源覆盖。
+  try {
+    sessionStorage.removeItem('ai-quota:v1');
+    localStorage.removeItem('ai-quota:persist:v1');
+  } catch { /* 禁用存储时仍然正常回源 */ }
   const local = readCache() ?? readPersist();
   const boot = newerOf(local, readSnapshot(root));
   if (boot) {

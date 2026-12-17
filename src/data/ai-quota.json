@@ -2,28 +2,18 @@
   "endpoint": "/api/ai-quota",
   "fallbackEndpoint": "https://ai-quota.anacretiondisk.workers.dev/api/ai-quota",
   "title": "额度",
-  "subtitle": "AI 订阅配额、中转余额与开放平台账户，一次读完。",
+  "subtitle": "AI 订阅剩余额度与开放平台余额",
   "pollSeconds": 60,
   "providers": {
+    "chatgpt-plus": {
+      "label": "ChatGPT Plus",
+      "home": "https://chatgpt.com/codex/settings/usage",
+      "note": "仅显示 Codex 订阅额度。"
+    },
     "opencode-go": {
       "label": "OpenCode GO",
       "home": "https://opencode.ai/console",
-      "note": "订阅制额度，按滚动 5 小时 / 每周 / 每月三个窗口计算余量；竖线＝按时间匀速用完的参考值。"
-    },
-    "yundu": {
-      "label": "云渡",
-      "home": "https://gd.yundu.lol",
-      "note": "OpenAI 兼容中转，余额按美元记账。"
-    },
-    "toolcode": {
-      "label": "ToolCode",
-      "home": "https://toolcode.cc",
-      "note": "主站 toolcode.cc，读不到时服务端回落到 toolcode.top。"
-    },
-    "taffcloud": {
-      "label": "TaffCloud",
-      "home": "",
-      "note": "面板登录态读账号余额，API 令牌读各自累计用量；两者都来自站点接口，口径互相印证。"
+      "note": "显示滚动 5 小时、每周和每月的已用比例。竖线标记当前时间对应的匀速用量。"
     },
     "deepseek": {
       "label": "DeepSeek",
@@ -38,7 +28,7 @@
     "google-ai-pro": {
       "label": "Google AI Pro",
       "home": "https://aistudio.google.com",
-      "note": "含 Antigravity（5h / 周额度，CLI 可用 /usage）、Gemini 网页端与 AI Studio；官方未开放可供服务端免登录轮询的公开额度 API，仅作只读登记，不显示占位假数字。",
+      "note": "包含 Antigravity 和 Gemini。请在官方客户端查看剩余额度，Antigravity CLI 可用 /usage 查询。",
       "links": [
         {
           "label": "AI Studio",
@@ -56,7 +46,7 @@
     }
   },
   "reads": {
-    "caption": "各家接口能读到什么：额度/余额、今日花费、今日 Token、明细，都是服务端实际取回的字段，页面没有补算。",
+    "caption": "ChatGPT Plus 仅显示 Codex 剩余额度，按 100% 减去已用比例计算。聊天消息次数与 API 账户余额另计。",
     "columns": [
       "额度",
       "今日花费",
@@ -65,39 +55,21 @@
     ],
     "rows": [
       {
+        "id": "chatgpt-plus",
+        "cells": [
+          "Codex 剩余百分比",
+          "—",
+          "—",
+          "各窗口重置时间"
+        ]
+      },
+      {
         "id": "opencode-go",
         "cells": [
-          "三窗口百分比",
+          "三窗口已用百分比",
           "—",
           "—",
           "重置时间"
-        ]
-      },
-      {
-        "id": "yundu",
-        "cells": [
-          "钱包余额",
-          "✓",
-          "✓ 含缓存",
-          "按模型"
-        ]
-      },
-      {
-        "id": "toolcode",
-        "cells": [
-          "钱包余额",
-          "✓",
-          "✓ 含缓存",
-          "按模型"
-        ]
-      },
-      {
-        "id": "taffcloud",
-        "cells": [
-          "不限 + 本月已用",
-          "—",
-          "—",
-          "—"
         ]
       },
       {

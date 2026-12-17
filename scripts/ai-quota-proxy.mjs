@@ -11,15 +11,16 @@
 //   node scripts/ai-quota-proxy.mjs --json     # 只输出 JSON
 //   node scripts/ai-quota-proxy.mjs --json --force
 
+import { readCodexLimits } from './ai-quota-codex.mjs';
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   baseProvider,
+  codexProvider,
   collectProviders,
   PROVIDER_DEFS,
-  TOOLCODE_RETRY_DELAY_MS,
   UPSTREAM_TIMEOUT_MS,
 } from './ai-quota-core.mjs';
 
@@ -36,12 +37,12 @@ function clonePayload(payload) {
 
 export function createQuotaService(options = {}) {
   const {
+    readLimits = readCodexLimits,
     keysFile,
     fetchImpl,
     now = () => Date.now(),
     ttlMs = DEFAULT_TTL_MS,
     env = process.env,
-    retryDelayMs = TOOLCODE_RETRY_DELAY_MS,
     timeoutMs = UPSTREAM_TIMEOUT_MS,
   } = options;
 
@@ -76,22 +77,23 @@ export function createQuotaService(options = {}) {
     try {
       keys = await readKeys();
     } catch {
-      // 密钥文件读不到 / 不是合法 JSON：全部 provider 标 config-error，envelope ok:false
+      // Codex 登录独立于各平台密钥。
+      const plus = await codexProvider(readLimits, at);
       return {
-        ok: false,
+        ok: plus.status === 'ok',
         generatedAt,
         cacheSeconds: Math.round(cacheTtlMs / 1000),
-        providers: PROVIDER_DEFS.map((def) =>
+        providers: [plus, ...PROVIDER_DEFS.map((def) =>
           baseProvider(def, { status: 'config-error', message: '密钥文件读取失败或格式错误', updatedAt: generatedAt }),
-        ),
+        )],
       };
     }
 
     const providers = await collectProviders({
+      readLimits,
       fetch: fetchFn,
       keys,
       timeoutMs,
-      retryDelayMs,
       nowMs: at,
       uuid: () => randomUUID(),
     });
@@ -109,13 +111,13 @@ export function createQuotaService(options = {}) {
     if (!force && cacheTtlMs > 0 && cache && at - cache.at < cacheTtlMs) {
       return clonePayload(cache.payload);
     }
-    if (!force && inflight) return clonePayload(await inflight);
+    if (inflight) return clonePayload(await inflight);
 
     const task = collect();
     inflight = task;
     try {
       const payload = await task;
-      // 只有真正读到密钥（ok:true）才缓存：密钥文件修好后不必等缓存过期
+      // 所有取数渠道都没有配置时不缓存，修好后立即生效
       if (payload.ok && cacheTtlMs > 0) cache = { at: nowMs(), payload };
       return clonePayload(payload);
     } finally {
