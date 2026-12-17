@@ -11,18 +11,13 @@
 //   node scripts/ai-quota-proxy.mjs --json     # 只输出 JSON
 //   node scripts/ai-quota-proxy.mjs --json --force
 
+import { readAntigravityLimits } from './ai-quota-antigravity.mjs';
 import { readCodexLimits } from './ai-quota-codex.mjs';
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import {
-  baseProvider,
-  codexProvider,
-  collectProviders,
-  PROVIDER_DEFS,
-  UPSTREAM_TIMEOUT_MS,
-} from './ai-quota-core.mjs';
+import { collectProviders, UPSTREAM_TIMEOUT_MS } from './ai-quota-core.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = resolve(__dirname, '..');
@@ -38,6 +33,7 @@ function clonePayload(payload) {
 export function createQuotaService(options = {}) {
   const {
     readLimits = readCodexLimits,
+    readGoogle = readAntigravityLimits,
     keysFile,
     fetchImpl,
     now = () => Date.now(),
@@ -77,20 +73,12 @@ export function createQuotaService(options = {}) {
     try {
       keys = await readKeys();
     } catch {
-      // Codex 登录独立于各平台密钥。
-      const plus = await codexProvider(readLimits, at);
-      return {
-        ok: plus.status === 'ok',
-        generatedAt,
-        cacheSeconds: Math.round(cacheTtlMs / 1000),
-        providers: [plus, ...PROVIDER_DEFS.map((def) =>
-          baseProvider(def, { status: 'config-error', message: '密钥文件读取失败或格式错误', updatedAt: generatedAt }),
-        )],
-      };
+      // CLI 登录独立于各平台密钥。
     }
 
     const providers = await collectProviders({
       readLimits,
+      readGoogle,
       fetch: fetchFn,
       keys,
       timeoutMs,
@@ -99,7 +87,7 @@ export function createQuotaService(options = {}) {
     });
 
     return {
-      ok: true,
+      ok: !!keys || providers.some(p => p.status === 'ok'),
       generatedAt,
       cacheSeconds: Math.round(cacheTtlMs / 1000),
       providers,

@@ -14,7 +14,7 @@
 // env.ALLOWED_ORIGIN 支持逗号分隔的多个来源（默认只放 https://blog.acretiondisk.top；
 // 本地联调时可追加 http://127.0.0.1:4321）。
 
-import { codexProvider, baseProvider, collectProviders, PROVIDER_DEFS } from './ai-quota-core.mjs';
+import { collectProviders } from './ai-quota-core.mjs';
 
 const DEFAULT_ALLOWED_ORIGIN = 'https://blog.acretiondisk.top';
 const DEFAULT_TTL_MS = 30_000;
@@ -46,26 +46,19 @@ async function collect(env) {
   try {
     keys = parseKeys(env);
   } catch {
-    const plus = await codexProvider(readLimits);
-    return {
-      ok: plus.status === 'ok',
-      generatedAt,
-      cacheSeconds: Math.round(DEFAULT_TTL_MS / 1000),
-      providers: [plus, ...PROVIDER_DEFS.map((def) =>
-        baseProvider(def, { status: 'config-error', message: '密钥读取失败或格式错误', updatedAt: generatedAt }),
-      )],
-    };
+    // 密钥损坏时仍可展示 KV 中的两份订阅额度。
   }
 
   const providers = await collectProviders({
     readLimits,
+    readGoogle: () => env.QUOTA_KV?.get('antigravity', 'json'),
     fetch: (...args) => fetch(...args),
     keys,
     nowMs: Date.now(),
     uuid: () => crypto.randomUUID(),
   });
 
-  return { ok: true, generatedAt, cacheSeconds: Math.round(DEFAULT_TTL_MS / 1000), providers };
+  return { ok: !!keys || providers.some(p => p.status === 'ok'), generatedAt, cacheSeconds: Math.round(DEFAULT_TTL_MS / 1000), providers };
 }
 
 async function readAll(env, { force = false } = {}) {

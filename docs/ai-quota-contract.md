@@ -12,7 +12,7 @@ GET /api/ai-quota?force=1    # 跳过缓存，强制回源
 
 响应为 JSON。本地返回 `Cache-Control: no-store`，Worker 可缓存 30 秒，强制刷新时跳过缓存。
 单项失败只影响该项。密钥文件损坏时，三个依赖密钥的平台均返回 `config-error`，
-ChatGPT Plus 仍然独立取数。此时如果 Codex 也不可用，顶层 `ok` 为 `false`。
+ChatGPT Plus 和 Google AI Pro 仍然独立取数。此时如果两项订阅均不可用，顶层 `ok` 为 `false`。
 
 ## 2. 响应
 
@@ -29,7 +29,7 @@ ChatGPT Plus 仍然独立取数。此时如果 Codex 也不可用，顶层 `ok` 
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `id` | `"chatgpt-plus"｜"opencode-go"｜"deepseek"｜"glm"` | 稳定标识 |
+| `id` | `"chatgpt-plus"｜"google-ai-pro"｜"opencode-go"｜"deepseek"｜"glm"` | 稳定标识 |
 | `label` | string | 展示名，如 `ChatGPT Plus` |
 | `group` | `"subscription"｜"platform"` | 页面分区 |
 | `status` | `"ok"｜"unavailable"｜"missing-key"｜"auth"｜"network"｜"timeout"｜"upstream"｜"config-error"` | 查询结果 |
@@ -38,7 +38,7 @@ ChatGPT Plus 仍然独立取数。此时如果 Codex 也不可用，顶层 `ok` 
 | `currency` | `"USD"｜"CNY"｜null` | 金额币种 |
 | `balance` | number \| null | 余额（原币种） |
 | `quota` | Quota \| null | 套餐/额度区间信息 |
-| `windows` | Window[] \| null | 订阅制窗口（Codex / OpenCode GO / GLM 计划） |
+| `windows` | Window[] \| null | 订阅制窗口（Codex / Antigravity / OpenCode GO / GLM 计划） |
 | `usage` | Usage \| null | 用量汇总 |
 | `series` | Point[] \| null | 保留字段，当前为 null |
 | `meta` | object | 各后端的补充事实（只放可公开展示的） |
@@ -78,6 +78,7 @@ type Usage = {
 | --- | --- | --- | --- |
 | `opencode-go` | `GET https://opencode.ai/zen/go/v1/usage` | `Authorization: Bearer <key>` + `x-opencode-session: <uuid>` | `usage.{rolling,weekly,monthly}.{status,percent,resetsAt}` → `windows` |
 | `chatgpt-plus` | 本地 Codex App Server 的 `account/rateLimits/read` 或 Worker KV | 本机 ChatGPT 登录 | `codex` 的 `primary`、`secondary` 窗口，保留已用百分比、周期与重置时刻 |
+| `google-ai-pro` | 本地 `agy usage --json` 或 Worker KV | 本机 Antigravity 登录 | Gemini、Claude / GPT 两组的 5 小时及每周额度和重置时刻 |
 | `deepseek` | `GET https://api.deepseek.com/user/balance` | `Bearer <sk>` | `balance_infos[0].{currency,total_balance,granted_balance,topped_up_balance}` |
 | `glm` | 余额 `GET https://open.bigmodel.cn/api/biz/account/query-customer-account-report`；资源包 `GET https://open.bigmodel.cn/api/biz/tokenAccounts/list/my`；计划用量 `GET https://open.bigmodel.cn/api/monitor/usage/quota/limit` | **裸 key**（不加 `Bearer`，中国站） | `data.availableBalance/rechargeAmount/giveAmount/totalSpendAmount/todaySpendAmount`；资源包 `rows[].tokenBalance`（只算未过期且 >0 的包）→ `meta.tokenBalanceTotal`；计划 `data.limits[]` → `windows` |
 
@@ -94,6 +95,13 @@ type Usage = {
 缺失的读数保持未知，超过重置时刻的比例失效。无有效窗口时显示待同步。
 保留实际采集时间 `updatedAt`，超过 15 分钟标为上次同步。
 此数据不包含 ChatGPT 网页聊天次数、API 余额、账号标识或登录令牌。
+
+### 3.2 Google AI Pro
+
+通过 [Antigravity CLI](https://antigravity.google/docs/cli/commands/usage/) 的 `agy usage --json` 读取
+`command.data.groups[].buckets`，仅接受 `gemini` 与 `3p` 两个模型组的 `5h` 和 `weekly` 窗口。
+把 `remaining_fraction` 转换为已用百分比，页面按剩余比例显示，精确到 0.1 个百分点。
+没有 `reset_time` 时省略倒计时。过期和延迟处理与 Codex 相同。Gemini 网页端与 AI Studio 用量另计。
 
 ## 4. 密钥文件
 
@@ -136,15 +144,16 @@ type Usage = {
 
 1. 本地运行 `npm run admin` 和 `npm run dev`，打开 `http://127.0.0.1:4321/ai-quota/`。
    也可用 `npm run quota:check` 查看 JSON。Codex CLI 需已用 ChatGPT 登录，可用 `CODEX_BIN` 指定可执行文件。
+   Antigravity CLI 需已登录且支持 `agy usage --json`，可用 `AGY_BIN` 指定可执行文件。
 2. 线上静态站由 GitHub Pages 构建。Worker 入口为 `scripts/ai-quota-worker.js`，
    配置见 `deploy/ai-quota-worker/wrangler.toml`。配置 `AI_QUOTA_KEYS_JSON` 时仅写入上面三个平台的密钥。
    绑定专用 KV 命名空间 `QUOTA_KV` 后，使用 `wrangler deploy --config deploy/ai-quota-worker/wrangler.toml` 部署。
-3. 在已登录 Codex 和 Wrangler 的电脑上运行
+3. 在已登录 Codex、Antigravity 和 Wrangler 的电脑上运行
    `node scripts/ai-quota-sync.mjs "<wrangler 安装目录>/bin/wrangler.js"`。
    Windows 计划任务 `Acretiondisk-Blog-Codex-Quota` 每 5 分钟执行一次。
-   仅写入 KV 的 `codex` 键，结构为 `{ updatedAt, windows: [{ minutes, used, reset }] }`，7 天过期。
+   分开写入 KV 的 `codex` 和 `antigravity` 键，均为 `{ updatedAt, windows: [{ minutes, used, reset }] }`，后者窗口另有 `model` 分组标识。两份数据均在 7 天后过期。
    同步失败不会覆盖上次数据。电脑休眠或退出登录期间不更新，恢复后下一次同步生效。
-4. Worker 只提供公开读数。页面的刷新按钮重新查询 Worker，无法唤醒本机或强制从 Codex 取数。
-   将登录信息留在运行 Codex 的设备上，禁止放入仓库、浏览器或 Worker 配置。
+4. Worker 只提供公开读数。页面的刷新按钮重新查询 Worker，无法唤醒本机或强制从本机取数。
+   将登录信息留在运行 CLI 的设备上，禁止放入仓库、浏览器或 Worker 配置。
 
 执行 `node --test scripts/ai-quota-proxy.test.mjs` 检查契约、过期处理和错误隔离。

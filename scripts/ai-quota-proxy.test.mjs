@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 
+import { parseAntigravityLimits } from './ai-quota-antigravity.mjs';
 import { createQuotaService } from './ai-quota-proxy.mjs';
 
-const EXPECTED_IDS = ['chatgpt-plus', 'opencode-go', 'deepseek', 'glm'];
+const EXPECTED_IDS = ['chatgpt-plus', 'opencode-go', 'deepseek', 'glm', 'google-ai-pro'];
 
 const KEYS = {
   'opencode-go': { apiKey: 'oc_sk_TEST_openode_0001' },
@@ -37,6 +38,22 @@ const readLimits = async () => ({
     { minutes: 10080, used: 70, reset: 1798109189 },
   ],
 });
+
+const agyDoc = {
+  status: 'SUCCESS', response: 'PRIVATE-GOOGLE',
+  command: { name: 'usage', data: { groups: [
+    { name: 'PRIVATE-NAME', buckets: [
+      { id: 'gemini-weekly', window: 'weekly', remaining_fraction: 0.62, reset_time: '2026-12-20T04:00:51Z' },
+      { id: 'gemini-5h', window: '5h', remaining_fraction: 0.72335, reset_time: '2026-12-17T15:55:07Z' },
+    ] },
+    { buckets: [
+      { id: '3p-weekly', window: 'weekly', remaining_fraction: 0 },
+      { id: '3p-5h', window: '5h', remaining_fraction: 1 },
+      { id: 'unknown-5h', window: '5h', remaining_fraction: 0.9 },
+    ] },
+  ] } },
+};
+const readGoogle = async () => ({ ...parseAntigravityLimits(agyDoc), updatedAt: '2026-12-17T11:00:00Z' });
 
 const DEEPSEEK_BODY = {
   is_available: true,
@@ -104,6 +121,7 @@ async function buildService({ rules = successRules(), keys = KEYS, ...options } 
     fetchImpl,
     env: {},
     readLimits,
+    readGoogle,
     now: () => Date.parse('2026-12-17T11:10:00Z'),
     ...options,
   });
@@ -244,7 +262,7 @@ test('密钥为空时优雅降级为 missing-key，且完全不发请求', async
   assert.equal(payload.ok, true);
   assert.equal(fetchImpl.calls.length, 0);
   assert.equal(payload.providers[0].status, 'ok');
-  for (const provider of payload.providers.slice(1)) {
+  for (const provider of payload.providers.slice(1, -1)) {
     assert.equal(provider.status, 'missing-key');
     assert.equal(provider.balance, null);
     assert.equal(provider.currency, null);
@@ -302,19 +320,19 @@ test('返回值与错误信息里都不出现密钥', async () => {
   }
 });
 
-test('密钥文件损坏且没有 Codex 读数时 ok:false', async () => {
+test('密钥文件损坏且没有订阅读数时 ok:false', async () => {
   tempDir = await mkdtemp(join(tmpdir(), 'ai-quota-proxy-'));
   const brokenFile = join(tempDir, 'keys.json');
   await writeFile(brokenFile, '{ this is not json', 'utf8');
   const fetchImpl = makeFetch([]);
-  const service = createQuotaService({ keysFile: brokenFile, fetchImpl, env: {}, readLimits: async () => null });
+  const service = createQuotaService({ keysFile: brokenFile, fetchImpl, env: {}, readLimits: async () => null, readGoogle: async () => null });
 
   const payload = await service.readAll();
   assert.equal(payload.ok, false);
   assert.equal(fetchImpl.calls.length, 0);
-  assert.equal(payload.providers.length, 4);
+  assert.equal(payload.providers.length, 5);
   assert.equal(payload.providers[0].status, 'unavailable');
-  for (const provider of payload.providers.slice(1)) {
+  for (const provider of payload.providers.slice(1, -1)) {
     assert.equal(provider.status, 'config-error');
     assert.ok(provider.message.includes('密钥文件'));
   }
@@ -338,6 +356,7 @@ test('过期窗口与空百分比不冒充剩余额度', async () => {
   assert.deepEqual(payload.providers[0].windows.map(w => w.label), ['每周']);
   const invalid = createQuotaService({
     keysFile: join(tempDir, 'absent.json'),
+    readGoogle,
     readLimits: async () => ({ updatedAt: new Date().toISOString(), windows: [{ minutes: 300, used: null }] }),
   });
   assert.equal((await invalid.readAll()).providers[0].status, 'unavailable');
@@ -347,6 +366,7 @@ test('Worker 仅从 KV 取订阅读数并过滤额外字段', async () => {
   const { default: worker } = await import('./ai-quota-worker.js');
   const res = await worker.fetch(new Request('https://example.org/api/ai-quota?force=1'), {
     QUOTA_KV: { get: async key => {
+      if (key === 'antigravity') return readGoogle();
       assert.equal(key, 'codex');
       return { ...await readLimits(), windows: [{ minutes: 300, used: 0, reset: Math.floor(Date.now() / 1000) + 1800 }] };
     } },
@@ -354,5 +374,28 @@ test('Worker 仅从 KV 取订阅读数并过滤额外字段', async () => {
   const data = await res.json();
   assert.deepEqual(data.providers.map(p => p.id), EXPECTED_IDS);
   assert.equal(data.providers[0].windows[0].percent, 0);
-  assert.doesNotMatch(JSON.stringify(data), /PRIVATE-ACCOUNT/);
+  assert.equal(providerOf(data, 'google-ai-pro').status, 'ok');
+  assert.doesNotMatch(JSON.stringify(data), /PRIVATE-/);
+});
+
+test('Antigravity 只发布四个已知窗口，区分已用与剩余，允许缺少重置时间', async () => {
+  const raw = await readGoogle();
+  assert.doesNotMatch(JSON.stringify(raw), /PRIVATE-|unknown/);
+  const { service } = await buildService();
+  const google = providerOf(await service.readAll(), 'google-ai-pro');
+  assert.deepEqual(google.windows.map(w => [w.label, w.percent]), [
+    ['Gemini · 5 小时', 27.7], ['Gemini · 每周', 38],
+    ['Claude / GPT · 5 小时', 0], ['Claude / GPT · 每周', 100],
+  ]);
+  assert.equal(google.windows[0].resetsAt, '2026-12-17T15:55:07.000Z');
+  assert.equal(google.windows[2].resetsAt, null);
+});
+
+test('Antigravity 查询失败或数据无效时不伪造余额，Codex 仍然更新', async () => {
+  assert.throws(() => parseAntigravityLimits({ ...agyDoc, status: 'ERROR' }));
+  const { service } = await buildService({ readGoogle: async () => { throw new Error('PRIVATE-AGY'); } });
+  const payload = await service.readAll();
+  assert.equal(providerOf(payload, 'chatgpt-plus').status, 'ok');
+  assert.equal(providerOf(payload, 'google-ai-pro').status, 'unavailable');
+  assert.doesNotMatch(JSON.stringify(payload), /PRIVATE-AGY/);
 });

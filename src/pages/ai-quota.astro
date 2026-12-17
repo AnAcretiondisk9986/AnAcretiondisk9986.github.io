@@ -2,7 +2,7 @@
 /**
  * 额度页 /ai-quota/ —— 与「首页 / 编目 / 图志 / 关于」并列的第五个导航项。
  *
- * 版式目标：桌面一屏看完（不滚动）。4 张卡按 2×2 平铺，页头压成一行，
+ * 版式目标：桌面一屏看完（不滚动）。Google 额度横跨两列，其余卡片成对平铺，页头压成一行，
  * 「可读口径」收进 <details>；窄屏才退回单列长页。
  *
  * 这一页只负责结构与取数入口，不持有任何密钥：
@@ -65,6 +65,7 @@ const snapshotJson = (() => {
 const flatCards = [
   { id: 'chatgpt-plus', group: 'subscription' },
   { id: 'opencode-go', group: 'subscription' },
+  { id: 'google-ai-pro', group: 'subscription' },
   { id: 'deepseek', group: 'platform' },
   { id: 'glm', group: 'platform' },
 ];
@@ -80,8 +81,7 @@ const hostOf = (url: string) => {
     return url.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   }
 };
-const readonlyProviderId = 'google-ai-pro';
-const readonlyLinks = metaMap[readonlyProviderId]?.links || [];
+const syncSources: Record<string, string> = { 'chatgpt-plus': 'Codex', 'google-ai-pro': 'Antigravity' };
 const amountLabel = (group: string) =>
   group === 'subscription' ? '总额度' : '可用余额';
 ---
@@ -107,7 +107,7 @@ const amountLabel = (group: string) =>
         <p class="aq-top__deck">
           {quota.subtitle}
           <span class="aq-top__sep" aria-hidden="true">/</span>
-          <span class="aq-top__timing">每 {pollSeconds} 秒刷新 · Codex 每 5 分钟同步</span>
+          <span class="aq-top__timing">每 {pollSeconds} 秒刷新 · Codex 与 Antigravity 每 5 分钟同步</span>
         </p>
       </div>
       <div class="aq-top__ctrl">
@@ -167,6 +167,7 @@ const amountLabel = (group: string) =>
             class:list={['aq-card', `aq-card--${group}`]}
             data-aq-card
             data-provider={id}
+            data-sync-source={syncSources[id]}
             data-group={group}
             data-state="loading"
             aria-busy="true"
@@ -174,7 +175,7 @@ const amountLabel = (group: string) =>
             <header class="aq-card__head">
               <h2 class="aq-card__label">
                 {labelOf(id)}
-                <span class="aq-card__group">{id === 'chatgpt-plus' ? 'Codex' : shortOf(group)}</span>
+                <span class="aq-card__group">{syncSources[id] || shortOf(group)}</span>
                 {id === 'opencode-go' && (
                   <a class="aq-card__jump" href="/ai-quota/pricing/">计价明细 →</a>
                 )}
@@ -213,7 +214,15 @@ const amountLabel = (group: string) =>
             <p class="aq-card__note" data-aq-note>{noteOf(id)}</p>
 
             <footer class="aq-card__foot">
-              {homeOf(id) ? (
+              {metaMap[id]?.links?.length ? (
+                <div class="aq-card__links">
+                  {metaMap[id].links?.map(link => (
+                    <a class="aq-card__home" href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}<Icon name="arrow-up-right" />
+                    </a>
+                  ))}
+                </div>
+              ) : homeOf(id) ? (
                 <a class="aq-card__home" href={homeOf(id)} target="_blank" rel="noopener noreferrer">
                   {id === 'chatgpt-plus' ? 'Codex 官方用量' : hostOf(homeOf(id))}
                   <Icon name="arrow-up-right" />
@@ -226,45 +235,6 @@ const amountLabel = (group: string) =>
           </article>
         ))
       }
-
-      {/* 只读说明卡：不挂 data-aq-card，避免被前端轮询脚本误判成 absent / offline */}
-      <article
-        class="aq-card aq-card--subscription aq-card--readonly"
-        data-provider={readonlyProviderId}
-        data-group="subscription"
-        data-state="readonly"
-      >
-        <header class="aq-card__head">
-          <h2 class="aq-card__label">
-            {labelOf(readonlyProviderId)}
-            <span class="aq-card__group">{shortOf('subscription')}</span>
-          </h2>
-          <span class="aq-card__chip">
-            <i class="aq-chip__dot" aria-hidden="true" />
-            <span>只读 · 无公开 API</span>
-          </span>
-        </header>
-
-        <div class="aq-readonly__body">
-          <div class="aq-card__main aq-readonly__main">
-            <span class="aq-card__amount-label">订阅状态</span>
-            <p class="aq-card__amount is-unlimited">已订阅 · 仅官方客户端可查</p>
-          </div>
-          <p class="aq-readonly__note">{noteOf(readonlyProviderId)}</p>
-        </div>
-
-        <footer class="aq-card__foot">
-          <div class="aq-readonly__links">
-            {readonlyLinks.map((link) => (
-              <a class="aq-card__home" href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label}
-                <Icon name="arrow-up-right" />
-              </a>
-            ))}
-          </div>
-          <span class="aq-card__time">不参与自动轮询</span>
-        </footer>
-      </article>
     </div>
 
     {/* 可读口径：一屏优先，默认收起；要看细节再展开 */}

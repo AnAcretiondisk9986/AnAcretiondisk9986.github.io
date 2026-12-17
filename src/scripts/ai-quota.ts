@@ -408,7 +408,7 @@ async function refresh(force: boolean): Promise<void> {
     state.endpoint,
     force,
     ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-      ? 14_000
+      ? 28_000
       : firstPaint ? FIRST_PAINT_TIMEOUT_MS : REQUEST_TIMEOUT_MS,
   );
 
@@ -493,7 +493,7 @@ function tick(): void {
   state.root.querySelectorAll<HTMLElement>('[data-countdown]').forEach((node) => {
     const reset = node.dataset.countdown;
     node.textContent = formatCountdown(reset, now);
-    if (reset && Date.parse(reset) <= now && node.closest('[data-provider="chatgpt-plus"]')) {
+    if (reset && Date.parse(reset) <= now && node.closest('[data-sync-source]')) {
       const row = node.closest('.aq-window');
       if (row) {
         delete node.dataset.countdown;
@@ -504,8 +504,9 @@ function tick(): void {
     }
   });
 
-  const plus = qs<HTMLElement>(state.root, '[data-provider="chatgpt-plus"][data-state="ok"]');
-  if (plus && now - Number(plus.dataset.updated) > 15 * 60_000) setChip(plus, '上次同步');
+  state.root.querySelectorAll<HTMLElement>('[data-sync-source][data-state="ok"]').forEach(card => {
+    if (now - Number(card.dataset.updated) > 15 * 60_000) setChip(card, '上次同步');
+  });
 
   // 参考线随时间自己往前爬，不用等下一次请求
   paintReference(state.root, now);
@@ -616,8 +617,8 @@ function renderUnavailable(card: HTMLElement, state: CardState, provider: Provid
   card.setAttribute('aria-busy', 'false');
   clearDynamic(card);
 
-  const copy = card.dataset.provider === 'chatgpt-plus'
-    ? { chip: '待同步', title: '暂未取得 Codex 额度', note: '下次同步后自动更新，也可以在官方用量页查看。' }
+  const copy = card.dataset.syncSource
+    ? { chip: '待同步', title: `暂未取得 ${card.dataset.syncSource} 额度`, note: '下次同步后自动更新。' }
     : STATE_COPY[state] || STATE_COPY.upstream;
   setChip(card, copy.chip);
 
@@ -675,7 +676,7 @@ function renderWindows(card: HTMLElement, windows: QuotaWindow[] | null | undefi
     const row = make('div', 'aq-window');
 
     const head = make('div', 'aq-window__head');
-    const remaining = card.dataset.provider === 'chatgpt-plus';
+    const remaining = card.dataset.syncSource;
     const label = item.label || item.key || '窗口';
     head.append(make('span', 'aq-window__label', label + (remaining ? '剩余' : '已用')));
     const used = clampPercent(item.percent);
@@ -728,7 +729,7 @@ function renderWindows(card: HTMLElement, windows: QuotaWindow[] | null | undefi
       if (percent !== null && percent > ref + 2) refLabel.dataset.pace = 'over';
       meta.append(make('span', 'aq-window__sep', '·'), refLabel);
     }
-    row.append(meta);
+    if (item.resetsAt || !remaining) row.append(meta);
 
     host.append(row);
   }
@@ -855,7 +856,7 @@ function renderProvider(card: HTMLElement, provider: ProviderShape | null): void
   renderSplit(card, splitRows);
 
   const time = qs<HTMLElement>(card, '[data-aq-time]');
-  if (card.dataset.provider === 'chatgpt-plus' && provider.updatedAt) {
+  if (card.dataset.syncSource && provider.updatedAt) {
     const updated = Date.parse(provider.updatedAt);
     card.dataset.updated = String(updated);
     if (time && Number.isFinite(updated)) time.textContent = '同步于 ' + dateFormatter.format(new Date(updated));

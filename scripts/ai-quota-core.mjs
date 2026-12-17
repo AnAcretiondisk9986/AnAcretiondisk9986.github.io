@@ -443,24 +443,33 @@ async function loadGlm(ctx, entry) {
 // 本地取数与 Worker 中的缓存共用同一份转换。只允许发布窗口读数。
 const PLUS = { id: 'chatgpt-plus', label: 'ChatGPT Plus', group: 'subscription' };
 
-export async function codexProvider(readLimits, nowMs = Date.now()) {
+const GOOGLE = { id: 'google-ai-pro', label: 'Google AI Pro', group: 'subscription' };
+
+async function subscriptionProvider(def, readLimits, nowMs) {
+  const google = def === GOOGLE;
   const snapshot = await Promise.resolve().then(readLimits).catch(() => null);
   const updated = Date.parse(snapshot?.updatedAt);
   const windows = [];
   if (Number.isFinite(updated) && Array.isArray(snapshot?.windows)) {
-    for (const w of snapshot.windows.slice(0, 2)) {
+    for (const w of snapshot.windows.slice(0, google ? 4 : 2)) {
       const mins = w?.minutes;
       if (!Number.isSafeInteger(mins) || mins <= 0 || !Number.isFinite(w.used)) continue;
+      if (google && (!['gemini', '3p'].includes(w.model) || ![300, 10080].includes(mins))) continue;
       const label = mins === 10080 ? '每周' : mins % 60 === 0 ? (mins / 60) + ' 小时' : mins + ' 分钟';
       const resetsAt = Number.isSafeInteger(w.reset) ? isoOrNull(w.reset) : null;
       if (resetsAt && Date.parse(resetsAt) <= nowMs) continue;
-      windows.push({ key: String(mins), label, percent: clampPercent(w.used), resetsAt });
+      const model = google ? (w.model === 'gemini' ? 'Gemini' : 'Claude / GPT') : '';
+      windows.push({
+        key: google ? w.model + '-' + mins : String(mins),
+        label: model ? model + ' · ' + label : label,
+        percent: clampPercent(w.used), resetsAt,
+      });
     }
   }
   if (!windows.length) {
-    return baseProvider(PLUS, { status: 'unavailable', message: '等待同步 Codex 额度', updatedAt: null });
+    return baseProvider(def, { status: 'unavailable', message: '等待同步订阅额度', updatedAt: null });
   }
-  return { ...baseProvider(PLUS, { updatedAt: new Date(updated).toISOString() }), windows };
+  return { ...baseProvider(def, { updatedAt: new Date(updated).toISOString() }), windows };
 }
 
 // ── 对外唯一入口 ────────────────────────────────────────────────────────────
@@ -472,6 +481,7 @@ export async function codexProvider(readLimits, nowMs = Date.now()) {
  * @param {Function} options.fetch   fetch 兼容实现（Worker 与 Node 共用）
  * @param {object} options.keys      .ai-quota.keys.json 内容
  * @param {Function} options.readLimits 读取本机或 KV 中的 Codex 窗口
+ * @param {Function} options.readGoogle 读取本机或 KV 中的 Antigravity 窗口
  * @param {number} [options.timeoutMs]
  * @param {number} [options.nowMs]
  * @param {Function} [options.uuid]  仅 OpenCode GO 需要 x-opencode-session
@@ -494,8 +504,11 @@ export async function collectProviders(options = {}) {
   };
 
   return Promise.all([
-    codexProvider(options.readLimits, nowMs),
-    ...PROVIDER_DEFS.map(def => runProvider(def, ctx, keys[def.id])),
+    subscriptionProvider(PLUS, options.readLimits, nowMs),
+    ...PROVIDER_DEFS.map(def => keys
+      ? runProvider(def, ctx, keys[def.id])
+      : baseProvider(def, { status: 'config-error', message: '密钥文件读取失败或格式错误', updatedAt: ctx.isoNow })),
+    subscriptionProvider(GOOGLE, options.readGoogle, nowMs),
   ]);
 }
 

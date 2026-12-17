@@ -27,9 +27,13 @@
     },
     "google-ai-pro": {
       "label": "Google AI Pro",
-      "home": "https://aistudio.google.com",
-      "note": "包含 Antigravity 和 Gemini。请在官方客户端查看剩余额度，Antigravity CLI 可用 /usage 查询。",
+      "home": "https://antigravity.google/",
+      "note": "Antigravity 按模型组共享额度，Gemini 网页端和 AI Studio 单独计量。",
       "links": [
+        {
+          "label": "Antigravity",
+          "href": "https://antigravity.google/"
+        },
         {
           "label": "AI Studio",
           "href": "https://aistudio.google.com"
@@ -46,7 +50,7 @@
     }
   },
   "reads": {
-    "caption": "ChatGPT Plus 仅显示 Codex 剩余额度，按 100% 减去已用比例计算。聊天消息次数与 API 账户余额另计。",
+    "caption": "ChatGPT Plus 显示 Codex 剩余额度，Google AI Pro 显示 Antigravity 各模型组的剩余额度。网页聊天次数与 API 账户余额另计。",
     "columns": [
       "额度",
       "今日花费",
@@ -73,6 +77,15 @@
         ]
       },
       {
+        "id": "google-ai-pro",
+        "cells": [
+          "Antigravity 剩余百分比",
+          "—",
+          "—",
+          "Gemini、Claude / GPT 各组的 5 小时与每周额度"
+        ]
+      },
+      {
         "id": "deepseek",
         "cells": [
           "余额（赠送/充值）",
@@ -88,15 +101,6 @@
           "按账号返回",
           "资源包剩余",
           "计划窗口"
-        ]
-      },
-      {
-        "id": "google-ai-pro",
-        "cells": [
-          "只读说明（无公开 API）",
-          "—",
-          "—",
-          "见 Antigravity / AI Studio"
         ]
       }
     ]
