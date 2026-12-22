@@ -512,6 +512,16 @@
   }
 }
 @media (max-width: 560px) {
+  /* 竖屏文字横跨吸积盘，让遮罩跟随文字区域。 */
+  .hz-hero__inner::before {
+    content: '';
+    position: absolute;
+    inset: -48px calc(-1 * var(--gutter)) -64px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--hz-bg) 78%, transparent) 30%, var(--hz-bg));
+  }
+
   .hz-plates-strip {
     grid-template-columns: 1fr;
   }

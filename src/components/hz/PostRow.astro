@@ -39,16 +39,13 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
   class="hz-row"
   data-post-row
   data-id={post.id}
-  data-folio={folioCode}
   data-format={isPdf ? 'pdf' : 'article'}
   data-date={post.data.pubDate.toISOString()}
   data-day-index={post.data.dayIndex ?? 0}
   data-pos={index}
   data-mass={mass}
-  data-z={rs.z.toFixed(4)}
   data-categories={JSON.stringify(categories)}
   data-tags={JSON.stringify(post.data.tags)}
-  data-search={`${post.data.title} ${post.data.description} ${categories.join(' ')} ${post.data.tags.join(' ')} ${isPdf ? 'pdf 文档' : ''}`.toLowerCase()}
   data-lens-thumb={cover.thumb || undefined}
   data-lens-orig={cover.original || undefined}
   data-lens-label={folioCode}

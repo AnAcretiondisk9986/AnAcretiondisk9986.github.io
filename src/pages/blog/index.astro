@@ -6,6 +6,8 @@ import { buildCategoryStats, normalizeCategoryList, UNCATEGORIZED_ID, UNCATEGORI
 import categoriesRaw from '../../data/categories.json';
 import { fmtDot, fmtMass, folioCodes, postMassOf, redshift } from '../../lib/horizon';
 import '../../styles/hz/log.css';
+import '../../styles/hz/filters.css';
+import '../../styles/hz/spectrum.css';
 
 const posts = await getPublicPosts();
 const folioFor = folioCodes(posts);
@@ -26,16 +28,14 @@ const totalChars = masses.reduce((a, b) => a + b, 0);
 // 光谱条按时间从旧(左/红移)到新(右/蓝移)排列
 const spectralBars = [...posts]
   .reverse()
-  .map((post) => {
-    const mass = postMassOf(post);
+  .map((post, index) => {
+    const mass = masses[posts.length - 1 - index];
     const h = Math.round(18 + (Math.log10(Math.max(50, mass)) / maxLogMass) * 82);
     const rs = redshift(post.data.pubDate);
     return {
       id: post.id,
       title: post.data.title,
       folio: folioFor(post),
-      mass,
-      z: rs.z.toFixed(3),
       age: rs.age.toFixed(3),
       height: h,
     };
@@ -77,10 +77,6 @@ const newestDate = posts.length > 0 ? fmtDot(posts[0].data.pubDate) : '—';
               class="hz-spec__bar"
               data-spec-bar
               data-id={bar.id}
-              data-title={bar.title}
-              data-folio={bar.folio}
-              data-mass={String(bar.mass)}
-              data-z={bar.z}
               aria-label={`定位文章：${bar.title}（${bar.folio}）`}
               style={`--bar-h:${bar.height}%;--bar-age:${bar.age};--bar-i:${Math.min(idx, 42)}`}
             >
@@ -129,7 +125,7 @@ const newestDate = posts.length > 0 ? fmtDot(posts[0].data.pubDate) : '—';
           <button type="button" class="hz-cat-pill" data-spec-cat="all" aria-pressed="true">
             全部大类 ({posts.length})
           </button>
-          {catSummary.buckets.map((cat) => (
+          {catSummary.buckets.filter((cat) => cat.count > 0).map((cat) => (
             <button
               type="button"
               class="hz-cat-pill"

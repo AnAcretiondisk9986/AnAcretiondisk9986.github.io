@@ -1520,7 +1520,10 @@ export function initBlackHole() {
 
   const startTime = performance.now();
   let lastFrame = startTime;
-  let avgDt = 16.6;
+  // 高刷新率屏幕也按目标帧率绘制。降分辨率的判断以实际帧预算为准。
+  const frameBudget = 1000 / (isFine ? 60 : 30);
+  let nextDraw = 0;
+  let avgDt = frameBudget;
   let warmupFrames = 0;
   let slowFrames = 0;
   let visible = true;
@@ -1537,12 +1540,12 @@ export function initBlackHole() {
         warmupFrames += 1;
       } else {
         avgDt += (dt - avgDt) * 0.12;
-        if (avgDt > 26) {
+        if (avgDt > frameBudget * 1.55) {
           slowFrames += 1;
           if (slowFrames > 18 && dprCap > minDpr) {
             dprCap = Math.max(minDpr, +(dprCap * 0.88).toFixed(2));
             slowFrames = 0;
-            avgDt = 16.6;
+            avgDt = frameBudget;
             resize();
           }
         } else {
@@ -1551,14 +1554,16 @@ export function initBlackHole() {
       }
     }
 
-    mx += (tmx - mx) * 0.06;
-    my += (tmy - my) * 0.06;
-    plateVal += (plateTarget - plateVal) * 0.14;
-    flareVal += (flareTarget - flareVal) * 0.08;
+    const frames = Math.min(4, Math.max(0, dt * 0.06));
+    const ease = (factor: number) => 1 - (1 - factor) ** frames;
+    mx += (tmx - mx) * ease(0.06);
+    my += (tmy - my) * ease(0.06);
+    plateVal += (plateTarget - plateVal) * ease(0.14);
+    flareVal += (flareTarget - flareVal) * ease(0.08);
     if (pulseVal > 0.001) {
       pulseVal = Math.max(0, pulseVal - Math.min(0.05, dt * 0.001) * 0.54);
     }
-    if (hasTex && texFade < 1) texFade = Math.min(1, texFade + 0.04);
+    if (hasTex && texFade < 1) texFade = Math.min(1, texFade + 0.04 * frames);
 
     const tSec = reduceMotion ? 1.2 : (now - startTime) * 0.001;
 
@@ -1615,7 +1620,10 @@ export function initBlackHole() {
   const tick = (now: number) => {
     raf = 0;
     if (!visible || document.hidden) return;
-    draw(now);
+    if (now + 0.5 >= nextDraw) {
+      nextDraw = (now - nextDraw >= frameBudget ? now : nextDraw) + frameBudget;
+      draw(now);
+    }
     if (!reduceMotion) {
       raf = requestAnimationFrame(tick);
     }
@@ -1628,6 +1636,7 @@ export function initBlackHole() {
     }
     if (!raf && visible && !document.hidden) {
       lastFrame = performance.now();
+      nextDraw = 0;
       raf = requestAnimationFrame(tick);
     }
   };

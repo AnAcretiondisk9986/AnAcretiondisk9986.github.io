@@ -555,13 +555,6 @@ html.hz-menu-open {
     display: none;
   }
 }
-@media (max-width: 420px) {
-  .hz-theme__sep,
-  .hz-theme__opt {
-    font-size: 0.625rem;
-  }
-}
-
 /* —— 页脚 —— */
 .hz-foot {
   position: relative;
@@ -802,27 +795,6 @@ html.hz-menu-open {
   padding-block: var(--s-4) var(--s-6);
   color: var(--hz-ink-3);
 }
-@media (max-width: 1120px) {
-  .hz-hud {
-    grid-template-columns: auto 1fr auto;
-    gap: var(--s-2);
-  }
-  .hz-nav {
-    justify-content: center;
-    gap: clamp(6px, 0.95vw, 12px);
-  }
-  .hz-nav a {
-    font-size: 0.8rem;
-    gap: 3px;
-  }
-  .hz-brand__tag {
-    display: none;
-  }
-  .hz-cmdk-btn span:not(kbd) {
-    display: none;
-  }
-}
-
 @media (max-width: 900px) {
   .hz-foot__grid {
     grid-template-columns: 1fr;
@@ -854,6 +826,32 @@ html.hz-menu-open {
   font-size: 0.62rem;
   color: var(--hz-hot-ink);
 }
+/* 窄屏保留三个独立的触摸目标，避免字体加载后字标盖住搜索。 */
+@media (max-width: 520px) {
+  .hz-tools { gap: 0; }
+  .hz-brand { gap: 6px; }
+  .hz-brand__name { font-size: clamp(0.68rem, 3.45vw, 0.92rem); }
+  .hz-brand__mark { width: 28px; height: 28px; }
+  .hz-cmdk-btn, .hz-theme {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+  }
+  .hz-cmdk-btn kbd, .hz-theme > span { display: none; }
+  .hz-cmdk-btn::before {
+    content: '搜索';
+    font: 600 0.8rem var(--f-sans);
+    color: var(--hz-hot-ink);
+  }
+  .hz-theme::before { content: '◐'; font: 22px/1 system-ui; }
+  .hz-theme[aria-pressed='true']::before { transform: rotate(180deg); }
+}
+@media (max-width: 350px) {
+  .hz-brand__mark { display: none; }
+}
+
 .hz-menu__sublinks {
   display: flex;
   flex-wrap: wrap;

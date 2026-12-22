@@ -45,17 +45,23 @@ export function initSpectrum() {
       return [];
     }
   };
-  const metas: RowMeta[] = rows.map((el) => ({
-    el,
-    id: el.dataset.id || '',
-    ts: Date.parse(el.dataset.date || '') || 0,
-    dayIndex: Number(el.dataset.dayIndex || '0'),
-    pos: Number(el.dataset.pos || '0'),
-    mass: Number(el.dataset.mass || '0'),
-    search: el.dataset.search || '',
-    categories: parseArr(el.dataset.categories),
-    tags: parseArr(el.dataset.tags),
-  }));
+  // 复用已输出的标题和摘要，避免把全文检索字段再嵌入 HTML。
+  const metas: RowMeta[] = rows.map((el) => {
+    const categories = parseArr(el.dataset.categories);
+    const tags = parseArr(el.dataset.tags);
+    const title = el.querySelector('.hz-row__link')?.textContent || '';
+    const description = el.querySelector('.hz-row__desc')?.textContent || '';
+    return {
+      el, categories, tags,
+      id: el.dataset.id || '',
+      ts: Date.parse(el.dataset.date || '') || 0,
+      dayIndex: Number(el.dataset.dayIndex || '0'),
+      pos: Number(el.dataset.pos || '0'),
+      mass: Number(el.dataset.mass || '0'),
+      search: [title, description, ...categories, ...tags, el.dataset.format === 'pdf' ? 'pdf 文档' : '']
+        .join(' ').toLowerCase(),
+    };
+  });
 
   const barMap = new Map(bars.map((b) => [b.dataset.id || '', b]));
   const rowMap = new Map(rows.map((r) => [r.dataset.id || '', r]));
@@ -106,53 +112,62 @@ export function initSpectrum() {
       readout.textContent = 'HOVER SPECTRAL LINE OR RECORD TO LOCK WAVELENGTH';
       return;
     }
-    const bar = barMap.get(id);
-    if (!bar) return;
-    readout.textContent = `${bar.dataset.folio || ''} · ${bar.dataset.title || ''} · ${bar.dataset.mass || '0'} 字 · z=${bar.dataset.z || '0'}`;
+    const row = rowMap.get(id);
+    if (!row) return;
+    const title = row.querySelector('.hz-row__link')?.textContent;
+    const z = row.querySelector('.hz-row__z')?.textContent;
+    readout.textContent = [row.dataset.lensLabel, title, row.dataset.mass + ' 字', z].join(' · ');
   };
 
   const barsWrap = root.querySelector<HTMLElement>('.hz-spec__bars');
-
-  const linkPair = (id: string | null) => {
-    const activeIdx = id ? bars.findIndex((b) => b.dataset.id === id) : -1;
-    bars.forEach((b, i) => {
-      const match = Boolean(id) && b.dataset.id === id;
-      b.classList.toggle('is-linked', match);
-      const dist = activeIdx >= 0 ? Math.abs(i - activeIdx) : 99;
-      b.classList.toggle('is-near-1', dist === 1);
-      b.classList.toggle('is-near-2', dist === 2);
-    });
-    if (barsWrap) {
-      const activeBar = activeIdx >= 0 ? bars[activeIdx] : null;
-      if (activeBar) {
-        const cx = activeBar.offsetLeft + activeBar.offsetWidth * 0.5;
-        barsWrap.style.setProperty('--spec-x', `${cx.toFixed(1)}px`);
-        barsWrap.style.setProperty('--spec-laser', '1');
-      } else {
-        barsWrap.style.setProperty('--spec-laser', '0');
+  const indices = new Map(bars.map((bar, i) => [bar.dataset.id, i]));
+  let linked: string | null = null;
+  const highlight = (id: string, enabled: boolean) => {
+    rowMap.get(id)?.classList.toggle('is-linked', enabled);
+    const index = indices.get(id);
+    if (index === undefined) return;
+    bars[index].classList.toggle('is-linked', enabled);
+    for (const distance of [1, 2]) {
+      for (const i of [index - distance, index + distance]) {
+        bars[i]?.classList.toggle('is-near-' + distance, enabled);
       }
     }
-    rows.forEach((r) => r.classList.toggle('is-linked', Boolean(id) && r.dataset.id === id));
+  };
+
+  const linkPair = (id: string | null) => {
+    if (linked === id) return;
+    const bar = id ? barMap.get(id) : null;
+    const cx = bar ? bar.offsetLeft + bar.offsetWidth / 2 : 0;
+    if (linked) highlight(linked, false);
+    if (id) highlight(id, true);
+    linked = id;
+    if (bar) barsWrap?.style.setProperty('--spec-x', cx.toFixed(1) + 'px');
+    barsWrap?.style.setProperty('--spec-laser', bar ? '1' : '0');
     updateReadout(id);
   };
 
+  // SSR 已按 newest 输出。只有切换排序方式才需要移动节点。
+  let renderedSort: SortKey = 'newest';
   const apply = (animate = false, pushUrl = true) => {
     let shown = 0;
     let totalMass = 0;
     const firstRects = animate ? captureFlipRects(rows) : new Map<HTMLElement, DOMRect>();
 
-    const sorted = [...metas].sort((a, b) => {
-      if (sortKey === 'oldest') {
-        return a.ts - b.ts || a.dayIndex - b.dayIndex || b.pos - a.pos;
-      }
-      if (sortKey === 'mass') {
-        return b.mass - a.mass || b.ts - a.ts || a.pos - b.pos;
-      }
-      return b.ts - a.ts || b.dayIndex - a.dayIndex || a.pos - b.pos;
-    });
+    if (renderedSort !== sortKey) {
+      metas.sort((a, b) => {
+        if (sortKey === 'oldest') {
+          return a.ts - b.ts || a.dayIndex - b.dayIndex || b.pos - a.pos;
+        }
+        if (sortKey === 'mass') {
+          return b.mass - a.mass || b.ts - a.ts || a.pos - b.pos;
+        }
+        return b.ts - a.ts || b.dayIndex - a.dayIndex || a.pos - b.pos;
+      });
+      list.replaceChildren(...metas.map(({ el }) => el));
+      renderedSort = sortKey;
+    }
 
-    const frag = document.createDocumentFragment();
-    for (const meta of sorted) {
+    for (const meta of metas) {
       const matchQ = !query || meta.search.includes(query);
       const matchCat = activeCategory === 'all'
         || (activeCategory === 'uncategorized'
@@ -161,16 +176,14 @@ export function initSpectrum() {
       const matchTag = activeTag === 'all' || meta.tags.includes(activeTag);
       const ok = matchQ && matchCat && matchTag;
 
-      meta.el.hidden = !ok;
+      if (meta.el.hidden === ok) meta.el.hidden = !ok;
       barMap.get(meta.id)?.classList.toggle('is-dimmed', !ok);
 
       if (ok) {
         shown += 1;
         totalMass += meta.mass;
       }
-      frag.append(meta.el);
     }
-    list.append(frag);
     if (animate) playFlipRects(rows, firstRects, 360);
 
     if (countEl) {
@@ -236,6 +249,7 @@ export function initSpectrum() {
   });
 
   resetBtn?.addEventListener('click', () => {
+    window.clearTimeout(searchTimer);
     query = '';
     activeCategory = 'all';
     activeTag = 'all';
@@ -254,6 +268,7 @@ export function initSpectrum() {
       const row = rowMap.get(id);
       if (!row) return;
       if (row.hidden) {
+        window.clearTimeout(searchTimer);
         query = '';
         activeCategory = 'all';
         activeTag = 'all';
@@ -294,7 +309,9 @@ export function initSpectrum() {
     }
   });
 
-  apply(false, false);
+  if (query || activeCategory !== 'all' || activeTag !== 'all' || sortKey !== 'newest') {
+    apply(false, false);
+  }
 }
 
 initSpectrum();

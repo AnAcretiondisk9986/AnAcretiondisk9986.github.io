@@ -702,3 +702,13 @@ html [lang='ja'] {
     grid-column: 1 / -1;
   }
 }
+
+.hz-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  padding: var(--s-9) var(--s-4);
+  border-bottom: 1px solid var(--hz-line);
+  text-align: center;
+  color: var(--hz-ink-2);
+}

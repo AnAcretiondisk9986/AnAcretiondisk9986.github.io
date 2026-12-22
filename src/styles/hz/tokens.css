@@ -1,9 +1,9 @@
 /* ==========================================================================
    HORIZON · tokens
    VOID（暗，默认） / PLATE（亮，照相底片）
-   中文严格限定 Noto Sans SC / Noto Serif SC（思源宋体）
+   中文优先本机思源字体，其次使用平台中文字体，避免全站加载分片字体
    英文主力采用 Anthropic Sans / Anthropic Serif / Anthropic Mono + JetBrains Mono
-   日文仪表面板微标采用 DotGothic16 / Dela Gothic One（仅限 [lang="ja"]）
+   日文仪表面板微标采用 本机 Dela Gothic One（仅限 [lang="ja"]）
    ========================================================================== */
 
 :root {
@@ -38,9 +38,10 @@
   --hz-hud-ink: #f1ece2;
 
   /* —— 字 —— */
-  --f-sans: 'Anthropic Sans', 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
-  --f-serif: 'Anthropic Serif', 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
-  --f-mono: 'Anthropic Mono', ui-monospace, monospace;
+  --f-cjk: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei';
+  --f-sans: 'Anthropic Sans', var(--f-cjk), system-ui, sans-serif;
+  --f-serif: 'Anthropic Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --f-mono: 'Anthropic Mono', var(--f-cjk), ui-monospace, monospace;
   --f-code: 'JetBrains Mono', 'Anthropic Mono', ui-monospace, Consolas, monospace;
   /* 纪念碑宽体仅限品牌字标、页脚大字与纯数字序号，不用于长句与混排正文标题 */
   --f-display: 'Unbounded', 'Anthropic Sans', 'Noto Sans SC', sans-serif;
