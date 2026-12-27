@@ -2,7 +2,7 @@
   "meta": {
     "title": "学业轨线",
     "subtitle": "从信息管理与信息系统到临床医学五年制：用五年半的课程拼贴，记录一次跨专业变轨与医学学习的全部轨迹。",
-    "updatedAt": "2026-11-17",
+    "updatedAt": "2026-12-27",
     "activeTermLabel": "2026–2027 · 第一学期（新·大一上 + 4 门本学期提前修读）"
   },
   "tracks": {
@@ -11,7 +11,7 @@
       "code": "TRACK 01",
       "name": "信息管理与信息系统",
       "span": "2025–2026 · 原专业大一",
-      "note": "代码、数学与系统架构起点，随后完成转专业并向临床轨道互认 23.5 学分。"
+      "note": "代码、数学与系统架构起点，随后完成转专业并向临床轨道互认或免修 26.5 学分。"
     },
     "clin": {
       "id": "clin",
@@ -231,7 +231,9 @@
       "gpa": null,
       "note": "",
       "posts": [],
-      "linkedIds": []
+      "linkedIds": [
+        "clin-2627-1-NN101768"
+      ]
     },
     {
       "id": "orig-2526-1-NN230459",
@@ -248,7 +250,8 @@
       "note": "",
       "posts": [],
       "linkedIds": [
-        "clin-2627-2-NN230618"
+        "clin-2627-2-NN230618",
+        "clin-2627-2-NN230616"
       ],
       "segments": 2
     },
@@ -306,9 +309,9 @@
     {
       "id": "orig-2526-1-NN330102",
       "code": "NN330102",
-      "name": "大学生职业规划",
+      "name": "大学生职业生涯规划与就业指导（上）",
       "credits": 1,
-      "dept": "学生处",
+      "dept": "创新创业教育学院",
       "nature": "原专业修读",
       "semesterId": "orig-2526-1",
       "track": "orig",
@@ -405,7 +408,9 @@
       "gpa": null,
       "note": "",
       "posts": [],
-      "linkedIds": []
+      "linkedIds": [
+        "clin-2627-1-NN101768"
+      ]
     },
     {
       "id": "orig-2526-2-NN220318",
@@ -480,7 +485,8 @@
       "note": "",
       "posts": [],
       "linkedIds": [
-        "clin-2627-2-NN230618"
+        "clin-2627-2-NN230618",
+        "clin-2627-2-NN230616"
       ],
       "segments": 2
     },
@@ -558,6 +564,25 @@
         "clin-2627-2-NN150121"
       ],
       "segments": 2
+    },
+    {
+      "id": "orig-2526-2-1201",
+      "code": "1201",
+      "name": "体育（2）（定向运动）",
+      "credits": 1,
+      "dept": "体育科学部",
+      "nature": "原专业修读",
+      "semesterId": "orig-2526-2",
+      "track": "orig",
+      "status": "completed",
+      "grade": "",
+      "gpa": 3.7,
+      "note": "",
+      "posts": [],
+      "linkedIds": [
+        "clin-2627-2-NN120102"
+      ],
+      "en": "Orienteering"
     },
     {
       "id": "orig-2526-2-NN230579",
@@ -638,8 +663,8 @@
       "en": "Systematic Anatomy"
     },
     {
-      "id": "clin-2627-1-NN101798",
-      "code": "NN101798",
+      "id": "clin-2627-1-NN101768",
+      "code": "NN101768",
       "name": "形势与政策",
       "credits": 2,
       "dept": "马克思主义学院",
@@ -651,12 +676,15 @@
       "gpa": null,
       "note": "",
       "posts": [],
-      "linkedIds": [],
+      "linkedIds": [
+        "orig-2526-1-NN101768",
+        "orig-2526-2-NN101768"
+      ],
       "en": "Situation & Policy"
     },
     {
-      "id": "clin-2627-1-NN101850",
-      "code": "NN101850",
+      "id": "clin-2627-1-NN101860",
+      "code": "NN101860",
       "name": "医用物理学",
       "credits": 2.5,
       "dept": "眼视光学院（生物医学工程学院）",
@@ -746,8 +774,8 @@
       "en": "Morality & Rule of Law"
     },
     {
-      "id": "clin-2627-1-NN172005",
-      "code": "NN172005",
+      "id": "clin-2627-1-NN172305",
+      "code": "NN172305",
       "name": "劳动教育（实践）",
       "credits": 1,
       "dept": "第一临床医学院（信息与工程学院）",
@@ -785,7 +813,7 @@
     {
       "id": "clin-2627-1-NN230626",
       "code": "NN230626",
-      "name": "医用高等数学（D）",
+      "name": "医用高等数学（B）",
       "credits": 2,
       "dept": "第一临床医学院（信息与工程学院）",
       "nature": "必修课",
@@ -826,7 +854,7 @@
     {
       "id": "clin-2627-1-NN330102",
       "code": "NN330102",
-      "name": "大学生职业生涯规划与就业指导",
+      "name": "大学生职业生涯规划与就业指导（上）",
       "credits": 1,
       "dept": "创新创业教育学院",
       "nature": "必修课",
@@ -895,8 +923,8 @@
       "en": "Medical Chemistry Lab"
     },
     {
-      "id": "clin-2627-2-NN040915",
-      "code": "NN040915",
+      "id": "clin-2627-2-NN040816",
+      "code": "NN040816",
       "name": "医用有机化学",
       "credits": 2.5,
       "dept": "药学院",
@@ -929,8 +957,8 @@
       "en": "Physiology"
     },
     {
-      "id": "clin-2627-2-NN101582",
-      "code": "NN101582",
+      "id": "clin-2627-2-NN101562",
+      "code": "NN101562",
       "name": "生物化学",
       "credits": 5.5,
       "dept": "基础医学院",
@@ -960,7 +988,9 @@
       "gpa": 3.7,
       "note": "",
       "posts": [],
-      "linkedIds": [],
+      "linkedIds": [
+        "orig-2526-2-1201"
+      ],
       "en": "Physical Education · Fitness"
     },
     {
@@ -1083,6 +1113,26 @@
       "en": "College English"
     },
     {
+      "id": "clin-2627-2-NN230616",
+      "code": "NN230616",
+      "name": "Python 程序设计（A）",
+      "credits": 2.5,
+      "dept": "第一临床医学院（信息与工程学院）",
+      "nature": "必修课",
+      "semesterId": "clin-2627-2",
+      "track": "clin",
+      "status": "planned",
+      "grade": "",
+      "gpa": null,
+      "note": "",
+      "posts": [],
+      "linkedIds": [
+        "orig-2526-1-NN230459",
+        "orig-2526-2-NN230566"
+      ],
+      "en": "Python Programming"
+    },
+    {
       "id": "clin-2627-2-NN230618",
       "code": "NN230618",
       "name": "人工智能与智慧医学",
@@ -1141,8 +1191,8 @@
       "en": "Pathology"
     },
     {
-      "id": "clin-2728-1-NN101296",
-      "code": "NN101296",
+      "id": "clin-2728-1-NN101298",
+      "code": "NN101298",
       "name": "寄生虫学",
       "credits": 1.5,
       "dept": "基础医学院",
@@ -1158,8 +1208,8 @@
       "en": "Medical Parasitology"
     },
     {
-      "id": "clin-2728-1-NN101500",
-      "code": "NN101500",
+      "id": "clin-2728-1-NN101630",
+      "code": "NN101630",
       "name": "体育3",
       "credits": 1,
       "dept": "体育科学部",
@@ -1211,8 +1261,8 @@
       "en": "Medical Microbiology"
     },
     {
-      "id": "clin-2728-1-NN101838",
-      "code": "NN101838",
+      "id": "clin-2728-1-NN101836",
+      "code": "NN101836",
       "name": "医学细胞生物学",
       "credits": 2,
       "dept": "检验医学院（生命科学学院）",
@@ -1230,7 +1280,7 @@
     {
       "id": "clin-2728-1-NN150115",
       "code": "NN150115",
-      "name": "毛中特",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
       "credits": 3,
       "dept": "马克思主义学院",
       "nature": "必修课",
@@ -1249,7 +1299,7 @@
     {
       "id": "clin-2728-1-NN150118",
       "code": "NN150118",
-      "name": "习思想",
+      "name": "习近平新时代中国特色社会主义思想概论",
       "credits": 3,
       "dept": "马克思主义学院",
       "nature": "必修课",
@@ -1321,8 +1371,8 @@
       "en": "Principles of Marxism"
     },
     {
-      "id": "clin-2728-2-NN101531",
-      "code": "NN101531",
+      "id": "clin-2728-2-NN101631",
+      "code": "NN101631",
       "name": "体育4",
       "credits": 1,
       "dept": "体育科学部",
@@ -1512,8 +1562,8 @@
       "en": "Medical Psychology"
     },
     {
-      "id": "clin-2829-1-NN102312",
-      "code": "NN102312",
+      "id": "clin-2829-1-NN102042",
+      "code": "NN102042",
       "name": "物理诊断学",
       "credits": 5,
       "dept": "第一临床医学院（信息与工程学院）",
@@ -1531,7 +1581,7 @@
     {
       "id": "clin-2829-1-NN120105",
       "code": "NN120105",
-      "name": "体能测试4",
+      "name": "体能专项-5",
       "credits": 0.5,
       "dept": "体育科学部",
       "nature": "必修课",
@@ -1599,8 +1649,8 @@
       "en": "Epidemiology"
     },
     {
-      "id": "clin-2829-2-NN101987",
-      "code": "NN101987",
+      "id": "clin-2829-2-NN101967",
+      "code": "NN101967",
       "name": "中医学",
       "credits": 2.5,
       "dept": "中医药学院",
@@ -1652,7 +1702,7 @@
     {
       "id": "clin-2829-2-NN173566",
       "code": "NN173566",
-      "name": "全科医学与沟通学",
+      "name": "全科医患沟通学",
       "credits": 1.5,
       "dept": "第一临床医学院（信息与工程学院）",
       "nature": "必修课",
@@ -1966,8 +2016,8 @@
       "en": "Comprehensive Clinical Graduation Exam"
     },
     {
-      "id": "clin-3031-2-NN170249",
-      "code": "NN170249",
+      "id": "clin-3031-2-NN170248",
+      "code": "NN170248",
       "name": "临床医学技能综合（毕业考）",
       "credits": 1,
       "dept": "第一临床医学院（信息与工程学院）",

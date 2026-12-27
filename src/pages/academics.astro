@@ -31,9 +31,9 @@ const clinWall = packTrackWall(packedSemesters.filter((s) => s.track === 'clin')
 // GPA 折线图 SVG 点位计算
 const curvePoints = telemetry.semesterCurve;
 const curveCoords = curvePoints.map((s, idx) => {
-  const x = curvePoints.length === 1 ? 140 : Math.round(16 + (idx / (curvePoints.length - 1)) * 248);
+  const x = curvePoints.length === 1 ? 140 : Math.round(24 + (idx / (curvePoints.length - 1)) * 232);
   const gpa = Math.max(0, Math.min(5, s.avgGpa));
-  const y = Math.round(64 - (gpa / 5) * 52);
+  const y = Math.round(64 - (gpa / 5) * 46);
   return { ...s, x, y };
 });
 const curvePolyline = curveCoords.map((p) => `${p.x},${p.y}`).join(' ');
@@ -80,8 +80,8 @@ const badgeText = (c: PackedCourse) => {
           <input
             type="search"
             data-acad-search
-            aria-label="搜索课程名或开课部门"
-            placeholder="搜索课程名或开课部门…"
+            aria-label="搜索课程名、代码或开课部门"
+            placeholder="课程、代码或院系"
             autocomplete="off"
           />
           <kbd aria-hidden="true">/</kbd>
@@ -107,10 +107,10 @@ const badgeText = (c: PackedCourse) => {
     <details class="hz-acad-tele" open>
       <summary class="hz-acad-tele__sum hz-mono">
         <span>ORBITAL TELEMETRY // 轨线遥测</span>
-        <span>
-          已修 {fmtCredit(telemetry.origCompletedCredits + telemetry.clinCompletedCredits)} CR
-          {telemetry.overallWeightedGpa !== null ? ` · 综合加权绩点 ${telemetry.overallWeightedGpa.toFixed(2)} / 5.0` : ''}
-          · 在修 {fmtCredit(telemetry.clinActiveCredits)} CR
+        <span class="hz-acad-metrics">
+          <span>已修（去重） {fmtCredit(stats.completedCredits)} CR</span>
+          <span>在修 {fmtCredit(telemetry.clinActiveCredits)} CR</span>
+          {telemetry.overallWeightedGpa !== null && <span>综合 GPA {telemetry.overallWeightedGpa.toFixed(2)} / 5.0</span>}
         </span>
       </summary>
       <div class="hz-acad-tele__body">
@@ -119,21 +119,20 @@ const badgeText = (c: PackedCourse) => {
             <span class="hz-mono">TRACK 01 · {data.tracks.orig.name}</span>
             <b>{fmtCredit(telemetry.origCompletedCredits)} <small>/ {fmtCredit(telemetry.origTotalCredits)} CR</small></b>
             <small class="hz-mono">
-              已记绩 {telemetry.origCompletedCredits > 0 ? '完成转轨学分互认' : '准备中'}
+              共 {stats.origCourses} 门 · 跨学期同课只计一次
             </small>
           </div>
           <div class="hz-acad-tcard">
             <span class="hz-mono">TRACK 02 · {data.tracks.clin.name}</span>
             <b>{fmtCredit(telemetry.clinLitCredits)} <small>/ {fmtCredit(telemetry.clinTotalCredits)} CR</small></b>
             <small class="hz-mono">
-              已修 {fmtCredit(telemetry.clinCompletedCredits)} CR · 在修 {fmtCredit(telemetry.clinActiveCredits)} CR
-              {telemetry.overallWeightedGpa !== null ? ` · 加权绩点 ${telemetry.overallWeightedGpa.toFixed(2)} (${telemetry.scoredCourseCount} 门)` : ''}
+              <span>共 {stats.clinCourses} 门</span> · <span>已修 {fmtCredit(telemetry.clinCompletedCredits)}&nbsp;CR</span> · <span>在修 {fmtCredit(telemetry.clinActiveCredits)}&nbsp;CR</span>
             </small>
           </div>
         </div>
         {curveCoords.length > 0 && (
           <div class="hz-acad-curve">
-            <span class="hz-mono hz-acad-curve__k">SEMESTER GPA TRAJECTORY</span>
+            <span class="hz-mono hz-acad-curve__k">学期加权绩点 · {telemetry.scoredCourseCount} 门计绩</span>
             <svg viewBox="0 0 280 76" role="img" aria-label="各学期加权绩点趋势图">
               <line x1="12" y1="64" x2="268" y2="64" stroke="currentColor" stroke-opacity="0.2" />
               {curveCoords.length > 1 && (
@@ -142,8 +141,8 @@ const badgeText = (c: PackedCourse) => {
               {curveCoords.map((pt) => (
                 <g>
                   <circle cx={pt.x} cy={pt.y} r="3.8" fill="var(--hz-hot)" />
-                  <text x={pt.x} y={pt.y - 7} text-anchor="middle" font-size="8" fill="currentColor">{pt.avgGpa.toFixed(2)}</text>
-                  <text x={pt.x} y="74" text-anchor="middle" font-size="7" fill="currentColor" opacity="0.65">{pt.shortLabel}</text>
+                  <text x={pt.x} y={pt.y - 7} text-anchor="middle" font-size="10" fill="currentColor">{pt.avgGpa.toFixed(2)}</text>
+                  <text x={pt.x} y="74" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.65">{pt.shortLabel}</text>
                 </g>
               ))}
             </svg>
@@ -189,7 +188,7 @@ const badgeText = (c: PackedCourse) => {
               const milestoneTier = isMilestone ? (c.milestoneSpan && c.milestoneSpan >= 4 ? 'internship' : 'clerkship') : undefined;
               const gradeInfo = formatCourseGrade(c);
               const linkedPosts = resolveCoursePosts(c.posts, postMap);
-              const fullTitle = c.subTags.length > 0 ? `${c.mainTitle}（${c.subTags.join('·')}）` : c.mainTitle;
+              const fullTitle = c.name;
               return (
                 <button
                   type="button"
@@ -202,7 +201,8 @@ const badgeText = (c: PackedCourse) => {
                   data-hero={c.desktop.h > 1 ? 'true' : undefined}
                   data-milestone={isMilestone ? 'true' : undefined}
                   data-milestone-tier={milestoneTier}
-                  data-search={`${c.name} ${c.mainTitle} ${c.subTags.join(' ')} ${c.en || ''} ${c.dept} ${c.note || ''}`.toLowerCase()}
+                  title={c.name}
+                  data-search={`${c.code} ${c.name} ${c.mainTitle} ${c.subTags.join(' ')} ${c.en || ''} ${c.dept} ${c.note || ''}`.toLowerCase()}
                   style={tileStyle(c)}
                   aria-pressed="false"
                   aria-label={`${fullTitle}${c.en ? ` (${c.en})` : ''}，${badgeText(c)}，开课部门：${c.dept}，${gradeInfo.label}：${gradeInfo.ariaText}`}

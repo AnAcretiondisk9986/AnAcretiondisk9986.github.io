@@ -413,6 +413,12 @@ function replaceTrailingNumber(text: string): string {
   return text.replace(/([^\dA-Za-z])\s*([1-9]|10)$/, (_, prev: string, num: string) => `${prev} ${toUnicodeRoman(Number(num))}`);
 }
 
+const shortTitles: Record<string, string> = {
+  '大学生职业生涯规划与就业指导（上）': '职业规划与就业指导（上）',
+  '毛泽东思想和中国特色社会主义理论体系概论': '毛中特',
+  '习近平新时代中国特色社会主义思想概论': '习思想',
+};
+
 export function formatCourseTitle(rawName: string): { mainTitle: string; subTags: string[] } {
   const subTags: string[] = [];
   let main = '';
@@ -504,7 +510,7 @@ export function packAcademics(data: AcademicData): PackedSemester[] {
       const desktop = d.map.get(course.id) ?? { x: 1, y: 1, w: 24, h: 1 };
       const tablet = t.map.get(course.id) ?? { x: 1, y: 1, w: 12, h: 1 };
       const mobile = m.map.get(course.id) ?? { x: 1, y: 1, w: 6, h: 1 };
-      const formatted = formatCourseTitle(course.name);
+      const formatted = formatCourseTitle(shortTitles[course.name] ?? course.name);
       return {
         ...course,
         hue: sem.hue,
@@ -587,8 +593,25 @@ export function packTrackWall(semesters: PackedSemester[]): PackedTrackWall {
   };
 }
 
+// Preserve every semester tile. Count a repeated course once per track,
+// preferring the latest graded entry when a course spans terms.
+function uniqueCourses(data: AcademicData) {
+  const courses = new Map<string, AcademicCourse>();
+  for (const c of data.courses) {
+    if (c.kind === 'milestone') continue;
+    const key = c.track + ':' + c.code;
+    if (courses.get(key)?.gpa == null || c.gpa != null) courses.set(key, c);
+  }
+  return [...courses.values()];
+}
+
+function withoutTransferCopies(courses: AcademicCourse[]) {
+  const originals = new Set(courses.filter(c => c.track === 'orig' && c.status === 'completed').map(c => c.id));
+  return courses.filter(c => !(c.track === 'clin' && c.recognizedNote && c.linkedIds?.some(id => originals.has(id))));
+}
+
 export function computeAcademicStats(data: AcademicData) {
-  const creditCourses = data.courses.filter((c) => c.kind !== 'milestone');
+  const creditCourses = uniqueCourses(data);
   const milestones = data.courses.filter((c) => c.kind === 'milestone');
   const orig = creditCourses.filter((c) => c.track === 'orig');
   const clin = creditCourses.filter((c) => c.track === 'clin');
@@ -612,7 +635,7 @@ export function computeAcademicStats(data: AcademicData) {
     clinLitCourses: clinLit.length,
     clinLitCredits: sumCr(clinLit),
     completedCount: completed.length,
-    completedCredits: sumCr(completed),
+    completedCredits: sumCr(withoutTransferCopies(creditCourses).filter(c => c.status === 'completed')),
     activeCount: active.length,
     activeCredits: sumCr(active),
     earlyCount: early.length,
@@ -691,12 +714,12 @@ export interface AcademicTelemetry {
 }
 
 export function computeAcademicTelemetry(data: AcademicData): AcademicTelemetry {
-  const creditCourses = data.courses.filter((c) => c.kind !== 'milestone');
+  const creditCourses = uniqueCourses(data);
   const orig = creditCourses.filter((c) => c.track === 'orig');
   const clin = creditCourses.filter((c) => c.track === 'clin');
   const sumCr = (arr: AcademicCourse[]) => arr.reduce((s, c) => s + c.credits, 0);
 
-  const scored = creditCourses.filter((c) => typeof c.gpa === 'number' && Number.isFinite(c.gpa) && c.credits > 0);
+  const scored = withoutTransferCopies(creditCourses).filter((c) => typeof c.gpa === 'number' && Number.isFinite(c.gpa) && c.credits > 0);
   const scoredCreditsTotal = sumCr(scored);
   const overallWeightedGpa = scoredCreditsTotal > 0
     ? Number((scored.reduce((s, c) => s + (c.gpa as number) * c.credits, 0) / scoredCreditsTotal).toFixed(2))
